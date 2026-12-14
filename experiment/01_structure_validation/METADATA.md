@@ -73,10 +73,11 @@ docker run --rm --gpus all --mount "type=bind,source=<REPOSITORY_ROOT>,target=/w
 
 GNINA produced nine poses. The container sees CUDA 12.6 and the RTX 4060 was
 explicitly selected with `--device 0`. The run emitted a non-fatal Open Babel
-warning about perceiving/kekulizing aromatic bonds. It also appeared with the
-CCD-based ligand, which parses in RDKit with formula `C17H19F6N3O2`; therefore
-the warning's source has not been isolated. Inspect receptor/ligand parsing
-before launching a large library screen.
+warning about perceiving/kekulizing aromatic bonds. Follow-up checks isolated
+the warning to Open Babel bond-order perception from the receptor PDB: direct
+conversion of the CCD-based reference-ligand SDF did not emit it. GNINA
+completed despite the warning; review receptor bond-order handling before
+launching a large library screen.
 
 ## Result
 
@@ -102,7 +103,7 @@ model scores, not measured binding affinity.
   glycans, sodium, Chain B, and the crystallographic ligand from the receptor.
 - No pH-specific protonation-state assignment or water-mediated interaction
   analysis was done.
-- The run emitted the Open Babel warning above; inspect this before scale-up.
+- The run emitted the Open Babel warning above; follow-up checks associate it with receptor PDB parsing. Review receptor bond-order handling before scale-up.
 - This step does not select the ChEMBL library size or any downstream filters.
 - Before a larger run, inspect several poses, confirm GNINA's GPU/runtime and
   receptor handling, then measure throughput on a small, documented pilot set.

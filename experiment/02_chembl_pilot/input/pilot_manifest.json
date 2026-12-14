@@ -1,0 +1,20 @@
+{
+  "chembl_db_version": "ChEMBL_37",
+  "chembl_release_date": "2026-05-01",
+  "source_target": "CHEMBL284 / human DPP4",
+  "raw_activity_rows": 2511,
+  "unique_canonical_structures_eligible": 1549,
+  "selected_count": 24,
+  "selection": "MaxMin diversity on Morgan radius 2 / 2048-bit fingerprints; fixed seed 20261214",
+  "inclusion": "exact human DPP4 IC50, nM, pChEMBL >= 7, standard_flag=1, potential_duplicate=0, no ChEMBL validity comment, parseable isomeric SMILES",
+  "exclusions": "B-containing compounds, nitriles, aldehydes, acyl halides, epoxides, and alpha,beta-unsaturated carbonyls excluded from this non-covalent pilot",
+  "role_and_limit": "Positive-control compounds are used only to check input handling and throughput; they are not novel screening hits or an unbiased chemical-space sample.",
+  "embed": "RDKit ETKDG with seed 20261214+record index; MMFF optimization when parameters are available",
+  "exclusion_counts": {
+    "excluded_reactive_or_covalent_warhead": 846
+  },
+  "files": [
+    "experiment\\02_chembl_pilot\\input\\dpp4_positive_control_pilot_24.sdf",
+    "experiment\\02_chembl_pilot\\input\\dpp4_positive_control_pilot_24.csv"
+  ]
+}

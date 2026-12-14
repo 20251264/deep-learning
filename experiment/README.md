@@ -1,90 +1,31 @@
-# experiment
+# Experiment records
 
-DPP-4 가상 스크리닝 프로젝트의 **계산 과정과 결과를 저장하는 폴더**입니다.
+`experiment/` stores inputs, outputs, execution details, and visualization-ready tables for the DPP-4 virtual-screening project. Calculated scores are model outputs and must not be described as experimentally confirmed efficacy.
 
-## 현재 상태
+## Current status
 
-`2IIT` Chain A와 공결정 기준 리간드 `872`를 이용한 **GNINA 단일 리간드 재도킹 점검 결과가 있습니다**. 대량 virtual screening과 ADMET 계산은 아직 실행하지 않았습니다.
-현재 폴더에는 원본 `structures/2IIT.pdb`(선정 구조), `structures/2ONC.pdb`(비교 보관), 그리고 `01_structure_validation/`의 재현 스크립트·입력·재도킹 결과가 있습니다. 화합물 데이터 범위와 대량 스크리닝 모델·필터 기준은 아직 확정되지 않았습니다(`../skill/project_brief.md` 참고).
+| Stage | Status | Record |
+| --- | --- | --- |
+| Target and structure selection | Complete: human DPP-4, PDB 2IIT Chain A, ligand 872 reference site | `../skill/project_brief.md`, `01_structure_validation/` |
+| GNINA reference-ligand redocking | Complete: 9 poses; top pose direct symmetry-aware heavy-atom RMSD 0.916 Å | `01_structure_validation/METADATA.md` |
+| ChEMBL data handling and runtime pilot | Complete: 24 known-active positive controls, 216 poses; no missing outputs | `02_chembl_pilot/METADATA.md` |
+| Broad virtual-screening set and downstream property/ADMET filters | Not selected or run | Scope/model/cutoffs remain to be justified before a large run |
+| Final candidate | Not established | Pilot controls are not candidate hits |
 
-## 구조 선택 기록 및 다음 단계
+## Key pilot caveats
 
-- **원본 구조 파일 및 선정 결과 (`experiment/structures/`)**:
-  - `experiment/structures/2IIT.pdb` (**최종 선정 구조**, 출처: https://files.rcsb.org/download/2IIT.pdb)
-  - `experiment/structures/2ONC.pdb` (비교·교차 참고용 보관, 출처: https://files.rcsb.org/download/2ONC.pdb)
-  - 두 공식 PDB 파일을 직접 파싱해 검토한 결과(`../skill/project_brief.md` 2-2절 참고), **2IIT**는 해상도 2.35 Å(`R-free 0.228`), `REMARK 465`/`470` 결손 잔기·원자 0개, 체인당 활성 부위 리간드(`872`) 1개 결합으로 모호함이 없어 최종 수용체 후보로 선정했습니다. (`2ONC`는 체인당 `SY1`이 활성 부위 `800`과 보조 부위 `801`에 2개씩 존재하고 일부 루프 결손 잔기가 있음.)
-- **수용체 및 기준 리간드 처리 기록**:
-  1. `01_structure_validation/prepare_2iit.py`로 `2IIT.pdb`의 **Chain A** 단백질(`ATOM`)과 공결정 리간드 `872`(잔기 `9001`)를 추출했습니다.
-  2. `build_872_reference_sdf.py`가 RCSB CCD의 화학 결합·입체화학과 PDB 공결정 리간드의 중원자 좌표를 결합해 기준 SDF를 생성했습니다.
-  3. 재도킹 점검은 `01_structure_validation/`에 수행·기록했습니다. 수용체 수소화/전하 상태를 별도로 설정하지는 않았으며, protonation 및 물 매개 상호작용은 추가 확인이 필요합니다.
-- **다음 단계 (아직 미실행)**:
-  1. 재도킹에서 발생한 Open Babel 방향족 결합 해석 경고를 점검하고 GNINA의 수용체 처리·GPU 사용을 확인
-  2. 계산 자원과 GNINA 소규모 처리 속도를 근거로 화합물 데이터 범위, 도킹/물성/ADMET 모델 및 필터 기준을 확정
-  3. 기준과 데이터 범위를 기록한 뒤에만 소규모 라이브러리 파일럿을 실행
+- The ChEMBL pilot consists of known actives selected for DPP-4 IC50 and structural diversity. It is useful for pipeline and throughput checks, not an unbiased screening benchmark or candidate ranking.
+- GNINA emitted a non-fatal Open Babel aromatic-bond kekulization warning associated with receptor PDB parsing. It completed the pilot; receptor bond-order handling needs review before scaling up.
+- GNINA reported 26 initial-pose-outside-box messages across 24 unique compounds. All 24 returned nine poses; this does not prove docking accuracy.
+- The approximately 223-day sequential arithmetic extrapolation to the full 2.92M ChEMBL catalog comes from only 24 biased controls, includes Docker startup, and is explicitly not a forecast.
 
-## 이 폴더에 저장할 것
-
-- 계산 **입력** 파일 (단백질 구조, 화합물 목록 등)과 **출력** 파일
-- **실행 조건** (사용한 모델/프로그램, 버전, 주요 설정)
-- 단계별 **통과/제외 기록** (각 단계의 기준값, 입력 수, 통과 수, 제외 수)
-- 시각화용 **데이터와 그림**
-
-## 기록 원칙
-
-- 결과 파일마다 **사용한 모델, 데이터 출처, 실행 조건, 기준값**을 함께 기록합니다.
-- 기록되지 않은 정보는 보고서에서 "확인 필요"로 표시됩니다(`../skill/report_instructions.md`).
-- 실제로 수행한 계산의 결과만 저장합니다. 예시 값이나 가짜 결과를 넣지 않습니다.
-
-## 권장 폴더 구성 (예시, 필요할 때 생성)
+## Repository layout
 
 ```text
 experiment/
-  01_<단계명>/
-    METADATA.md      # 아래 템플릿
-    input/
-    output/
-  02_<단계명>/
-  figures/
+  structures/                 # selected and comparison PDB structures
+  01_structure_validation/    # receptor/reference ligand preparation and redocking
+  02_chembl_pilot/            # ChEMBL activity snapshot, 24-control pilot, docking outputs
 ```
 
-## 결과 기록 템플릿 (`METADATA.md`)
-
-단계마다 복사해서 채웁니다. 모르는 항목은 지우지 말고 `확인 필요`라고 적습니다.
-
-```markdown
-# <단계 이름>
-
-- 작성일:
-- 작성자/실행자:
-
-## 모델·도구
-- 모델/프로그램 이름:
-- 버전:
-- 출처(URL 또는 논문):
-
-## 데이터
-- 입력 데이터 이름:
-- 데이터 출처(URL):
-- 데이터 버전/내려받은 날짜:
-- 입력 개수:
-
-## 실행 조건
-- 실행 환경(OS, GPU/CPU 등):
-- 주요 파라미터:
-- 실행 명령 또는 노트북 이름:
-- 난수 시드(있는 경우):
-
-## 기준값 (필터/컷오프)
-| 기준 | 값 | 근거 |
-| --- | --- | --- |
-|  |  |  |
-
-## 결과 요약
-- 통과 개수:
-- 제외 개수:
-- 제외 사유 요약:
-- 결과 파일 경로:
-
-## 비고 / 한계
--
-```
+Each stage directory contains scripts, inputs, outputs, and a `METADATA.md` with provenance, software, settings, results, and limitations. Consult `../skill/project_brief.md` for decisions that remain open.
