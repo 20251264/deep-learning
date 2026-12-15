@@ -1,0 +1,128 @@
+{
+  "filtered_candidate_count": 1813583,
+  "prefilter_input_structure_records": 2897819,
+  "benchmark_sample_count": 100,
+  "benchmark_sampling_seed": 20261216,
+  "runs": {
+    "GNINA_default_cpu4": {
+      "seconds": 568.8495051,
+      "exhaustiveness": 8,
+      "num_modes": 9,
+      "cpu_per_process": 4,
+      "cnn": "rescore",
+      "input_compounds": 100,
+      "output_poses": 900,
+      "seconds_per_compound": 5.688495051,
+      "estimated_full_pool_days": 119.40460555645525,
+      "ranking_metric": "CNN_VS"
+    },
+    "GNINA_default_cpu16": {
+      "seconds": 389.1927405,
+      "exhaustiveness": 8,
+      "num_modes": 9,
+      "cpu_per_process": 16,
+      "cnn": "rescore",
+      "input_compounds": 100,
+      "output_poses": 900,
+      "seconds_per_compound": 3.891927405,
+      "estimated_full_pool_days": 81.6936733673856,
+      "ranking_metric": "CNN_VS"
+    },
+    "GNINA_default_two_workers": {
+      "seconds": 283.5123146,
+      "exhaustiveness": 8,
+      "num_modes": 9,
+      "cpu_per_process": 8,
+      "cnn": "rescore",
+      "workers": 2,
+      "input_compounds": 100,
+      "output_poses": 900,
+      "seconds_per_compound": 2.8351231460000004,
+      "estimated_full_pool_days": 59.510777089029155,
+      "ranking_metric": "CNN_VS"
+    },
+    "GNINA_default_three_workers": {
+      "seconds": 292.9432815,
+      "exhaustiveness": 8,
+      "num_modes": 9,
+      "cpu_per_process": 6,
+      "cnn": "rescore",
+      "workers": 3,
+      "input_compounds": 100,
+      "output_poses": 900,
+      "seconds_per_compound": 2.929432815,
+      "estimated_full_pool_days": 61.49038834405261,
+      "ranking_metric": "CNN_VS"
+    },
+    "GNINA_mid_two_workers": {
+      "seconds": 207.7890674,
+      "exhaustiveness": 4,
+      "num_modes": 3,
+      "cpu_per_process": 8,
+      "cnn": "rescore",
+      "workers": 2,
+      "input_compounds": 100,
+      "output_poses": 300,
+      "seconds_per_compound": 2.077890674,
+      "estimated_full_pool_days": 43.616055581307194,
+      "ranking_metric": "CNN_VS"
+    },
+    "Vina_fast_ten_workers": {
+      "seconds": 53.0191853,
+      "exhaustiveness": 1,
+      "num_modes": 1,
+      "cpu_per_process": 2,
+      "cnn": "none",
+      "workers": 10,
+      "input_compounds": 100,
+      "output_poses": 100,
+      "seconds_per_compound": 0.5301918529999999,
+      "estimated_full_pool_days": 11.129015409019663,
+      "ranking_metric": "minimizedAffinity"
+    },
+    "GNINA_mid_ten_workers": {
+      "seconds": 137.329483,
+      "exhaustiveness": 4,
+      "num_modes": 3,
+      "cpu_per_process": 2,
+      "cnn": "rescore",
+      "workers": 10,
+      "input_compounds": 100,
+      "output_poses": 300,
+      "seconds_per_compound": 1.37329483,
+      "estimated_full_pool_days": 28.826205528656136,
+      "ranking_metric": "CNN_VS"
+    },
+    "GNINA_mid_twenty_workers": {
+      "seconds": 142.4478915,
+      "exhaustiveness": 4,
+      "num_modes": 3,
+      "cpu_per_process": 1,
+      "cnn": "rescore",
+      "workers": 20,
+      "input_compounds": 100,
+      "output_poses": 300,
+      "seconds_per_compound": 1.424478915,
+      "estimated_full_pool_days": 29.90058731600052,
+      "ranking_metric": "CNN_VS"
+    }
+  },
+  "spearman_rank_correlations_on_same_100_compounds": {
+    "CNN_VS_default_cpu4_vs_mid_ten_workers": 0.8594179417941794,
+    "CNN_VS_mid_ten_vs_twenty_workers": 1.0,
+    "CNN_VS_default_cpu4_vs_mid_two_workers": 0.8594179417941794,
+    "CNN_VS_default_cpu4_vs_default_two_workers": 1.0,
+    "CNN_VS_default_cpu4_vs_fast_Vina_affinity": -0.1517071707170717
+  },
+  "redocking_validation": {
+    "fast_exhaustiveness_1_num_modes_1_RMSD_A": 2.4278100662648923,
+    "mid_exhaustiveness_4_num_modes_3_top_pose_RMSD_A": 0.8680145937713258,
+    "previous_validated_exhaustiveness_8_num_modes_9_RMSD_A": 0.89492
+  },
+  "limits": [
+    "The 100-compound runtime sample is small; full-pool projections are linear estimates, not a guaranteed wall time.",
+    "The sample has no experimentally inactive controls, so score correlation is not validation of enrichment or hit rate.",
+    "The 10-worker Vina-only stage does not use the GNINA CNN and is suitable only as a coarse prioritization experiment pending validation.",
+    "GNINA mid settings passed a single-ligand redocking check but still require broader validation before production screening."
+  ]
+}

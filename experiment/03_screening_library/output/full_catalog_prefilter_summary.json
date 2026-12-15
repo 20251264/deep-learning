@@ -1,0 +1,62 @@
+{
+  "source": "ChEMBL 37 chemreps flat file",
+  "source_release": "ChEMBL_37",
+  "known_potent_DPP4_or_controls_excluded": 3698,
+  "filters": {
+    "RDKit_MW_Da": [
+      200,
+      500
+    ],
+    "RDKit_MolLogP": [
+      -1,
+      5
+    ],
+    "Lipinski_violations": 0,
+    "single_component": true,
+    "heavy_atoms": [
+      15,
+      50
+    ],
+    "net_formal_charge": [
+      -1,
+      1
+    ],
+    "allowed_elements": [
+      "Br",
+      "C",
+      "Cl",
+      "F",
+      "I",
+      "N",
+      "O",
+      "P",
+      "S"
+    ],
+    "reactive_motifs_are_flagged_not_excluded": [
+      "nitrile",
+      "aldehyde",
+      "acyl_halide",
+      "epoxide",
+      "alpha_beta_unsaturated_carbonyl"
+    ]
+  },
+  "counts": {
+    "records_seen": 2897819,
+    "known_potent_or_control": 3698,
+    "invalid_structure": 15,
+    "multicomponent": 120064,
+    "heavy_atoms_outside_15_50": 182981,
+    "charge_outside_minus1_plus1": 2609,
+    "unsupported_element": 13386,
+    "mw_outside_200_500": 467840,
+    "alogp_outside_minus1_5": 285259,
+    "ro5_violations": 8384,
+    "passed": 1813583
+  },
+  "elapsed_seconds": 164.05,
+  "candidate_file": "experiment\\03_screening_library\\output\\chembl37_full_catalog_prefiltered_candidates.csv.gz",
+  "note": "RDKit descriptor values are not identical by definition to ChEMBL's stored descriptors; this is a local reproducible filter over the full catalog, not the exact ChEMBL API filter population.",
+  "source_file_sha256": "ea6181ce8dc7af41974e35b92e1febb0c9dcbe2c62f7ccc4a5d983ac19f696e7",
+  "catalog_reported_compounds": 2921148,
+  "catalog_records_without_structure_in_chemreps": 23329
+}

@@ -1,0 +1,54 @@
+              _             
+             (_)            
+   __ _ _ __  _ _ __   __ _ 
+  / _` | '_ \| | '_ \ / _` |
+ | (_| | | | | | | | | (_| |
+  \__, |_| |_|_|_| |_|\__,_|
+   __/ |                    
+  |___/                     
+
+gnina v1.3.3 master:6fe1ce2   Built Jun 30 2026.
+gnina is based on smina and AutoDock Vina.
+Please cite appropriately.
+
+Commandline: /usr/local/bin/gnina -r /work/experiment/01_structure_validation/input/2iit_chainA_receptor_raw.pdb -l /work/experiment/03_screening_library/output/full_catalog_docking_benchmark_gnina_20way_part5.sdf --autobox_ligand /work/experiment/01_structure_validation/input/2iit_872_reference.sdf --autobox_add 8 --exhaustiveness 4 --num_modes 3 --seed 20261216 --device 0 --cpu 1 --cnn_scoring rescore --out /work/experiment/03_screening_library/output/full_catalog_docking_benchmark_gnina_20way_part5_docked.sdf --log /work/experiment/03_screening_library/output/full_catalog_docking_benchmark_gnina_20way_part5.log
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -8.79       -0.36       0.6741      7.331
+    2       -8.12        0.74       0.6561      7.173
+    3       -8.68       -0.05       0.6547      7.243
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -5.78       -0.75       0.4525      4.843
+    2       -7.34       -0.79       0.4030      5.716
+    3       -7.49       -0.12       0.3573      5.922
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -6.39       -0.58       0.7069      5.838
+    2       -7.83       -0.61       0.6887      5.820
+    3       -8.95        0.52       0.6725      5.529
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -6.71       -0.41       0.6766      6.719
+    2       -6.82       -0.36       0.5765      6.067
+    3       -5.98        0.19       0.5266      4.960
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -6.73       -0.28       0.6267      5.291
+    2       -5.02       -0.74       0.4833      4.822
+    3       -7.22       -0.91       0.4515      4.934

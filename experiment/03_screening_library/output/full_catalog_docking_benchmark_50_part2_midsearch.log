@@ -1,0 +1,414 @@
+              _             
+             (_)            
+   __ _ _ __  _ _ __   __ _ 
+  / _` | '_ \| | '_ \ / _` |
+ | (_| | | | | | | | | (_| |
+  \__, |_| |_|_|_| |_|\__,_|
+   __/ |                    
+  |___/                     
+
+gnina v1.3.3 master:6fe1ce2   Built Jun 30 2026.
+gnina is based on smina and AutoDock Vina.
+Please cite appropriately.
+
+Commandline: /usr/local/bin/gnina -r /work/experiment/01_structure_validation/input/2iit_chainA_receptor_raw.pdb -l /work/experiment/03_screening_library/output/full_catalog_docking_benchmark_50_part2.sdf --autobox_ligand /work/experiment/01_structure_validation/input/2iit_872_reference.sdf --autobox_add 8 --exhaustiveness 4 --num_modes 3 --seed 20261216 --device 0 --cpu 8 --cnn_scoring rescore --out /work/experiment/03_screening_library/output/full_catalog_docking_benchmark_50_part2_midsearch_docked.sdf --log /work/experiment/03_screening_library/output/full_catalog_docking_benchmark_50_part2_midsearch.log
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -8.65       -0.51       0.8244      6.320
+    2       -6.58       -0.51       0.7783      5.171
+    3       -9.50       -0.48       0.7495      6.259
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -8.02       -0.63       0.9466      5.365
+    2       -7.59        0.32       0.8374      5.940
+    3       -7.43        0.28       0.7797      5.503
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -6.44       -0.77       0.2925      5.780
+    2       -6.58       -0.88       0.2683      5.879
+    3       -6.76       -0.80       0.2641      5.838
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -8.05        0.94       0.5444      6.457
+    2       -7.84       -0.79       0.4758      6.237
+    3       -8.40        1.34       0.3986      6.231
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -6.29       -0.61       0.6070      5.538
+    2       -6.16       -0.56       0.5663      5.776
+    3       -6.47       -0.63       0.5251      5.489
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -7.29       -0.64       0.6355      5.618
+    2       -9.54       -0.09       0.5640      5.771
+    3       -7.67       -0.34       0.4860      5.373
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -6.03       -0.48       0.5617      5.424
+    2       -6.56       -1.17       0.4666      5.801
+    3       -5.77       -0.45       0.4170      5.305
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -8.44       -0.14       0.7436      5.873
+    2       -8.86       -0.53       0.5266      5.927
+    3       -8.68       -0.49       0.5017      5.917
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -5.97       -0.18       0.6943      5.224
+    2       -6.74       -0.48       0.4829      4.459
+    3       -5.60       -0.40       0.4128      4.918
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -8.32        2.07       0.6432      6.153
+    2       -6.09        0.37       0.3388      4.447
+    3       -6.03       -0.07       0.2785      4.304
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -9.69       -0.67       0.7413      6.923
+    2       -7.94        0.09       0.6209      6.835
+    3       -7.93       -0.74       0.5206      6.469
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -7.89       -0.28       0.7254      5.769
+    2       -7.36       -0.31       0.7180      5.849
+    3       -8.18       -0.31       0.6812      5.801
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -6.86       -1.27       0.6450      7.312
+    2       -7.02       -0.78       0.5662      6.458
+    3       -6.91       -1.38       0.5308      6.916
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -7.01       -0.48       0.7840      7.377
+    2       -7.50       -0.48       0.7392      7.164
+    3       -5.39       -0.18       0.5348      6.043
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -9.66       -0.33       0.8130      7.269
+    2       -8.46       -0.51       0.6965      7.100
+    3       -7.74       -0.51       0.6073      6.934
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -6.60       -0.31       0.5579      6.171
+    2       -5.51       -0.35       0.4632      5.618
+    3       -4.85       -0.35       0.3981      4.928
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -8.77       -0.94       0.6443      6.545
+    2       -9.68        0.27       0.5576      6.202
+    3       -8.17       -1.06       0.5272      6.352
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -6.39        0.39       0.9273      5.283
+    2       -7.69        0.84       0.8922      5.129
+    3       -5.34       -0.17       0.7552      5.450
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1      -10.40        0.47       0.8595      6.956
+    2       -8.87        0.53       0.8362      7.190
+    3       -7.02        0.67       0.7254      6.621
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -6.00       -0.12       0.4480      5.903
+    2       -6.67       -0.41       0.4411      5.865
+    3       -5.58       -0.30       0.4332      6.022
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -8.54        0.15       0.7440      5.787
+    2       -8.36        0.51       0.5927      6.263
+    3       -8.20       -0.53       0.4551      5.744
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -5.40        0.18       0.8728      6.165
+    2       -5.22       -0.42       0.7077      5.993
+    3       -7.24       -0.33       0.6878      6.041
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -7.28       -0.15       0.9266      6.226
+    2       -7.30        0.03       0.8986      5.798
+    3       -7.37        0.31       0.8751      5.610
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -5.96       -0.58       0.7270      5.165
+    2       -7.08        0.99       0.6494      5.197
+    3       -6.51       -0.37       0.3994      4.771
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -7.96        0.59       0.8533      7.113
+    2       -7.12       -0.66       0.7922      6.445
+    3       -7.16        1.57       0.7713      6.840
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1      -10.11       -0.46       0.5919      7.079
+    2       -6.16       -0.79       0.4310      5.855
+    3       -7.57       -0.03       0.3690      6.364
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -9.38       -0.60       0.8667      6.945
+    2       -7.56        0.38       0.5572      5.265
+    3       -6.53       -0.63       0.4024      5.326
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -5.19       -0.79       0.3653      6.041
+    2       -8.52       -0.65       0.3521      6.569
+    3       -5.01       -0.71       0.3240      5.876
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -6.94       -0.60       0.7559      6.557
+    2       -7.21        1.04       0.6438      6.751
+    3       -7.85        1.81       0.5996      6.614
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -8.24       -0.27       0.2496      6.023
+    2       -9.33        0.52       0.2117      5.865
+    3       -7.12        0.13       0.2056      5.928
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -9.59        2.63       0.6854      5.985
+    2       -5.86       -1.14       0.6271      4.987
+    3       -9.02        0.86       0.5591      5.943
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -8.95       -0.41       0.7745      6.577
+    2       -6.96       -0.26       0.4056      5.242
+    3       -9.22       -0.34       0.3848      5.796
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -7.16       -1.28       0.4008      6.414
+    2       -8.88        0.85       0.3708      6.986
+    3       -6.43       -1.37       0.3312      5.745
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -6.22       -0.92       0.5536      6.058
+    2       -6.82       -0.82       0.5128      6.565
+    3       -8.48        0.58       0.4844      6.781
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -7.40       -0.51       0.8433      5.731
+    2       -6.30       -0.38       0.6977      5.070
+    3       -5.68        0.37       0.6317      4.663
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -7.51       -0.74       0.5955      6.337
+    2       -7.78       -0.83       0.5813      6.954
+    3       -5.95       -1.03       0.4992      5.861
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -8.03       -0.13       0.8592      6.743
+    2       -7.44       -0.64       0.8242      6.847
+    3       -7.07       -0.55       0.6938      6.235
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -5.99       -1.32       0.6605      5.826
+    2       -6.02       -0.57       0.4163      6.066
+    3       -5.62       -0.68       0.4139      5.482
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -7.38       -1.04       0.5600      6.484
+    2       -7.13       -1.34       0.5361      6.617
+    3       -8.41       -0.84       0.4993      5.461
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -8.13       -0.44       0.3563      5.855
+    2       -7.94       -1.24       0.2909      5.052
+    3       -6.19       -0.34       0.2718      4.594
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -6.70       -0.20       0.5249      6.384
+    2       -7.13        0.09       0.4865      6.240
+    3       -6.67        1.19       0.4781      6.641
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -8.55        0.94       0.7315      6.928
+    2       -9.14        1.45       0.5978      6.758
+    3       -8.99       -0.21       0.5817      6.405
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -7.48        0.46       0.8305      7.369
+    2       -7.88        0.11       0.8137      7.182
+    3       -7.18       -0.26       0.8054      7.184
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -6.03        0.31       0.5688      6.150
+    2       -5.61       -1.79       0.3334      5.545
+    3       -6.99       -2.00       0.3047      5.636
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -5.44       -0.48       0.3932      5.082
+    2       -5.11       -0.34       0.3467      4.944
+    3       -5.61       -0.37       0.2458      4.001
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -9.88        0.83       0.7958      7.036
+    2       -9.73        0.47       0.7072      7.573
+    3       -8.42        0.83       0.6099      6.835
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -6.54       -0.48       0.6589      5.073
+    2       -6.20       -0.53       0.6563      4.420
+    3       -6.70       -0.37       0.6542      4.776
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -7.07       -0.77       0.3923      5.687
+    2       -6.13       -0.80       0.3116      4.824
+    3       -6.23       -0.77       0.3062      5.281
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -3.81       -0.20       0.5505      4.611
+    2       -3.66       -0.21       0.5485      4.298
+    3       -4.68       -0.18       0.5172      4.732
+Using random seed: 20261216
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1      -10.01       -0.35       0.7080      6.912
+    2       -8.60       -0.70       0.6839      6.561
+    3       -8.61       -0.69       0.6717      6.381

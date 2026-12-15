@@ -1,0 +1,13 @@
+{
+  "source": "experiment\\03_screening_library\\output\\chembl37_full_catalog_prefiltered_candidates.csv.gz",
+  "seed": 20261216,
+  "requested_sample_size": 100,
+  "prepared_count": 100,
+  "embedding_failures": [],
+  "MMFF_optimized": 100,
+  "MMFF_parameters_unavailable": [],
+  "method": "reservoir sampling over the full filtered candidate file, followed by RDKit ETKDGv3 and MMFF optimization when parameters are available",
+  "elapsed_seconds": 4.68,
+  "sdf": "experiment\\03_screening_library\\output\\full_catalog_docking_benchmark_100.sdf",
+  "csv": "experiment\\03_screening_library\\output\\full_catalog_docking_benchmark_100.csv"
+}

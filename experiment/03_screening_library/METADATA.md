@@ -1,55 +1,99 @@
-# ChEMBL DPP-4 후보 스크리닝 목록 선정
+# ChEMBL 전체 구조 기반 DPP-4 스크리닝 후보 구성 및 처리량 점검
 
-## 왜 목록과 규모를 정했나
+## 단계의 목적과 현재 결론
 
-앞서 사용한 ChEMBL 활성 화합물 24개는 실행 점검용 양성 대조군이어서 신규 후보 탐색에 사용할 수 없습니다. 대규모 계산은 처리 자원에 비해 매우 클 수 있으므로, 실제 스크리닝에 넣을 별도의 화합물 목록과 범위를 먼저 정했습니다. 이번 목록은 전체 ChEMBL을 대표하는 목록이 아니라, 제한된 자원으로 시작하는 **첫 탐색용 다양성 표본**입니다.
+앞서 만든 1,000개 목록은 6,000개 표본에서 추린 초기 실행용 목록이었습니다. 전체 ChEMBL을 대표하지 않으므로, 이번에는 ChEMBL 37의 구조 자료를 모두 순회해 저비용 구조·물성 기준을 적용했습니다. 그 결과 **1,813,583개**가 다음 단계의 후보 풀에 남았습니다.
 
-## 자료 출처와 모집단
+이 숫자는 도킹을 통과한 화합물 수나 활성 후보 수가 아닙니다. 아직 이 전체 후보 풀에 GNINA을 실행하지 않았고, 계산상 우선순위를 정하지도 않았습니다. 현재 측정한 처리량으로는 전체 GNINA 계산이 약 29일 연속 실행에 해당합니다. 따라서 모델 기반 추가 우선순위화와 재시작 가능한 배치 실행이 필요합니다.
 
-- 자료: ChEMBL Web Services, ChEMBL 37 (배포일 2026-05-01), 전체 고유 화합물 2,921,148개.
-- 공식 API의 물성 필터를 적용한 조회 모집단은 1,900,226개였습니다. 기준은 ChEMBL Rule-of-Five 위반 0개, 분자량 200–500 Da, ALogP -1–5입니다. ChEMBL은 분자 정보·물성 조회, 조건 필터, 정렬과 페이지 단위 응답을 지원합니다. 물성은 원칙적으로 염을 제거한 부모 구조를 기준으로 계산됩니다([ChEMBL API 설명](https://github.com/chembl/GLaDOS-docs/blob/master/web-services/chembl-data-web-services.md), [물성 계산 기준](https://chembl.gitbook.io/chembl-interface-documentation/frequently-asked-questions/drug-and-compound-questions)).
-- 이 모집단에서 서로 겹치지 않는 1,000개 페이지 6개를 시드 `20261215`로 뽑아 6,000개 사전 표본을 만들었습니다. 각 페이지는 ChEMBL ID 순으로 정렬된 결과의 1,000개 연속 기록이므로, 개별 분자를 전체 모집단에서 하나씩 단순 무작위 추출한 표본과 같지는 않습니다. 실제 페이지 위치는 `input/sampling_manifest.json`에 저장했습니다.
-- 자료 준비 스크립트는 사람 DPP4 표적 `CHEMBL284`의 표준·중복 아님 활성 기록 중 pChEMBL 6 이상인 4,123건도 저장했습니다. 이 기록에는 서로 다른 화합물 ID 3,698개가 있습니다. pChEMBL 6 이상인 DPP-4 화합물과 이전 양성 대조군을 후보 목록에서 제외했습니다.
+## 자료 출처와 전체 순회
 
-## 후보 목록의 선택 기준
+- 자료: [ChEMBL 37 공식 대량 다운로드](https://ftp.ebi.ac.uk/pub/databases/chembl/ChEMBLdb/releases/chembl_37/)의 `chembl_37_chemreps.txt.gz` (압축 약 279 MB).
+- 공식 체크섬: SHA-256 `ea6181ce8dc7af41974e35b92e1febb0c9dcbe2c62f7ccc4a5d983ac19f696e7` ([체크섬 파일](https://ftp.ebi.ac.uk/pub/databases/chembl/ChEMBLdb/releases/chembl_37/checksums.txt)). 압축 파일은 로컬 캐시에 두고 Git 저장소에는 넣지 않았습니다.
+- ChEMBL 37에는 2,921,148개 화합물이 기록되어 있습니다. 구조 자료에는 SMILES가 있는 2,897,819개 레코드가 들어 있었으며, 23,329개 차이는 구조 파일에서 읽을 수 있는 SMILES가 없는 레코드에 해당합니다.
+- 공식 문서는 전체 화합물 구조 SDF와 데이터베이스 덤프를 대량 다운로드할 수 있다고 안내합니다([ChEMBL 다운로드 안내](https://chembl.gitbook.io/chembl-interface-documentation/downloads), [구조 자료 질문](https://chembl.gitbook.io/chembl-interface-documentation/frequently-asked-questions/drug-and-compound-questions)).
+- ChEMBL 데이터 이용 조건과 인용은 공식 배포본의 `LICENSE`, `REQUIRED.ATTRIBUTION`을 따릅니다. 데이터베이스 라이선스는 CC BY-SA 3.0입니다.
 
-사전 표본 6,000개에 다음 기준을 적용해 4,823개의 고유 구조를 남겼습니다.
+## 저비용 필터와 결과
 
-- ChEMBL의 물성 조건 외에도 단일 성분 구조, 소분자, 중원자 15–50개, 순전하 -1–+1, 원소 C/N/O/S/P/F/Cl/Br/I 조건을 적용했습니다.
-- GNINA의 일반 비공유결합 도킹 절차에서 해석하기 어려운 붕소, 니트릴, 알데하이드, 아실 할라이드, 에폭사이드, α,β-불포화 카보닐 작용기는 이번 프로젝트 기준으로 제외했습니다. 특히 니트릴이나 붕소를 포함한 구조에는 공유결합 또는 가역 공유결합 억제제가 있을 수 있습니다. 이는 이번 스크리닝을 위한 보수적인 선택이지, 해당 구조가 약물로 부적절하다는 뜻은 아닙니다.
-- 이미 보고된 활성 구조를 되풀이하지 않도록 저장된 DPP-4 pChEMBL 6 이상 ID와 24개 양성 대조군 ID를 제외했습니다. 최종 목록과 알려진 활성 ID 사이 중복은 0개입니다.
-- 4,823개 중 Morgan 반경 2, 2,048비트 지문을 이용해 MaxMin 구조 다양성 선택으로 1,000개를 골랐습니다(시드 `20261215`). 평균 쌍별 Tanimoto 유사도는 약 0.105, 평균 최근접 구조 유사도는 약 0.237입니다.
+`filter_full_chembl37.py`가 압축 구조 파일을 스트리밍으로 읽고 12개 CPU 작업으로 처리했습니다. DPP-4 pChEMBL 6 이상 기록 화합물 3,698개와 앞서 사용한 양성 대조군은 제외했습니다. 이 구조 ID 목록은 `input/chembl37_dpp4_pchembl_ge6_activities.json` 및 기존 대조군 표에서 가져왔습니다.
 
-## 왜 1,000개로 시작하나
+| 순서대로 적용한 기준 | 제외 수 |
+| --- | ---: |
+| 알려진 pChEMBL 6 이상 DPP-4 화합물 및 양성 대조군 | 3,698 |
+| 유효하지 않은 SMILES | 15 |
+| 다중 성분 구조(염 등) | 120,064 |
+| 중원자 15–50개 범위 밖 | 182,981 |
+| 순전하 -1–+1 범위 밖 | 2,609 |
+| C/N/O/S/P/F/Cl/Br/I 이외 원소 포함 | 13,386 |
+| RDKit 분자량 200–500 Da 범위 밖 | 467,840 |
+| RDKit MolLogP -1–5 범위 밖 | 285,259 |
+| RDKit Lipinski 위반 1개 이상 | 8,384 |
+| **필터 통과** | **1,813,583** |
 
-ChEMBL 전체 292만 개를 한 번에 처리하지 않고 1,000개로 범위를 제한했습니다. 이전 24개 파일럿의 실행 시간 158초를 단순 비례 적용하면 1,000개에 약 1시간 50분이라는 산술값이지만, 그 파일럿은 알려진 활성 물질과 기본 상자 여유값을 사용했습니다. 이번 후보 집합과 `--autobox_add 8` 설정의 실제 실행 시간은 다를 수 있으므로 이 값은 예상 시간이나 보장된 처리 시간이 아닙니다. 1,000개는 모델·필터 순서를 정한 뒤 첫 실제 후보 탐색을 수행하고, 실제 처리량을 측정하기 위한 범위입니다.
+제외 수는 표의 순서대로 처음 위반한 기준에만 한 번씩 집계했습니다. 구조 자료에 없는 23,329개는 위 표의 입력 레코드 수에 포함되지 않습니다. 실제 ChEMBL API의 저장 물성으로 조회한 1,900,226개와 이번 수치가 완전히 같지는 않습니다. 이번 전체 계산은 chemreps의 SMILES에서 RDKit으로 물성을 다시 계산했기 때문에, 저장 물성과 정의·반올림 차이가 있을 수 있습니다.
 
-선정 규모는 물성 필터 모집단 1,900,226개의 약 0.053%, ChEMBL 전체의 약 0.034%입니다. 이후 실행 시간과 결과를 확인한 다음 더 넓힐지 결정할 수 있습니다.
+반응성 작용기는 일괄 제외하지 않고 니트릴, 알데하이드, 아실 할라이드, 에폭사이드, α,β-불포화 카보닐 표지를 후보표에 보존했습니다. 특히 DPP-4 억제제 중에는 니트릴이 촉매 잔기 Ser630과 가역 공유결합을 형성하는 계열이 알려져 있습니다([DPP-IV–삭사글립틴 결합 연구](https://pmc.ncbi.nlm.nih.gov/articles/PMC2222712/)). 이전 1,000개 초기 목록은 니트릴을 포함한 일부 작용기를 제외했으므로 전체 후보 풀을 대신하지 않습니다. 이번 전체 순회 기준에서는 이 편향을 수정했습니다.
 
-## 실제 결과와 해석
+**한계:** pChEMBL 6 이상 기록이 없다는 것은 실험적으로 비활성이라는 뜻이 아닙니다. ChEMBL 구조 파일에는 분자 유형 메타데이터가 함께 들어 있지 않으므로 이번 전체 필터는 개별 `molecule_type` 필드를 직접 적용하지 않았습니다. 필터 통과 여부도 결합력이나 약효를 뜻하지 않습니다.
 
-- 선택된 구조: 1,000개 (ChEMBL ID 및 입체화학 SMILES 중복 없음)
-- 3차원 구조: 1,000개 모두 RDKit ETKDGv3로 생성했습니다. 생성에 실패한 3개는 기록하고 다음 MaxMin 순위 구조로 대체했습니다. MMFF 최적화는 1,000개 모두 적용됐습니다.
-- 물성 범위: 중원자 15–37개, ChEMBL 분자량 203.25–499.61 Da, ALogP -0.98–5.00.
-- 구조 다양성 요약: `output/screening_library_summary.json`.
-- 실험적 DPP-4 활성이 확인된 음성 대조군을 구성한 것이 아닙니다. 알려진 강한 활성 기록이 없다는 뜻은 **비활성**이라는 뜻이 아닙니다. 스크리닝 후의 GNINA 점수와 물성·ADMET 모델 예측을 실험값으로 표현하지 않습니다.
-- 아직 이 1,000개를 GNINA로 스크리닝하지 않았고, 통과·제외 모델 순서와 필터 기준도 미정입니다. 이번 단계는 목록 선정이며 실제 후보 선별 결과는 없습니다.
+## 계산 자원과 GNINA 처리량 비교
+
+로컬 시스템은 RTX 4060 8 GB, Docker에서 인식되는 CPU 28개, 메모리 약 16 GB입니다. GNINA v1.3.3을 ChEMBL 후보에서 시드로 뽑은 동일한 100개 화합물에 실행했습니다. 이 100개는 3D 구조 생성에 모두 성공했고, MMFF 매개변수를 모두 사용할 수 있었습니다.
+
+| 설정 | 병렬 작업 | 100개 실행 시간 | 전체 1,813,583개 단순 환산 |
+| --- | ---: | ---: | ---: |
+| GNINA 기본 탐색, `exhaustiveness=8`, 자세 9개 | CPU 4 | 569초 | 119일 |
+| 같은 GNINA 설정 | CPU 16 | 389초 | 82일 |
+| 같은 GNINA 설정 | CPU 8 × 작업 2개 | 284초 | 60일 |
+| 같은 GNINA 설정 | CPU 6 × 작업 3개 | 293초 | 61일 |
+| GNINA 중간 탐색, `exhaustiveness=4`, 자세 3개 | CPU 8 × 작업 2개 | 208초 | 44일 |
+| 같은 GNINA 중간 탐색 | CPU 2 × 작업 10개 | 137초 | 29일 |
+| 같은 GNINA 중간 탐색 | CPU 1 × 작업 20개 | 142초 | 30일 |
+| CNN 없는 초벌 Vina 탐색, `exhaustiveness=1`, 자세 1개 | CPU 2 × 작업 10개 | 53초 | 11일 |
+
+전체 환산은 100개 표본의 선형 외삽입니다. 분자 크기, 실패·재시도, 준비·저장 시간과 장시간 운용을 반영한 보장 시간이 아닙니다. GPU 사용은 실행 중 변동이 컸으며, 단순히 GPU 작업 수를 늘린다고 처리량이 계속 늘지는 않았습니다. 중간 GNINA 설정에서 20개 동시 작업은 10개보다 빨라지지 않았습니다.
+
+중간 GNINA 설정의 기준 리간드 재도킹 최고 자세 RMSD는 0.868 Å로, 기존 `exhaustiveness=8` 설정의 0.895 Å와 비슷했습니다. 반대로 빠른 초벌 `exhaustiveness=1`, 자세 1개 설정은 RMSD 2.428 Å였습니다. 중간 GNINA 점수 순위는 기본 설정과 Spearman ρ=0.859였고, CNN 없는 초벌 Vina 점수 순위와 GNINA 기본 점수 순위의 상관은 ρ=-0.152였습니다. 따라서 초벌 Vina 점수만으로 GNINA에 넘길 후보를 자르면 유효성 확인이 필요합니다.
+
+100개 표본은 처리량과 설정 비교용이며 실험적 비활성 대조군이 없습니다. 이 결과로 가상 스크리닝의 hit rate나 농축 성능을 검증한 것은 아닙니다. 중간 설정은 단일 기준 리간드 재도킹은 통과했지만 더 넓은 검증이 남아 있습니다.
+
+## 다음 단계
+
+1. DPP-4 전체 ChEMBL 활성 자료를 모아 표적 특이적 QSAR/머신러닝 점수의 교차검증 성능을 평가합니다.
+2. 모델이 충분한 일반화 성능을 보이는 경우 전체 181만 후보에 빠른 예측을 적용하고, 구조 다양성을 보존하는 후속 평가 규모를 정합니다. 성능이 부족하면 GNINA 전체 후보 실행과 장기 처리 비용을 비교해 범위를 결정합니다.
+3. 후속 GNINA 실행은 처리량에 맞춰 작은 재시작 가능 배치로 저장하고, 점수·실패 ID·진행 수를 남깁니다.
+
+현재는 전체 후보 목록과 100개 설정 비교까지 완료했습니다. 181만 개 GNINA 전체 실행은 아직 시작하지 않았습니다.
 
 ## 재현 방법
 
-저장소 최상위 폴더에서 ChEMBL 자료를 받고 1,000개 구조 목록을 생성합니다.
+먼저 공식 파일을 다음 위치에 내려받고 체크섬을 확인합니다. 저장소 바깥의 로컬 캐시 위치는 예시이며 필요하면 바꿉니다.
 
 ```powershell
-python experiment/03_screening_library/fetch_screening_pool.py
-python experiment/03_screening_library/prepare_screening_library.py
+curl.exe -L --fail --retry 10 --retry-all-errors --continue-at - `
+  -o C:\Users\DS\deep-learning\cache\chembl_37_chemreps.txt.gz `
+  https://ftp.ebi.ac.uk/pub/databases/chembl/ChEMBLdb/releases/chembl_37/chembl_37_chemreps.txt.gz
+Get-FileHash C:\Users\DS\deep-learning\cache\chembl_37_chemreps.txt.gz -Algorithm SHA256
+python experiment/03_screening_library/filter_full_chembl37.py `
+  --input C:\Users\DS\deep-learning\cache\chembl_37_chemreps.txt.gz --workers 12 --chunk-size 5000
 ```
 
-API 응답은 실행 시점에 달라질 수 있습니다. 이번 샘플의 원자료, 페이지 위치, 조회 조건과 선정 목록을 아래 파일에 보존했습니다.
+GNINA 설정 비교 표본은 다음처럼 준비하고, `full_catalog_docking_benchmark_summary.json`에 기록된 조건으로 실행했습니다.
 
-## 파일 안내
+```powershell
+python experiment/03_screening_library/prepare_docking_benchmark.py
+python experiment/03_screening_library/split_docking_benchmark.py
+python experiment/03_screening_library/summarize_full_catalog_benchmark.py
+```
 
-- 6,000개 사전 표본과 페이지 위치: `input/chembl37_random_druglike_pool.csv`, `input/sampling_manifest.json`
-- 알려진 DPP-4 활성 기록: `input/chembl37_dpp4_pchembl_ge6_activities.json`
-- 최종 1,000개 구조와 물성표: `output/chembl37_dpp4_screening_library_1000.sdf`, `.csv`
-- 선택 기준과 제외 수: `output/screening_library_manifest.json`
-- 구조 다양성 및 최종 자료 점검 요약: `output/screening_library_summary.json`
+GNINA 비교 실행은 Docker 이미지 `gnina/gnina:v1.3.3`, 수용체 `experiment/01_structure_validation/input/2iit_chainA_receptor_raw.pdb`, 박스 기준 리간드 `2iit_872_reference.sdf`, 난수 시드 `20261216`, `--autobox_add 8`을 사용했습니다. 중간 설정은 각 분할 입력에 `--exhaustiveness 4 --num_modes 3 --device 0 --cpu 2 --cnn_scoring rescore`를 적용해 10개 컨테이너를 동시에 실행했습니다. 동일한 10개 입력에 `--cpu 1`을 적용한 20작업 비교도 수행했습니다. 컨테이너별 실제 명령·점수·출력은 `output/full_catalog_docking_benchmark_gnina_10way_part*` 및 `...gnina_20way_part*` 파일에 남아 있습니다.
+
+## 주요 파일
+
+- 전체 후보 풀(압축 표): `output/chembl37_full_catalog_prefiltered_candidates.csv.gz`
+- 필터 기준과 통과·제외 수: `output/full_catalog_prefilter_summary.json`
+- 전체 순회 스크립트: `filter_full_chembl37.py`
+- 처리량·점수 비교 요약 및 화합물별 점수: `output/full_catalog_docking_benchmark_summary.json`, `output/full_catalog_docking_benchmark_scores.csv`
+- 100개 표본 생성 스크립트와 입력: `prepare_docking_benchmark.py`, `output/full_catalog_docking_benchmark_100.sdf`
+- 이전 1,000개 표본의 선정 기록과 파일: `output/screening_library_manifest.json`, `output/chembl37_dpp4_screening_library_1000.csv`, `.sdf`
