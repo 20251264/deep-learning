@@ -140,3 +140,11 @@
 - 파일럿에서 기본 `--autobox_add 4`보다 `--autobox_add 8`을 사용했을 때 상자 밖 재시도 메시지가 10회에서 2회로 줄었다. 기준 리간드 재도킹도 9개 자세와 RMSD `0.894920 Å`를 얻었다. 후속 파일럿에서 시험할 설정이며 대규모 스크리닝의 최종 설정으로 확정한 것은 아니다.
 - 수용체 PDB의 Open Babel 방향족 결합 해석 경고는 PDBQT 대체 입력 비교로 GNINA 실행 중에는 피할 수 있었지만, PDBQT 변환 단계에서 경고가 남았다. 기준 리간드 하나의 결과가 동일했다는 점만 확인했으며, 수용체 준비와 광범위한 도킹 순위의 정확성이 검증된 것은 아니다.
 - 수용체·상자 진단의 조건과 원자료는 `experiment/01_structure_validation/METADATA.md`와 `experiment/02_chembl_pilot/METADATA.md`에 기록했다.
+
+## 10. ChEMBL DPP-4 QSAR 기준 모델 (2026-12-15)
+
+- 사람 DPP-4(`CHEMBL284`)의 ChEMBL 37 표준 활성자료에서 정확한 IC50 기록 4,278건을 모으고, 화합물별 중앙값으로 통합해 3,920개 구조를 QSAR 입력으로 구성했습니다. 고유 Murcko scaffold는 비고리 구조를 각각 별도 그룹으로 처리했을 때 1,422개입니다.
+- RDKit Morgan 지문(radius 2, 2048 bit)과 `RandomForestRegressor`를 사용했습니다. Murcko scaffold GroupKFold 5겹 검증 MAE 0.624, RMSE 0.854, R² 0.499였으며, 단순 평균 기준선 MAE는 0.959였습니다.
+- 이 검증 결과는 모델을 후보 우선순위화에 시험할 근거는 되지만, 화학 계열 외삽의 불확실성과 ChEMBL 문헌 간 assay 차이를 해결하지는 않습니다. 예측값은 실험 활성이나 임상 효능이 아닙니다.
+- 원자료, 준비 코드, 검증 예측 및 그림은 `experiment/03_screening_library/`에 보관했습니다. 전체 라이브러리 점수화와 점수에 따른 GNINA 후보 범위는 별도 단계에서 기록합니다.
+- 시각화 지침 출처: Kassis, T. et al. (2026). *Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents*. arXiv:2609.00065. https://arxiv.org/abs/2609.00065

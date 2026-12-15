@@ -1,0 +1,34 @@
+{
+  "source_release": "ChEMBL_37",
+  "target_chembl_id": "CHEMBL284",
+  "records_pchembl_ge6": 4123,
+  "records_pchembl_lt6": 809,
+  "total_activity_records": 4932,
+  "unique_molecule_ids": 4421,
+  "unique_molecule_ids_with_smiles": 4417,
+  "smiles_recovered_from_chemreps": 766,
+  "activity_record_molecule_id_overlap_between_snapshots": 47,
+  "standard_type_counts": {
+    "IC50": 4278,
+    "Ki": 628,
+    "Kd": 22,
+    "EC50": 4
+  },
+  "standard_relation_counts": {
+    "=": 4932
+  },
+  "ic50_exact_valid_unique_compounds": 3920,
+  "ic50_exact_valid_compounds_with_repeated_records": 232,
+  "ic50_compound_median_pchembl_min_max": [
+    4.0,
+    10.1
+  ],
+  "ic50_compound_median_pchembl_ge6_lt6": {
+    "pchembl_ge_6": 3246,
+    "pchembl_lt_6": 674
+  },
+  "unique_murcko_scaffolds_ic50": 1410,
+  "activity_table": "experiment\\03_screening_library\\input\\chembl37_dpp4_qsar_activity_dataset.csv",
+  "ic50_model_table": "experiment\\03_screening_library\\input\\chembl37_dpp4_ic50_compound_medians.csv",
+  "limitation": "Aggregating repeated ChEMBL measurements by median is a modeling choice; scaffold-split validation is required before using predictions to prioritize the full library."
+}

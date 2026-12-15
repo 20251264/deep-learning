@@ -42,6 +42,30 @@ experiment/
   03_screening_library/       # ChEMBL에서 선정한 1,000개 스크리닝 입력 목록
 ```
 
+## DPP-4 QSAR 학습자료 준비 (2026-12)
+
+GNINA 전체 도킹의 처리량이 현재 장비에서 약 29일로 단순 추산되어, 전체 라이브러리의 우선순위를 정할 수 있는 표적 특이 QSAR 자료가 있는지 먼저 확인했습니다. ChEMBL 37에서 사람 DPP-4(CHEMBL284)의 표준화·중복 제거 활성 기록 중 pChEMBL 값이 있는 자료를 수집했습니다. 이는 계산량을 줄이기 위한 우선순위 모델 검토이며, 도킹을 대체하거나 실제 활성을 보장하는 단계는 아닙니다.
+
+| 항목 | 결과 |
+| --- | ---: |
+| 전체 활성 기록 | 4,932 |
+| 고유 화합물 ID | 4,421 |
+| 구조(SMILES)가 연결된 고유 화합물 | 4,417 |
+| 정확한 IC50 기록을 중앙값으로 통합한 학습 후보 | 3,920 |
+| IC50 화합물 자료의 고유 Murcko 골격 | 1,410 |
+| 중앙값 pChEMBL ≥ 6 / < 6 | 3,246 / 674 |
+
+구조 계열이 겹친 채 무작위로 학습·평가 자료를 나누면 성능이 과대평가될 수 있어, 다음 단계는 Murcko 골격 기준 분할 검증을 사용하는 기준 QSAR 모델입니다. pChEMBL ≥6은 알려진 활성 기록을 바탕으로 한 운영상 구분이며, <6도 실험적 비활성을 뜻하지 않습니다. 서로 다른 실험법·문헌의 측정치를 합쳤고 반복 기록은 화합물별 중앙값으로 통합했으므로, 예측 점수는 실험값이 아닙니다.
+
+자료 생성 재현 명령:
+
+```powershell
+python experiment/03_screening_library/fetch_dpp4_activity_training_data.py
+python experiment/03_screening_library/prepare_dpp4_qsar_dataset.py --chemreps C:\Users\DS\deep-learning\cache\chembl_37_chemreps.txt.gz
+```
+
+자세한 원자료 출처·조회 조건·파일 목록은 `03_screening_library/METADATA.md`를, 계산 요약은 `03_screening_library/input/dpp4_qsar_dataset_summary.json`을 참고하세요.
+
 각 단계 폴더의 `METADATA.md`에서 데이터 출처, 프로그램과 버전, 실행 조건, 결과, 한계를 확인할 수 있습니다. 아직 정하지 않은 프로젝트 항목은 `../skill/project_brief.md`를 참고하세요.
 
 ## 실험 기록에 포함할 설명
@@ -55,3 +79,22 @@ experiment/
 - **한계:** 결과만으로 알 수 없는 점과 추가 확인이 필요한 사항
 
 결과가 없거나 단계를 생략한 경우에도 그 이유와 현재 상태를 기록합니다. 이후의 모든 실험 기록에도 이 원칙을 적용합니다.
+
+## DPP-4 활성자료 QSAR 기준 모델 결과
+
+ChEMBL 37 사람 DPP-4 활성자료에서 정확한 IC50 측정값을 화합물별 중앙값으로 통합한 3,920개를 사용했습니다. RDKit Morgan 지문(radius 2, 2048 bit)을 입력으로 하는 랜덤포레스트 회귀 모델을 만들고, Murcko 골격 기준 5겹 GroupKFold로 평가했습니다.
+
+| 지표 | 골격 분할 교차검증 |
+| --- | ---: |
+| MAE | 0.624 pChEMBL |
+| RMSE | 0.854 pChEMBL |
+| R² | 0.499 |
+| 단순 학습 평균 기준선 MAE | 0.959 pChEMBL |
+
+기준선보다 예측 오차는 작았지만, 새로운 화학 계열에 대한 예측은 여전히 불확실합니다. pChEMBL 오차 0.624는 대략 수 배의 IC50 차이에 해당할 수 있으므로, 점수를 실제 효능으로 해석하지 않습니다. 전체 라이브러리 점수화는 다음 단계에서 후보 우선순위 자료로만 만들고, 검증 성능과 구조 계열 적용 범위를 함께 살펴본 뒤 GNINA 처리 규모를 정합니다.
+
+- 예측·검증 요약: `03_screening_library/output/dpp4_qsar_scaffold_cv_summary.json`
+- 화합물별 out-of-fold 예측: `03_screening_library/output/dpp4_qsar_scaffold_cv_predictions.csv`
+- 시각화: `03_screening_library/output/figures/dpp4_qsar_scaffold_cv.png`, `dpp4_qsar_fold_mae.png`
+- 재현 스크립트: `03_screening_library/train_validate_dpp4_qsar.py`, `plot_dpp4_qsar_validation.py`
+

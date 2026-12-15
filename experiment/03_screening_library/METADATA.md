@@ -97,3 +97,62 @@ GNINA 비교 실행은 Docker 이미지 `gnina/gnina:v1.3.3`, 수용체 `experim
 - 처리량·점수 비교 요약 및 화합물별 점수: `output/full_catalog_docking_benchmark_summary.json`, `output/full_catalog_docking_benchmark_scores.csv`
 - 100개 표본 생성 스크립트와 입력: `prepare_docking_benchmark.py`, `output/full_catalog_docking_benchmark_100.sdf`
 - 이전 1,000개 표본의 선정 기록과 파일: `output/screening_library_manifest.json`, `output/chembl37_dpp4_screening_library_1000.csv`, `.sdf`
+
+## DPP-4 활성 자료 수집 및 QSAR 자료 구성
+
+### 진행 이유
+
+GNINA 병렬 벤치마크를 전체 1,813,583개 후보에 단순 외삽하면 약 29일이 필요했습니다. 전체 계산 전에 후보 우선순위를 세울 수 있는 DPP-4 표적 특이 QSAR 자료가 충분한지 확인해, 계산 자원에 맞는 후속 스크리닝 계획을 세우기 위해 ChEMBL 활성 자료를 수집했습니다. QSAR는 우선순위화 도구로 검증할 예정이며, GNINA 결합 점수나 실험 활성을 대신한다고 간주하지 않습니다.
+
+### 자료 출처 및 선택 기준
+
+- 출처: ChEMBL 37 API, 사람 DPP-4 표적 `CHEMBL284`
+- 표준화된 기록(`standard_flag=1`), 잠재 중복이 아닌 기록(`potential_duplicate=0`), pChEMBL 값이 있는 기록을 조회했습니다.
+- pChEMBL 6 이상 기록 4,123건과 6 미만 기록 809건을 따로 조회한 뒤 합쳤습니다. 양쪽에 기록이 존재하는 화합물이 있어 합계 행 수와 고유 화합물 수는 다릅니다.
+- 분자 구조는 API 응답의 SMILES를 사용하고, 누락 구조는 ChEMBL 37 공식 chemreps 파일의 ID로 보완했습니다. chemreps 파일은 저장소 외부 캐시에서 읽습니다.
+- QSAR 기준 자료는 정확한 IC50 기록(`standard_type=IC50`, `standard_relation==`, 유효성 경고 없음)을 대상으로 화합물별 pChEMBL 중앙값을 계산했습니다. 반복 측정의 중앙값 통합은 본 프로젝트의 자료 처리 선택입니다.
+- 중앙값 pChEMBL 6은 자료를 나눠 살펴보기 위한 실무상 경계입니다. 그 아래 기록은 확정적인 비활성으로 해석하지 않습니다.
+
+### 결과
+
+| 항목 | 결과 |
+| --- | ---: |
+| pChEMBL ≥6 기록 | 4,123 |
+| pChEMBL <6 기록 | 809 |
+| 전체 활성 기록 | 4,932 |
+| 고유 분자 ID | 4,421 |
+| 구조가 연결된 고유 분자 ID | 4,417 |
+| SMILES를 chemreps에서 보완한 ID 수 | 766 |
+| 정확한 IC50 기반 고유 화합물 | 3,920 |
+| 반복 IC50 측정이 있어 중앙값 통합한 화합물 | 232 |
+| 고유 Murcko 골격 수 | 1,410 |
+| 중앙값 pChEMBL ≥6 / <6 | 3,246 / 674 |
+
+활성 자료는 QSAR 기준 모델을 학습하고 구조 계열 분할 검증을 시도할 수 있는 규모입니다. 다만 서로 다른 문헌과 assay의 기록이 섞여 있고, 3,920개 화합물이 독립적인 무작위 표본을 뜻하지는 않습니다. scaffold 분할 결과가 낮거나 불안정하면 전체 후보에 모델 점수를 적용하지 말고 GNINA 처리 규모를 다시 정해야 합니다.
+
+### 산출물과 재현
+
+- `input/chembl37_dpp4_pchembl_ge6_activities.json`: 강한 pChEMBL 구간의 ChEMBL API 응답
+- `input/chembl37_dpp4_pchembl_lt6_activities.json`: 낮은 pChEMBL 구간의 ChEMBL API 응답
+- `input/chembl37_dpp4_qsar_activity_dataset.csv`: SMILES와 원자료 활성 기록을 행 단위로 결합한 자료
+- `input/chembl37_dpp4_ic50_compound_medians.csv`: IC50 자료를 화합물 단위로 통합한 QSAR 입력 후보
+- `input/dpp4_qsar_dataset_summary.json`: 행·화합물·골격 개수와 pChEMBL 구간 요약
+- `fetch_dpp4_activity_training_data.py`: ChEMBL API 자료 수집
+- `prepare_dpp4_qsar_dataset.py`: 자료 결합, 구조 보완, IC50 중앙값 및 Murcko 골격 계산
+
+```powershell
+python experiment/03_screening_library/fetch_dpp4_activity_training_data.py
+python experiment/03_screening_library/prepare_dpp4_qsar_dataset.py --chemreps C:\Users\DS\deep-learning\cache\chembl_37_chemreps.txt.gz
+```
+
+API 응답의 자료 버전과 조회 조건은 각 JSON 파일의 메타데이터에 기록됩니다. ChEMBL 자료 이용 시 저장소의 라이선스·출처 표기를 따르세요.
+
+### QSAR 기준 모델 평가 결과
+
+- 모델: RDKit Morgan 지문(radius 2, 2048 bit) 기반 `RandomForestRegressor` (500 trees, min_samples_leaf=2, max_features=0.5)
+- 평가: Murcko scaffold 기준 5겹 GroupKFold. 비고리 화합물에는 개별 그룹 ID를 부여해 서로 다른 분자가 한 빈 scaffold 그룹으로 몰리지 않게 했습니다.
+- 전체 out-of-fold 지표: MAE 0.6236, RMSE 0.8535, R² 0.4985. 각 fold의 학습 평균으로 예측한 기준선 MAE 평균은 0.9594였습니다.
+- 겹별 결과는 `output/dpp4_qsar_scaffold_cv_summary.json`에, 화합물별 관측·예측값은 `output/dpp4_qsar_scaffold_cv_predictions.csv`에 저장했습니다.
+- 그림: `output/figures/dpp4_qsar_scaffold_cv.png`(관측-예측 및 잔차), `output/figures/dpp4_qsar_fold_mae.png`(겹별 기준선 비교).
+- 기준선보다 개선됐으나 외부 검증은 아닙니다. 서로 다른 문헌 assay를 통합했고, 새 화학 계열 예측은 불확실합니다. 이 모델을 사용하더라도 pChEMBL 추정값을 실험 활성으로 표현하지 않습니다.
+- 그림 제작 지침 참고문헌: Kassis, T., Agarwal, V., He, Y., Patel, D., & Brueckner, A. M. (2026). *Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents*. arXiv:2609.00065. https://arxiv.org/abs/2609.00065

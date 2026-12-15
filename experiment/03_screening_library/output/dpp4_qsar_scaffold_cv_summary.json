@@ -1,0 +1,71 @@
+{
+  "task": "continuous pChEMBL regression; exact valid IC50 compound medians",
+  "target_chembl_id": "CHEMBL284",
+  "dataset": "experiment\\03_screening_library\\input\\chembl37_dpp4_ic50_compound_medians.csv",
+  "n_compounds": 3920,
+  "n_unique_scaffolds": 1422,
+  "features": "RDKit Morgan fingerprint, radius=2, 2048 bits",
+  "model": "RandomForestRegressor(n_estimators=500, min_samples_leaf=2, max_features=0.5)",
+  "validation": "5-fold GroupKFold grouped by Murcko scaffold; acyclic compounds assigned unique groups",
+  "random_seed": 20261216,
+  "pooled_scaffold_cv_metrics": {
+    "mae": 0.6235747933387756,
+    "rmse": 0.8535013437713074,
+    "r2": 0.4985281825065613,
+    "baseline_mean_mae": 0.9594213962554932
+  },
+  "fold_metrics": [
+    {
+      "fold": 1,
+      "train_compounds": 3136,
+      "test_compounds": 784,
+      "test_scaffolds": 283,
+      "mae": 0.6397982137407842,
+      "rmse": 0.89232940221765,
+      "r2": 0.4798485384364347,
+      "baseline_mean_mae": 0.9922051429748535
+    },
+    {
+      "fold": 2,
+      "train_compounds": 3136,
+      "test_compounds": 784,
+      "test_scaffolds": 284,
+      "mae": 0.630996121787115,
+      "rmse": 0.8435147395728623,
+      "r2": 0.5557111845484244,
+      "baseline_mean_mae": 1.0093728303909302
+    },
+    {
+      "fold": 3,
+      "train_compounds": 3136,
+      "test_compounds": 784,
+      "test_scaffolds": 284,
+      "mae": 0.5833148239905949,
+      "rmse": 0.78980211872634,
+      "r2": 0.47545242923560715,
+      "baseline_mean_mae": 0.8563825488090515
+    },
+    {
+      "fold": 4,
+      "train_compounds": 3136,
+      "test_compounds": 784,
+      "test_scaffolds": 285,
+      "mae": 0.595831809371576,
+      "rmse": 0.8055579515734076,
+      "r2": 0.5288984953804847,
+      "baseline_mean_mae": 0.9599564075469971
+    },
+    {
+      "fold": 5,
+      "train_compounds": 3136,
+      "test_compounds": 784,
+      "test_scaffolds": 286,
+      "mae": 0.6679330088987783,
+      "rmse": 0.928354966006907,
+      "r2": 0.44119624510268773,
+      "baseline_mean_mae": 0.9791900515556335
+    }
+  ],
+  "interpretation": "Model estimates are computational predictions, not experimental activity. A random forest may not extrapolate reliably to chemotypes outside the training distribution.",
+  "predictions_csv": "experiment\\03_screening_library\\output\\dpp4_qsar_scaffold_cv_predictions.csv"
+}
