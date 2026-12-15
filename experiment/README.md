@@ -1,31 +1,31 @@
-# Experiment records
+# 실험 기록
 
-`experiment/` stores inputs, outputs, execution details, and visualization-ready tables for the DPP-4 virtual-screening project. Calculated scores are model outputs and must not be described as experimentally confirmed efficacy.
+`experiment/`에는 DPP-4 가상 스크리닝 프로젝트의 계산 입력, 결과, 실행 조건과 시각화용 표를 저장합니다. 모델 점수는 계산 예측값이며 실제 약효가 확인된 결과가 아닙니다.
 
-## Current status
+## 지금까지 진행한 단계
 
-| Stage | Status | Record |
+| 단계 | 진행 상황 | 기록 위치 |
 | --- | --- | --- |
-| Target and structure selection | Complete: human DPP-4, PDB 2IIT Chain A, ligand 872 reference site | `../skill/project_brief.md`, `01_structure_validation/` |
-| GNINA reference-ligand redocking | Complete: 9 poses; top pose direct symmetry-aware heavy-atom RMSD 0.916 Å | `01_structure_validation/METADATA.md` |
-| ChEMBL data handling and runtime pilot | Complete: 24 known-active positive controls, 216 poses; no missing outputs | `02_chembl_pilot/METADATA.md` |
-| Broad virtual-screening set and downstream property/ADMET filters | Not selected or run | Scope/model/cutoffs remain to be justified before a large run |
-| Final candidate | Not established | Pilot controls are not candidate hits |
+| 질병·타겟·구조 선정 | 제2형 당뇨병 타겟으로 사람 DPP-4를 선택하고, PDB 2IIT의 A 체인과 기준 리간드 872를 사용하기로 결정 | `../skill/project_brief.md`, `structures/` |
+| GNINA 재도킹 점검 | 기준 리간드로 9개 자세를 계산. 최고 순위 자세의 대칭성을 고려한 중원자 RMSD는 약 0.916 Å | `01_structure_validation/` |
+| ChEMBL 양성 대조군 파일럿 | 알려진 활성 화합물 24개를 실행해 216개 자세 생성. 입력 24개 모두 결과에 포함 | `02_chembl_pilot/` |
+| 대규모 스크리닝 및 물성·ADMET 평가 | 아직 범위와 모델을 정하지 않았고 계산도 시작하지 않음 | 범위·모델·필터 기준 결정 필요 |
+| 최종 후보 선정 | 아직 선정하지 않음 | 파일럿의 양성 대조군은 신규 후보가 아님 |
 
-## Key pilot caveats
+## 파일럿 결과를 해석할 때 주의할 점
 
-- The ChEMBL pilot consists of known actives selected for DPP-4 IC50 and structural diversity. It is useful for pipeline and throughput checks, not an unbiased screening benchmark or candidate ranking.
-- GNINA emitted a non-fatal Open Babel aromatic-bond kekulization warning associated with receptor PDB parsing. It completed the pilot; receptor bond-order handling needs review before scaling up.
-- GNINA reported 26 initial-pose-outside-box messages across 24 unique compounds. All 24 returned nine poses; this does not prove docking accuracy.
-- The approximately 223-day sequential arithmetic extrapolation to the full 2.92M ChEMBL catalog comes from only 24 biased controls, includes Docker startup, and is explicitly not a forecast.
+- ChEMBL에서 고른 24개는 이미 DPP-4 활성이 보고된 화합물입니다. GNINA 입력·출력과 실행 시간을 확인하기 위한 대조군이지, 무작위 화합물 표본이나 신규 후보가 아닙니다.
+- GNINA가 수용체 PDB를 읽는 과정에서 Open Babel의 방향족 결합 해석 경고가 발생했습니다. 계산은 완료됐지만 대규모 실행 전에 수용체의 결합차수 처리를 검토해야 합니다.
+- 초기 포즈가 탐색 상자 밖에 있다는 경고가 24개 화합물에 걸쳐 총 26회 출력됐습니다. 그래도 각 화합물에서 9개 자세가 생성됐습니다. 이 사실만으로 자세의 정확도나 점수의 신뢰성이 입증되지는 않습니다.
+- 24개 실행시간을 전체 ChEMBL 약 292만 개에 단순 비례하면 약 223일입니다. 이는 작은 양성 대조군 실험에 기반한 산술값일 뿐 실제 예상 소요시간이 아닙니다.
 
-## Repository layout
+## 폴더 구성
 
 ```text
 experiment/
-  structures/                 # selected and comparison PDB structures
-  01_structure_validation/    # receptor/reference ligand preparation and redocking
-  02_chembl_pilot/            # ChEMBL activity snapshot, 24-control pilot, docking outputs
+  structures/                 # 선정 및 비교 대상 단백질 구조
+  01_structure_validation/    # 수용체·기준 리간드 준비와 재도킹 점검
+  02_chembl_pilot/            # ChEMBL 자료, 24개 파일럿 입력·도킹 결과
 ```
 
-Each stage directory contains scripts, inputs, outputs, and a `METADATA.md` with provenance, software, settings, results, and limitations. Consult `../skill/project_brief.md` for decisions that remain open.
+각 단계 폴더의 `METADATA.md`에서 데이터 출처, 프로그램과 버전, 실행 조건, 결과, 한계를 확인할 수 있습니다. 아직 정하지 않은 프로젝트 항목은 `../skill/project_brief.md`를 참고하세요.
