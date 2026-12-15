@@ -1,0 +1,5 @@
+*** Open Babel Warning  in PerceiveBondOrders
+  Failed to kekulize aromatic bonds in OBMol::PerceiveBondOrders (title is /work/experiment/01_structure_validation/inp
+ut/2iit_chainA_receptor_raw.pdb)
+
+1 molecule converted

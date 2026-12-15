@@ -1,0 +1,425 @@
+{
+  "purpose": "Diagnostic only: test translating conformer coordinates to the binding-site centroid. GNINA reports this warning during pose refinement, so this translation is not assumed to resolve it and is not the adopted production preparation.",
+  "reference_ligand_centroid_A": [
+    40.00332142857143,
+    50.382428571428576,
+    36.769999999999996
+  ],
+  "reference_ligand_bounds_A": {
+    "min": [
+      33.14,
+      46.825,
+      34.392
+    ],
+    "max": [
+      45.508,
+      52.653,
+      40.913
+    ]
+  },
+  "estimated_autobox_bounds_A": {
+    "min": [
+      29.14,
+      42.825,
+      30.392000000000003
+    ],
+    "max": [
+      49.508,
+      56.653,
+      44.913
+    ]
+  },
+  "autobox_add_padding_A": 4.0,
+  "input_molecule_count": 24,
+  "centered_input_sdf": "experiment\\02_chembl_pilot\\input\\dpp4_positive_control_pilot_24_centered.sdf",
+  "molecules_with_all_heavy_atoms_inside_box": 23,
+  "molecules_with_any_heavy_atom_outside_box": [
+    "CHEMBL6146824"
+  ],
+  "molecules": [
+    {
+      "chembl_id": "CHEMBL218776",
+      "translated_bounds_A": {
+        "min": [
+          34.09735753968254,
+          46.905731349206356,
+          33.765052777777775
+        ],
+        "max": [
+          47.06635753968254,
+          52.92273134920635,
+          40.29765277777778
+        ]
+      },
+      "all_heavy_atoms_inside_reference_box": true
+    },
+    {
+      "chembl_id": "CHEMBL165",
+      "translated_bounds_A": {
+        "min": [
+          35.39915084033614,
+          48.35276974789917,
+          35.82427647058823
+        ],
+        "max": [
+          46.22375084033614,
+          52.38766974789917,
+          38.327376470588234
+        ]
+      },
+      "all_heavy_atoms_inside_reference_box": true
+    },
+    {
+      "chembl_id": "CHEMBL4638480",
+      "translated_bounds_A": {
+        "min": [
+          33.19865084033614,
+          45.85053739495799,
+          34.44852058823529
+        ],
+        "max": [
+          45.40905084033614,
+          54.55703739495799,
+          39.595020588235286
+        ]
+      },
+      "all_heavy_atoms_inside_reference_box": true
+    },
+    {
+      "chembl_id": "CHEMBL1090",
+      "translated_bounds_A": {
+        "min": [
+          35.62184248120301,
+          48.793275939849636,
+          34.71487894736842
+        ],
+        "max": [
+          44.83274248120301,
+          51.822175939849636,
+          38.735778947368416
+        ]
+      },
+      "all_heavy_atoms_inside_reference_box": true
+    },
+    {
+      "chembl_id": "CHEMBL3616902",
+      "translated_bounds_A": {
+        "min": [
+          34.01682445887446,
+          46.999110389610394,
+          33.2235909090909
+        ],
+        "max": [
+          46.28502445887446,
+          53.220910389610395,
+          40.3776909090909
+        ]
+      },
+      "all_heavy_atoms_inside_reference_box": true
+    },
+    {
+      "chembl_id": "CHEMBL391331",
+      "translated_bounds_A": {
+        "min": [
+          34.95597142857143,
+          48.29215634920635,
+          35.21895555555555
+        ],
+        "max": [
+          45.23067142857143,
+          52.128956349206355,
+          38.21595555555555
+        ]
+      },
+      "all_heavy_atoms_inside_reference_box": true
+    },
+    {
+      "chembl_id": "CHEMBL497993",
+      "translated_bounds_A": {
+        "min": [
+          37.51958506493507,
+          48.82614675324676,
+          35.02609999999999
+        ],
+        "max": [
+          42.89288506493507,
+          51.89874675324676,
+          38.10809999999999
+        ]
+      },
+      "all_heavy_atoms_inside_reference_box": true
+    },
+    {
+      "chembl_id": "CHEMBL541664",
+      "translated_bounds_A": {
+        "min": [
+          32.599197428571436,
+          47.525868571428575,
+          35.482187999999994
+        ],
+        "max": [
+          47.76839742857143,
+          53.417168571428576,
+          38.444488
+        ]
+      },
+      "all_heavy_atoms_inside_reference_box": true
+    },
+    {
+      "chembl_id": "CHEMBL3892233",
+      "translated_bounds_A": {
+        "min": [
+          33.28183342857143,
+          48.14724457142857,
+          35.211743999999996
+        ],
+        "max": [
+          47.74023342857143,
+          53.02884457142858,
+          38.912544
+        ]
+      },
+      "all_heavy_atoms_inside_reference_box": true
+    },
+    {
+      "chembl_id": "CHEMBL3215634",
+      "translated_bounds_A": {
+        "min": [
+          34.73184476190477,
+          45.441381904761904,
+          35.37023
+        ],
+        "max": [
+          45.088344761904764,
+          54.04868190476191,
+          38.738429999999994
+        ]
+      },
+      "all_heavy_atoms_inside_reference_box": true
+    },
+    {
+      "chembl_id": "CHEMBL5220053",
+      "translated_bounds_A": {
+        "min": [
+          33.9176261904762,
+          47.72308095238096,
+          34.44232857142856
+        ],
+        "max": [
+          45.2416261904762,
+          52.84678095238096,
+          38.63962857142857
+        ]
+      },
+      "all_heavy_atoms_inside_reference_box": true
+    },
+    {
+      "chembl_id": "CHEMBL590557",
+      "translated_bounds_A": {
+        "min": [
+          33.39232527472528,
+          48.40659010989012,
+          34.80121153846153
+        ],
+        "max": [
+          47.13982527472528,
+          52.317890109890115,
+          39.35621153846153
+        ]
+      },
+      "all_heavy_atoms_inside_reference_box": true
+    },
+    {
+      "chembl_id": "CHEMBL6146824",
+      "translated_bounds_A": {
+        "min": [
+          31.57213367346939,
+          42.48562857142858,
+          33.10345714285714
+        ],
+        "max": [
+          48.61183367346939,
+          56.74192857142857,
+          41.93515714285714
+        ]
+      },
+      "all_heavy_atoms_inside_reference_box": false
+    },
+    {
+      "chembl_id": "CHEMBL226396",
+      "translated_bounds_A": {
+        "min": [
+          37.33167597402598,
+          49.231664935064934,
+          35.72825454545454
+        ],
+        "max": [
+          42.91867597402598,
+          52.48246493506494,
+          38.80705454545454
+        ]
+      },
+      "all_heavy_atoms_inside_reference_box": true
+    },
+    {
+      "chembl_id": "CHEMBL4250492",
+      "translated_bounds_A": {
+        "min": [
+          33.829697428571436,
+          47.64261257142857,
+          34.699836
+        ],
+        "max": [
+          46.66169742857143,
+          53.47291257142857,
+          39.354035999999994
+        ]
+      },
+      "all_heavy_atoms_inside_reference_box": true
+    },
+    {
+      "chembl_id": "CHEMBL5275234",
+      "translated_bounds_A": {
+        "min": [
+          34.95041830357143,
+          45.63792857142858,
+          33.7183625
+        ],
+        "max": [
+          44.530318303571434,
+          54.24342857142858,
+          39.9101625
+        ]
+      },
+      "all_heavy_atoms_inside_reference_box": true
+    },
+    {
+      "chembl_id": "CHEMBL522909",
+      "translated_bounds_A": {
+        "min": [
+          34.8586005952381,
+          47.94394940476191,
+          34.15825
+        ],
+        "max": [
+          45.2386005952381,
+          53.548249404761904,
+          38.61835
+        ]
+      },
+      "all_heavy_atoms_inside_reference_box": true
+    },
+    {
+      "chembl_id": "CHEMBL4547171",
+      "translated_bounds_A": {
+        "min": [
+          33.272871428571435,
+          47.273628571428574,
+          34.72710333333333
+        ],
+        "max": [
+          47.60347142857143,
+          52.88372857142857,
+          40.055703333333334
+        ]
+      },
+      "all_heavy_atoms_inside_reference_box": true
+    },
+    {
+      "chembl_id": "CHEMBL3236131",
+      "translated_bounds_A": {
+        "min": [
+          34.259692857142866,
+          47.1965,
+          33.76652142857142
+        ],
+        "max": [
+          44.878692857142866,
+          52.713,
+          40.387121428571426
+        ]
+      },
+      "all_heavy_atoms_inside_reference_box": true
+    },
+    {
+      "chembl_id": "CHEMBL6134099",
+      "translated_bounds_A": {
+        "min": [
+          31.812915546218488,
+          47.681757983193286,
+          33.54103235294117
+        ],
+        "max": [
+          48.49501554621849,
+          53.92665798319329,
+          39.234132352941174
+        ]
+      },
+      "all_heavy_atoms_inside_reference_box": true
+    },
+    {
+      "chembl_id": "CHEMBL5433150",
+      "translated_bounds_A": {
+        "min": [
+          35.05845779220779,
+          45.367516450216456,
+          35.745712121212115
+        ],
+        "max": [
+          47.71945779220779,
+          54.79051645021646,
+          38.733112121212116
+        ]
+      },
+      "all_heavy_atoms_inside_reference_box": true
+    },
+    {
+      "chembl_id": "CHEMBL1233461",
+      "translated_bounds_A": {
+        "min": [
+          37.015304761904765,
+          48.158703571428575,
+          35.82697499999999
+        ],
+        "max": [
+          42.93110476190477,
+          53.068403571428576,
+          37.52587499999999
+        ]
+      },
+      "all_heavy_atoms_inside_reference_box": true
+    },
+    {
+      "chembl_id": "CHEMBL459591",
+      "translated_bounds_A": {
+        "min": [
+          33.24943907563025,
+          46.90244327731093,
+          33.65590294117647
+        ],
+        "max": [
+          47.75093907563026,
+          53.77254327731093,
+          39.06870294117647
+        ]
+      },
+      "all_heavy_atoms_inside_reference_box": true
+    },
+    {
+      "chembl_id": "CHEMBL1683569",
+      "translated_bounds_A": {
+        "min": [
+          34.762748351648355,
+          48.950228571428575,
+          33.70751153846153
+        ],
+        "max": [
+          45.55344835164835,
+          52.28102857142858,
+          40.185111538461534
+        ]
+      },
+      "all_heavy_atoms_inside_reference_box": true
+    }
+  ]
+}

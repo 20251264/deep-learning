@@ -44,6 +44,41 @@ gnina -r /work/experiment/01_structure_validation/input/2iit_chainA_receptor_raw
 - `initial pose not within box` 경고가 서로 다른 24개 화합물에 대해 총 26회 출력됐습니다. 그래도 GNINA는 화합물마다 9개 자세를 반환했습니다. 상위 자세의 중심이 기준 리간드 중심에서 10 Å 이내였다는 점은 대략적인 위치 확인일 뿐, 도킹 자세의 정확도나 점수 순위를 검증한 것은 아닙니다.
 - GNINA가 수용체 PDB를 읽을 때 Open Babel의 방향족 결합 해석(kekulization) 경고가 발생했습니다. CCD 기준 리간드 SDF를 별도로 변환했을 때는 같은 경고가 나오지 않았습니다. GNINA 계산은 경고 후에도 완료됐지만, 대규모 계산 전에 수용체의 결합차수 처리를 검토해야 합니다.
 
+## 수용체 입력과 탐색 상자 경고 점검 (2026-12-15)
+
+### 경고가 발생하는 위치
+
+GNINA 소스 코드를 확인한 결과 `initial pose not within box`는 도킹 입력 SDF를 읽는 순간의 시작 좌표 경고가 아닙니다. 탐색으로 생성된 자세를 정제하기 시작할 때 해당 자세가 상자 안에 있는지 확인하며 출력됩니다. 상자 밖이면 GNINA가 경계 제약을 강화해 최대 5회 더 정제하며, 반복 후에도 상자 밖인 경우 점수를 최댓값으로 설정합니다([해당 GNINA 소스](https://github.com/gnina/gnina/blob/6fe1ce2/gninasrc/main/main.cpp)).
+
+### 상자 여유값 비교 결과
+
+- 기존 실행은 GNINA 기본값과 같은 `--autobox_add 4`를 사용했습니다. 24개 화합물에서 정제 시작 경고 26회가 발생했고, 상자 밖 재시도 메시지 10회가 `CHEMBL590557`에서 나왔습니다.
+- 기준 리간드 중심에 입력 분자 좌표를 평행이동한 별도 진단에서는 24개 중 23개의 중원자가 추정 상자 안에 놓였지만, 정제 시작 경고 4회와 상자 밖 재시도 메시지 27회가 발생했습니다. 경고가 발생하는 단계가 입력 좌표 읽기가 아닌 정제 단계임을 확인했으므로, 이 평행이동은 해결책으로 채택하지 않습니다. 진단 스크립트와 결과는 비교 기록으로 보관합니다.
+- `--autobox_add 8` 비교 실행에서는 24개 모두 결과를 얻어 총 216개 자세가 저장됐습니다. 정제 시작 경고는 24회 남았지만 상자 밖 재시도 메시지는 `CHEMBL6134099`에서 2회로 감소했습니다. 기본 설정에서 보인 10회의 재시도 메시지보다 적었습니다.
+- 기준 리간드도 `--autobox_add 8`로 재도킹했습니다. 9개 자세가 생성됐고 최고 순위 RMSD는 `0.894920 Å`, CNNscore는 `0.9706195593`이었습니다. 기본값의 RMSD `0.915765 Å`, CNNscore `0.9691745639`보다 나빠지지 않았습니다.
+- 후속 파일럿에서 `--autobox_add 8`을 시험 설정으로 사용하되, 처리 시간과 더 다양한 분자 크기에서의 동작을 확인한 뒤 대규모 계산 설정을 확정합니다. 이 값을 전체 라이브러리에 대한 최종 설정으로 확정한 것은 아닙니다.
+
+### 수용체 경고 비교
+
+수용체 원본 PDB를 Open Babel `3.2.1`로 수소를 추가한 고정 수용체 PDBQT로 변환(`-xr -h`)할 때에도 방향족 결합 해석 경고가 발생했습니다. 생성된 PDBQT를 GNINA에 입력했을 때 GNINA 로그에는 해당 경고가 없었습니다. 기준 리간드 재도킹은 PDBQT 입력에서도 9개 자세, CNNscore `0.9691745639`, RMSD `0.915765 Å`로 원래 PDB 입력 결과와 같았습니다. 다만 변환 단계의 경고는 여전히 남았고 단일 리간드만 비교했으므로, PDBQT를 주 수용체로 채택하거나 경고가 무해하다고 결론내리지는 않습니다. 수용체의 양성자화·전하 및 대규모 순위 성능은 여전히 추가 확인 대상입니다.
+
+### 재현 명령과 산출물
+
+기본 파일럿 입력을 유지하고 상자 여유값만 8 Å로 바꾼 명령:
+
+```text
+gnina -r /work/experiment/01_structure_validation/input/2iit_chainA_receptor_raw.pdb \
+  -l /work/experiment/02_chembl_pilot/input/dpp4_positive_control_pilot_24.sdf \
+  --autobox_ligand /work/experiment/01_structure_validation/input/2iit_872_reference.sdf \
+  --autobox_add 8 --seed 20261214 --device 0 --cpu 4 --cnn_scoring rescore \
+  --out /work/experiment/02_chembl_pilot/output/dpp4_positive_control_pilot_24_autobox_add8_docked.sdf \
+  --log /work/experiment/02_chembl_pilot/output/gnina_autobox_add8_diagnostic.log
+```
+
+- 평행이동 입력 시험: `center_pilot_conformers.py`, `input/dpp4_positive_control_pilot_24_centered.sdf`, `output/coordinate_box_diagnostics.json`, `output/dpp4_positive_control_pilot_24_centered_docked.sdf`, `output/gnina_centered_diagnostic.log`, `output/gnina_centered_console.log`.
+- 여유값 8 Å 파일럿: `output/dpp4_positive_control_pilot_24_autobox_add8_docked.sdf`, `output/gnina_autobox_add8_diagnostic.log`, `output/gnina_autobox_add8_console.log`.
+- 두 상자 설정과 기준 리간드 비교를 정리한 기계 판독 요약: `../01_structure_validation/output/protocol_diagnostic_summary.json`. 생성 스크립트: `../01_structure_validation/summarize_protocol_diagnostics.py`.
+
 ## 재현 방법
 
 저장소 최상위 폴더에서 Docker/GNINA의 GPU 사용과 Python RDKit을 준비한 뒤 다음 스크립트를 실행합니다.

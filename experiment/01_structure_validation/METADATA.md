@@ -80,3 +80,35 @@ GNINA는 9개 자세를 생성했습니다. 컨테이너에서 CUDA 12.6을 확�
 - Open Babel 경고는 후속 확인에서 수용체 PDB 해석과 연결됐습니다. 규모를 키우기 전에 수용체 결합 차수 처리를 확인해야 합니다.
 - 이번 단계에서는 ChEMBL 화합물 규모나 후속 필터를 정하지 않았습니다.
 - 대규모 실행 전 여러 자세를 확인하고 GNINA의 GPU·실행 환경 및 수용체 처리를 검토한 뒤, 기록을 남기는 소규모 파일럿으로 처리량을 측정해야 합니다.
+
+## 경고 검토와 대체 수용체 입력 비교 (2026-12-15)
+
+### 수용체 방향족 결합 해석 경고
+
+- 원래의 단백질 PDB 입력은 GNINA 실행 중 Open Babel의 `Failed to kekulize aromatic bonds` 경고를 냈습니다. GNINA 공식 소스에서 입력 PDB를 읽는 과정에 Open Babel이 사용됨을 확인했습니다. 경고에 해당하는 특정 잔기나 원자는 이 점검에서 식별하지 못했습니다.
+- 진단 목적으로 Open Babel `3.2.1`에서 원래 수용체를 수소를 추가한 고정 수용체 PDBQT로 변환했습니다(`-xr -h`). PDB에서 PDBQT로 변환하는 단계에서는 같은 경고가 발생했지만, GNINA가 생성된 PDBQT를 읽고 기준 리간드를 도킹할 때는 경고가 다시 나오지 않았습니다.
+- PDBQT 대체 입력에서도 9개 자세가 생성됐고, 최고 순위 CNNscore는 `0.9691745639`, 중원자 RMSD는 `0.915765 Å`로 원래 PDB 입력 결과와 같았습니다. PDBQT 생성 과정의 경고가 남아 있고 비교 대상도 기준 리간드 하나뿐이므로, 이 결과만으로 경고가 무해하다거나 대체 수용체가 전반적으로 더 정확하다고 결론내리지는 않습니다. 주 스크리닝 입력은 비교 가능성을 위해 원래 PDB로 유지합니다.
+- 변환 결과와 로그: `output/diagnostic_receptor_obabel.pdbqt`, `output/obabel_receptor_diagnostic.log`, `output/gnina_obabel_pdbqt_diagnostic.log`, `output/gnina_obabel_pdbqt_diagnostic_console.log`.
+
+재현 명령:
+
+```text
+obabel -ipdb /work/experiment/01_structure_validation/input/2iit_chainA_receptor_raw.pdb \
+  -opdbqt -O /work/experiment/01_structure_validation/output/diagnostic_receptor_obabel.pdbqt -xr -h
+gnina -r /work/experiment/01_structure_validation/output/diagnostic_receptor_obabel.pdbqt \
+  -l /work/experiment/01_structure_validation/input/2iit_872_reference.sdf \
+  --autobox_ligand /work/experiment/01_structure_validation/input/2iit_872_reference.sdf \
+  --seed 20261214 --device 0 --cpu 4 --cnn_scoring rescore \
+  --out /work/experiment/01_structure_validation/output/2iit_872_redocked_obabel_pdbqt_diagnostic.sdf \
+  --log /work/experiment/01_structure_validation/output/gnina_obabel_pdbqt_diagnostic.log
+```
+
+### 탐색 상자 경고와 여유값 비교
+
+GNINA 소스에서 `initial pose not within box`는 입력 SDF를 처음 읽을 때가 아니라, 탐색으로 얻은 자세를 정제하기 시작할 때 상자 안에 있는지 확인하며 출력되는 것을 확인했습니다. GNINA는 상자 밖이면 경계 제약을 강화해 최대 5회 정제를 시도하고, 끝까지 상자 밖인 경우 점수를 최댓값으로 설정합니다([GNINA 소스](https://github.com/gnina/gnina/blob/6fe1ce2/gninasrc/main/main.cpp)).
+
+- 기존 기본 여유값 `--autobox_add 4` 파일럿: 24개 화합물에서 26회의 정제 시작 경고가 나왔습니다. 그중 `CHEMBL590557`에서 상자 밖 재시도 메시지 10회가 기록됐습니다.
+- 비교 실행 `--autobox_add 8`: 24개 입력 모두에서 총 216개 자세가 생성됐습니다. 정제 시작 경고 24회는 남았지만, 상자 밖 재시도 메시지는 `CHEMBL6134099`에서 2회로 줄었습니다. 재시도 후 최종 실패를 뜻하는 추가 메시지는 없었습니다.
+- 기준 리간드 재도킹도 여유값 8 Å로 실행했습니다. 9개 자세가 생성됐고 최고 순위 중원자 RMSD는 `0.894920 Å`, CNNscore는 `0.9706195593`이었습니다. 기본 여유값 결과(RMSD `0.915765 Å`, CNNscore `0.9691745639`)보다 나빠지지 않았습니다.
+- 따라서 다음 파일럿에서는 `--autobox_add 8`을 시험 설정으로 사용하고, 처리 시간과 더 다양한 분자 크기에서 상자 내 자세가 유지되는지 확인합니다. 아직 모든 ChEMBL 화합물에 대한 최종 설정으로 확정한 것은 아닙니다.
+- 비교 실행 결과: `output/2iit_872_redocked_autobox_add8_diagnostic.sdf`, `output/gnina_redock_autobox_add8_diagnostic.log`, `output/gnina_redock_autobox_add8_diagnostic_console.log`.
