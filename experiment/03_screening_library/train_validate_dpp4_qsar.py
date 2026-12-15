@@ -10,7 +10,18 @@ import numpy as np
 from rdkit import Chem, rdBase
 from rdkit.Chem import rdFingerprintGenerator
 from sklearn.ensemble import RandomForestRegressor
-from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+from sklearn.metrics import (
+    average_precision_score,
+    balanced_accuracy_score,
+    confusion_matrix,
+    f1_score,
+    mean_absolute_error,
+    mean_squared_error,
+    precision_score,
+    r2_score,
+    roc_auc_score,
+    recall_score,
+)
 from sklearn.model_selection import GroupKFold
 
 
@@ -80,6 +91,19 @@ def main() -> None:
         "r2": float(r2_score(y_array, predictions)),
         "baseline_mean_mae": float(np.mean([m["baseline_mean_mae"] for m in fold_metrics])),
     }
+    class_checks = {}
+    for threshold in (6.0, 7.0):
+        observed_active = (y_array >= threshold).astype(int)
+        predicted_active = (predictions >= threshold).astype(int)
+        class_checks[str(int(threshold))] = {
+            "observed_positive_compounds": int(observed_active.sum()),
+            "predicted_positive_compounds": int(predicted_active.sum()),
+            "precision": float(precision_score(observed_active, predicted_active)),
+            "recall": float(recall_score(observed_active, predicted_active)),
+            "f1": float(f1_score(observed_active, predicted_active)),
+            "balanced_accuracy": float(balanced_accuracy_score(observed_active, predicted_active)),
+            "confusion_matrix_tn_fp_fn_tp": [int(x) for x in confusion_matrix(observed_active, predicted_active).ravel()],
+        }
 
     pred_path = OUTPUT / "dpp4_qsar_scaffold_cv_predictions.csv"
     with pred_path.open("w", encoding="utf-8", newline="") as handle:
@@ -109,6 +133,10 @@ def main() -> None:
         "validation": f"{N_SPLITS}-fold GroupKFold grouped by Murcko scaffold; acyclic compounds assigned unique groups",
         "random_seed": SEED,
         "pooled_scaffold_cv_metrics": pooled,
+        "pooled_scaffold_cv_classification_at_6": class_checks["6"],
+        "pooled_scaffold_cv_classification_at_7": class_checks["7"],
+        "scaffold_cv_average_precision_at_6": float(average_precision_score(y_array >= 6, predictions)),
+        "scaffold_cv_roc_auc_at_6": float(roc_auc_score(y_array >= 6, predictions)),
         "fold_metrics": fold_metrics,
         "interpretation": "Model estimates are computational predictions, not experimental activity. A random forest may not extrapolate reliably to chemotypes outside the training distribution.",
         "predictions_csv": str(pred_path.relative_to(ROOT)),

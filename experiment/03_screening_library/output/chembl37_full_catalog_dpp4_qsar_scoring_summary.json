@@ -1,0 +1,32 @@
+{
+  "candidate_source": "experiment\\03_screening_library\\output\\chembl37_full_catalog_prefiltered_candidates.csv.gz",
+  "training_source": "experiment\\03_screening_library\\input\\chembl37_dpp4_ic50_compound_medians.csv",
+  "model": "RandomForestRegressor, 500 trees; Morgan radius=2, 2048 bits",
+  "training_compounds": 3920,
+  "scoring_seed": 20261216,
+  "candidate_rows_scored": 1813583,
+  "invalid_smiles_skipped": 0,
+  "prediction_min_max": [
+    4.327380657196045,
+    9.007716178894043
+  ],
+  "prediction_quantiles_0_25_50_75_90_95_99": [
+    4.327380657196045,
+    5.859840393066406,
+    6.247949123382568,
+    6.666574954986572,
+    6.9458746910095215,
+    7.06740665435791,
+    7.284549016952514
+  ],
+  "counts_at_predicted_pchembl_thresholds": {
+    "5.0": 1793901,
+    "5.5": 1629075,
+    "6.0": 1209561,
+    "6.5": 617590,
+    "7.0": 136901,
+    "8.0": 89
+  },
+  "scored_candidates_csv_gz": "experiment\\03_screening_library\\output\\chembl37_full_catalog_dpp4_qsar_scored.csv.gz",
+  "interpretation": "Predictions are model-based prioritization scores, not measured activity. Scaffold CV is internal and does not establish performance on this large, potentially out-of-domain library; threshold counts are not hit counts."
+}

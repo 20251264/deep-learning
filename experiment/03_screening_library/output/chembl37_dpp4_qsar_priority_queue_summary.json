@@ -1,0 +1,25 @@
+{
+  "selection_rule": "include all filtered ChEMBL candidates with model-predicted median pChEMBL >= 7.0",
+  "interpretation_of_cutoff": "Predicted pChEMBL 7 corresponds approximately to IC50 100 nM; this is a prioritization threshold, not experimental confirmation.",
+  "input_candidates_scored": 1813583,
+  "selected_for_next_stage": 136935,
+  "fraction_selected": 0.07550522915135398,
+  "unique_murcko_scaffolds_in_queue": 71385,
+  "gnina_benchmark_linear_runtime_estimate_days": 3.3035568749999995,
+  "benchmark_basis": "Observed top-ranked 100-compound pilot: 208.44 sec; 10 concurrent GNINA jobs, CPU 2 per job, exhaustiveness 4, num_modes 3, CNN rescore. Linear extrapolation only, not a guaranteed runtime.",
+  "scaffold_cv_classification_check_at_pchembl_7": {
+    "observed_positive_compounds": 2271,
+    "predicted_positive_compounds": 2021,
+    "precision": 0.8367144977733795,
+    "recall": 0.7446059004843681,
+    "f1": 0.787977632805219,
+    "balanced_accuracy": 0.7722423074283575,
+    "confusion_matrix_tn_fp_fn_tp": [
+      1319,
+      330,
+      580,
+      1691
+    ]
+  },
+  "output": "experiment\\03_screening_library\\output\\chembl37_dpp4_qsar_predicted_ge7_priority_queue.csv.gz"
+}

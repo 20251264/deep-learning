@@ -98,3 +98,10 @@ ChEMBL 37 사람 DPP-4 활성자료에서 정확한 IC50 측정값을 화합물�
 - 시각화: `03_screening_library/output/figures/dpp4_qsar_scaffold_cv.png`, `dpp4_qsar_fold_mae.png`
 - 재현 스크립트: `03_screening_library/train_validate_dpp4_qsar.py`, `plot_dpp4_qsar_validation.py`
 
+
+## 전체 라이브러리 QSAR 예측과 GNINA 후보군
+
+1,813,583개 전체 후보를 QSAR로 점수화했으며 실패한 SMILES는 없었습니다. 예측 pChEMBL 중앙값은 6.248입니다. 예측값 7 이상 후보 136,935개(7.55%)를 다음 GNINA 대상 큐로 구성했고, 이 안에는 71,385개 Murcko 골격이 포함됩니다. pChEMBL 7은 IC50 약 100 nM의 예측 경계에 대응하는 우선순위 기준입니다. scaffold CV에서 정밀도 83.7%, 재현율 74.5%였지만, 전체 라이브러리에 대한 외부 검증은 아니므로 탈락 후보를 비활성으로 단정하지 않습니다.
+
+GNINA 설정은 `exhaustiveness=4`, `num_modes=3`, `CNN rescore`, 10개 병렬 작업(작업당 CPU 2개)입니다. 상위 점수 100개 파일럿은 100개 모두 3 pose를 반환하는 데 208.44초가 걸렸습니다. 전체 큐 단순 외삽은 약 3.30일이며 실제 시간은 달라질 수 있습니다. GNINA는 아직 136,935개 전체에 실행하지 않았습니다.
+

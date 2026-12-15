@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 BASE = ROOT / "experiment" / "03_screening_library"
 PREDICTIONS = BASE / "output" / "dpp4_qsar_scaffold_cv_predictions.csv"
 SUMMARY = BASE / "output" / "dpp4_qsar_scaffold_cv_summary.json"
+FULL_SCORES = BASE / "output" / "chembl37_full_catalog_dpp4_qsar_scored.csv.gz"
 OUT = BASE / "output" / "figures"
 
 
@@ -70,6 +71,22 @@ def main() -> None:
     ax.legend(frameon=False)
     ax.grid(axis="y", alpha=0.2)
     fig.savefig(OUT / "dpp4_qsar_fold_mae.png", dpi=300, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+    import gzip
+
+    with gzip.open(FULL_SCORES, "rt", encoding="utf-8", newline="") as handle:
+        full_scores = np.fromiter(
+            (float(row["predicted_pchembl_dpp4_qsar"]) for row in csv.DictReader(handle)),
+            dtype=np.float32,
+        )
+    fig, ax = plt.subplots(figsize=(7, 4), constrained_layout=True)
+    ax.hist(full_scores, bins=55, color="#3b82a0", edgecolor="white")
+    ax.axvline(7.0, color="#d1495b", linestyle="--", linewidth=1.7, label="우선순위 기준 pChEMBL = 7")
+    ax.set(xlabel="예측 pChEMBL", ylabel="화합물 수", title="전체 후보 QSAR 점수 분포")
+    ax.legend(frameon=False)
+    ax.grid(axis="y", alpha=0.2)
+    fig.savefig(OUT / "dpp4_full_library_qsar_scores.png", dpi=300, bbox_inches="tight", facecolor="white")
     plt.close(fig)
     print(f"Saved figures under {OUT}")
 

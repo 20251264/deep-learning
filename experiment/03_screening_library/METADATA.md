@@ -156,3 +156,31 @@ API 응답의 자료 버전과 조회 조건은 각 JSON 파일의 메타데이�
 - 그림: `output/figures/dpp4_qsar_scaffold_cv.png`(관측-예측 및 잔차), `output/figures/dpp4_qsar_fold_mae.png`(겹별 기준선 비교).
 - 기준선보다 개선됐으나 외부 검증은 아닙니다. 서로 다른 문헌 assay를 통합했고, 새 화학 계열 예측은 불확실합니다. 이 모델을 사용하더라도 pChEMBL 추정값을 실험 활성으로 표현하지 않습니다.
 - 그림 제작 지침 참고문헌: Kassis, T., Agarwal, V., He, Y., Patel, D., & Brueckner, A. M. (2026). *Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents*. arXiv:2609.00065. https://arxiv.org/abs/2609.00065
+
+## QSAR 전체 후보 점수화 및 GNINA 우선순위군
+
+ChEMBL 물리화학 필터 통과 후보 1,813,583개 전부를, ChEMBL DPP-4 IC50 3,920개로 재학습한 랜덤포레스트에 통과시켰습니다. 유효 SMILES 오류 없이 전부 예측했습니다. 전체 예측값 중앙값은 pChEMBL 6.248이며, pChEMBL ≥6 예측은 1,209,561개, ≥7 예측은 136,935개였습니다.
+
+다음 GNINA 큐에는 예측 pChEMBL ≥7인 후보를 모두 포함했습니다. 이 값은 대략 IC50 100 nM 이하에 해당하는 예측 우선순위 기준입니다. 내부 골격 분할 검증에서 이 경계의 정밀도는 83.7%, 재현율은 74.5%였으므로 일부 실제 고활성 구조를 놓칠 수 있고, 전체 라이브러리에서 성능이 동일하다고 보장할 수 없습니다. 낮은 예측 점수 후보도 삭제하지 않고 전체 점수 파일에 보존했습니다.
+
+| 항목 | 결과 |
+| --- | ---: |
+| 전체 점수화 후보 | 1,813,583 |
+| pChEMBL 예측 중앙값 | 6.248 |
+| 예측 pChEMBL ≥6 | 1,209,561 |
+| **예측 pChEMBL ≥7 GNINA 우선순위군** | **136,935 (7.55%)** |
+| 우선순위군 내 Murcko 골격 | 71,385 |
+| 우선순위군 GNINA 선형 처리시간 추정 | 약 3.30일* |
+
+*상위 점수 100개를 GNINA 10-way로 실행한 실제 파일럿 시간(208.44초)을 136,935개에 선형 외삽한 값입니다. 분자별 크기·유연성·도킹 실패와 장시간 실행 효과를 반영하지 않은 참고치입니다.
+
+구조 준비 파일럿에서는 100/100개가 ETKDGv3 3D 생성과 MMFF 최적화를 마쳤고, 수정 후 ID와 QSAR 점수가 SDF 속성에 보존되는 것을 확인했습니다. GNINA는 100개 모두 3개 pose를 반환했습니다. 처음 파일럿에서는 직렬화 시 속성이 보존되지 않는 문제를 발견해 사용하지 않고, `AllProps` 저장 방식으로 고친 뒤 다시 실행했습니다.
+
+- 전체 QSAR 점수: `output/chembl37_full_catalog_dpp4_qsar_scored.csv.gz`
+- 전체 점수 요약: `output/chembl37_full_catalog_dpp4_qsar_scoring_summary.json`
+- pChEMBL ≥7 GNINA 큐: `output/chembl37_dpp4_qsar_predicted_ge7_priority_queue.csv.gz`
+- 선별 기준/내부 검증/시간 추정: `output/chembl37_dpp4_qsar_priority_queue_summary.json`
+- 전체 점수 분포 그림: `output/figures/dpp4_full_library_qsar_scores.png`
+- GNINA 점수 추출은 pose별 `CNN_VS`를 우선 지표로 사용하되, 모델 점수임을 명시합니다. 실험 결합력이나 효능으로 해석하지 않습니다.
+
+재현 스크립트는 `score_full_library_with_dpp4_qsar.py`, `select_dpp4_qsar_priority_queue.py`, `prepare_dpp4_gnina_queue.py`, `run_dpp4_gnina_queue.py`, `summarize_dpp4_gnina_queue.py`입니다.

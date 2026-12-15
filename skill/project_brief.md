@@ -148,3 +148,6 @@
 - 이 검증 결과는 모델을 후보 우선순위화에 시험할 근거는 되지만, 화학 계열 외삽의 불확실성과 ChEMBL 문헌 간 assay 차이를 해결하지는 않습니다. 예측값은 실험 활성이나 임상 효능이 아닙니다.
 - 원자료, 준비 코드, 검증 예측 및 그림은 `experiment/03_screening_library/`에 보관했습니다. 전체 라이브러리 점수화와 점수에 따른 GNINA 후보 범위는 별도 단계에서 기록합니다.
 - 시각화 지침 출처: Kassis, T. et al. (2026). *Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents*. arXiv:2609.00065. https://arxiv.org/abs/2609.00065
+
+- 전체 1,813,583개 후보를 QSAR로 점수화했고, 예측 pChEMBL ≥7 후보 136,935개(71,385 Murcko scaffold)를 GNINA 우선순위군으로 구성했습니다. threshold 7은 내부 scaffold CV 정밀도 83.7%, 재현율 74.5%를 보였지만 외부 검증은 아니므로, 나머지 후보를 비활성이라고 결론내리지 않습니다.
+- 우선순위군 상위 100개 3D 준비 및 GNINA 파일럿은 100개 모두 세 pose를 얻었습니다. ID 보존 문제를 점검해 SDF 직렬화 방식을 수정한 후의 결과만 사용합니다. 전체 136,935개 GNINA는 아직 실행 전이며 파일럿 기반 예상은 약 3.30일입니다.
