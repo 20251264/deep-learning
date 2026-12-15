@@ -1,0 +1,37 @@
+{
+  "chembl_db_version": "ChEMBL_37",
+  "release_date": "2026-05-01",
+  "catalog_compounds": 2921148,
+  "druglike_query_population": 1900226,
+  "random_prefilter_rows": 6000,
+  "eligible_unique_after_local_filters": 4823,
+  "selected_csv_rows": 1000,
+  "selected_sdf_records": 1000,
+  "unique_chembl_ids": 1000,
+  "unique_isomeric_smiles": 1000,
+  "known_DPP4_pchembl_ge6_overlap": 0,
+  "known_DPP4_activity_rows_ge6": 4123,
+  "unique_known_DPP4_activity_ids_ge6": 3698,
+  "max_phase_distribution": {
+    "unknown": 999,
+    "1.0": 1
+  },
+  "heavy_atom_count_min_max": [
+    15,
+    37
+  ],
+  "MW_freebase_min_max": [
+    203.25,
+    499.61
+  ],
+  "ALogP_min_max": [
+    -0.98,
+    5.0
+  ],
+  "all_sdf_records_have_3d_conformer": true,
+  "mean_pairwise_Morgan_Tanimoto": 0.10481456526702937,
+  "mean_nearest_neighbor_Morgan_Tanimoto": 0.2365370938464256,
+  "3d_embedding_failures_replaced": 3,
+  "MMFF_optimization_count": 1000,
+  "MMFF_parameter_unavailable_count": 0
+}

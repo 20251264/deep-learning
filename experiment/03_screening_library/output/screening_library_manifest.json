@@ -1,0 +1,79 @@
+{
+  "chembl_db_version": "ChEMBL_37",
+  "chembl_release_date": "2026-05-01",
+  "source_catalog_count": 2921148,
+  "property_filtered_population_count": 1900226,
+  "random_prefilter_pool_rows": 6000,
+  "unique_structures_after_local_filters": 4823,
+  "selected_screening_compounds": 1000,
+  "3d_embedding_failures_skipped_and_replaced_from_next_MaxMin_rank": [
+    "CHEMBL3740200",
+    "CHEMBL2031518",
+    "CHEMBL312603"
+  ],
+  "MMFF_optimization_count": 1000,
+  "MMFF_parameter_unavailable_count": 0,
+  "MMFF_parameter_unavailable_ids": [],
+  "known_potent_target_compound_count": 3698,
+  "dpp4_potency_exclusion": "Exclude ChEMBL compound IDs with a standard, nonduplicate DPP4 activity record having pChEMBL >= 6; absence of such a record is not an inactive label.",
+  "physicochemical_filters": {
+    "ChEMBL_num_ro5_violations": 0,
+    "ChEMBL_mw_freebase_Da": [
+      200,
+      500
+    ],
+    "ChEMBL_alogp": [
+      -1,
+      5
+    ],
+    "heavy_atom_count": [
+      15,
+      50
+    ],
+    "net_formal_charge": [
+      -1,
+      1
+    ],
+    "allowed_elements": [
+      "Br",
+      "C",
+      "Cl",
+      "F",
+      "I",
+      "N",
+      "O",
+      "P",
+      "S"
+    ],
+    "single_component_only": true
+  },
+  "additional_project_specific_exclusions": [
+    "[B]",
+    "[CX3H1](=O)[#6]",
+    "[CX3](=O)[Cl,Br,I]",
+    "[C;R]1[O;R][C;R]1",
+    "[C]=[C]-[C](=O)",
+    "[C]#[N]"
+  ],
+  "diversity_selection": "MaxMin on RDKit Morgan radius 2, 2048-bit fingerprints from the seeded random pre-pool.",
+  "random_seed": 20261215,
+  "3d_conformer_preparation": "RDKit ETKDGv3, seed + MaxMin rank; MMFF minimization when parameters are available. Embedding failures are skipped and replaced by the next MaxMin-ranked structure.",
+  "exclusion_counts": {
+    "project_reactive_motif_rule_5": 554,
+    "multicomponent_or_salt": 194,
+    "project_reactive_motif_rule_6": 340,
+    "project_reactive_motif_rule_2": 26,
+    "heavy_atom_count_outside_15_50": 32,
+    "known_potent_DPP4_or_positive_control": 13,
+    "project_reactive_motif_rule_4": 6,
+    "element_outside_CHNOPS_FClBrI": 11,
+    "not_small_molecule": 1
+  },
+  "warning": "This is a prospective screening sample. ChEMBL lack of a potent DPP4 record does not mean a molecule is experimentally inactive.",
+  "files": [
+    "experiment/03_screening_library/input/chembl37_random_druglike_pool.csv",
+    "experiment/03_screening_library/input/chembl37_dpp4_pchembl_ge6_activities.json",
+    "experiment\\03_screening_library\\output\\chembl37_dpp4_screening_library_1000.sdf",
+    "experiment\\03_screening_library\\output\\chembl37_dpp4_screening_library_1000.csv"
+  ]
+}

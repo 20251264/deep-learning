@@ -1,0 +1,38 @@
+{
+  "created_utc": "2026-12-15T07:19:08.107882+00:00",
+  "chembl_db_version": "ChEMBL_37",
+  "chembl_release_date": "2026-05-01",
+  "catalog_distinct_compound_count": 2921148,
+  "molecule_query_filters": {
+    "molecule_properties__num_ro5_violations": "0",
+    "molecule_properties__mw_freebase__gte": "200",
+    "molecule_properties__mw_freebase__lte": "500",
+    "molecule_properties__alogp__gte": "-1",
+    "molecule_properties__alogp__lte": "5",
+    "order_by": "molecule_chembl_id"
+  },
+  "molecule_query_total_eligible": 1900226,
+  "sampling_seed": 20261215,
+  "sampling_method": "6 non-overlapping 1000-record offset pages selected uniformly without replacement from the ordered eligible ChEMBL result set; MaxMin selection is performed in the next script.",
+  "random_page_offsets": [
+    246000,
+    548000,
+    729000,
+    993000,
+    1050000,
+    1074000
+  ],
+  "raw_pool_rows": 6000,
+  "known_potent_target_activity_query": {
+    "target_chembl_id": "CHEMBL284",
+    "pchembl_value__gte": "6",
+    "standard_flag": "1",
+    "potential_duplicate": "0",
+    "order_by": "molecule_chembl_id"
+  },
+  "known_potent_target_activity_rows": 4123,
+  "files": [
+    "experiment\\03_screening_library\\input\\chembl37_random_druglike_pool.csv",
+    "experiment\\03_screening_library\\input\\chembl37_dpp4_pchembl_ge6_activities.json"
+  ]
+}
