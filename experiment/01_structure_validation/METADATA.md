@@ -1,64 +1,46 @@
-# 2IIT Chain A reference-ligand redocking check
+# 2IIT A 체인 기준 리간드 재도킹 점검
 
-## Purpose
+## 목적
 
-Check that the selected receptor preparation, reference ligand, GNINA container,
-and binding-site box can reproduce the crystallographic pose of ligand 872.
-This is a single-complex protocol check, not evidence of drug efficacy and not
-a broad validation of GNINA ranking performance.
+선정한 수용체 준비 방법, 기준 리간드, GNINA 실행 환경과 결합 부위 탐색 상자를 이용해 리간드 872의 결정 구조상 결합 자세를 재현할 수 있는지 확인했습니다. 이 계산은 단일 단백질-리간드 구조에 대한 절차 점검입니다. 약효를 증명하거나 GNINA의 후보 순위 성능을 폭넓게 검증한 것은 아닙니다.
 
-## Inputs and provenance
+## 입력 자료와 출처
 
-- Protein structure: `../structures/2IIT.pdb`, downloaded from
-  https://files.rcsb.org/download/2IIT.pdb
-- Reference ligand instance: component 872, Chain A, residue 9001, extracted
-  from the same PDB structure.
-- Chemical connectivity and stereochemistry: RCSB Chemical Component Dictionary
-  file `input/872_ccd.cif`, from https://files.rcsb.org/ligands/download/872.cif
-- Selected receptor input: `input/2iit_chainA_receptor_raw.pdb` (Chain A `ATOM`
-  records; no added hydrogens; other chains and `HETATM` records omitted).
-- Reference ligand input: `input/2iit_872_reference.sdf`. Heavy-atom coordinates
-  are from the co-crystal PDB instance; atom names, bond orders, aromaticity,
-  and stereochemistry are matched to the CCD.
-- Original CCD ideal-coordinate download was inspected but not used for the
-  crystal-pose coordinates. The initial Open Babel PDB-to-SDF attempt is kept
-  under `output/failed_obabel_aromatic_bond_inference/` and excluded because it
-  emitted an aromatic-bond kekulization warning.
+- 단백질 구조: `../structures/2IIT.pdb` (출처: https://files.rcsb.org/download/2IIT.pdb)
+- 기준 리간드: 같은 PDB 구조에서 추출한 구성 성분 872, A 체인, 잔기 번호 9001.
+- 화학 결합 연결과 입체화학: RCSB 화학 구성 요소 사전(CCD) 파일 `input/872_ccd.cif` (출처: https://files.rcsb.org/ligands/download/872.cif)
+- 수용체 입력: `input/2iit_chainA_receptor_raw.pdb` (A 체인의 단백질 `ATOM` 기록만 포함. 수소 원자를 추가하지 않았고 다른 체인 및 `HETATM` 기록은 제외.)
+- 기준 리간드 입력: `input/2iit_872_reference.sdf`. 중원자 좌표는 공결정 PDB 구조에서 가져왔으며, 원자 이름·결합 차수·방향족성·입체화학은 CCD 정보와 일치시켰습니다.
+- CCD의 이상 좌표 파일도 확인했지만 결정 구조 좌표를 대체하는 데 사용하지 않았습니다. 처음에 시도한 Open Babel PDB-SDF 변환은 방향족 결합 해석 경고를 출력해 제외했으며, 파일은 `output/failed_obabel_aromatic_bond_inference/`에 보관했습니다.
 
-## Software and execution environment
+## 프로그램과 실행 환경
 
-- GNINA: `v1.3.3`, commit `6fe1ce2`, Docker image `gnina/gnina:v1.3.3`
-- GNINA release and usage reference: https://github.com/gnina/gnina/releases/tag/v1.3.3 and https://github.com/gnina/gnina
-- Official Docker image listing: https://hub.docker.com/r/gnina/gnina/tags
-- Open Babel: `3.2.1` (used for the initial failed PDB-to-SDF attempt only)
-- RDKit: installed in the host Python environment (used to build and analyze
-  the SDF and calculate RMSD)
-- Host: Windows 11 environment with Ubuntu WSL2; Docker GPU passthrough enabled
-- GPU: NVIDIA GeForce RTX 4060, 8188 MiB reported by `nvidia-smi`
-- CUDA visible inside GNINA container: 12.6. Host PyTorch is CPU-only and was
-  not used by GNINA.
-- Docker image digest: `gnina/gnina@sha256:9da3dc61eef272cecb60798933a9a977d028c47024845fdf1f05a941ce5e25a2`
-- CPU: Intel Core i7-14700, 20 cores / 28 logical processors reported by host
-- System RAM: not established by the resource snapshot; do not infer it.
-- Docker image digest: record from `docker image inspect` when available.
+- GNINA: `v1.3.3`, 커밋 `6fe1ce2`, Docker 이미지 `gnina/gnina:v1.3.3`
+- GNINA 배포 및 사용 안내: https://github.com/gnina/gnina/releases/tag/v1.3.3 및 https://github.com/gnina/gnina
+- 공식 Docker 이미지 목록: https://hub.docker.com/r/gnina/gnina/tags
+- Open Babel: `3.2.1` (처음 시도한 PDB-SDF 변환에만 사용)
+- RDKit: 호스트 Python 환경에 설치 (SDF 생성·분석 및 RMSD 계산에 사용)
+- 호스트 환경: Windows 11 및 Ubuntu WSL2, Docker GPU 연결 사용
+- GPU: NVIDIA GeForce RTX 4060 (`nvidia-smi`에서 8188 MiB 보고)
+- GNINA 컨테이너에서 CUDA 12.6 확인. 호스트의 PyTorch는 CPU 전용이며 GNINA 계산에는 사용하지 않았습니다.
+- Docker 이미지 다이제스트: `gnina/gnina@sha256:9da3dc61eef272cecb60798933a9a977d028c47024845fdf1f05a941ce5e25a2`
+- CPU: Intel Core i7-14700, 호스트에서 물리 코어 20개 / 논리 프로세서 28개 확인
+- 시스템 메모리는 당시 확인하지 않았으므로 추정하지 않습니다.
 
-## Preparation scripts
+## 구조 준비 스크립트
 
-Run from the repository root:
+저장소 최상위 폴더에서 실행합니다.
 
 ```powershell
 python experiment/01_structure_validation/prepare_2iit.py
 python experiment/01_structure_validation/build_872_reference_sdf.py
 ```
 
-The extraction script selects Chain A protein atoms and ligand 872/9001. The
-SDF builder takes chemical definition from the CCD and observed heavy-atom
-coordinates from the PDB ligand instance. It does not assign an experimental
-pH-dependent protonation state.
+추출 스크립트는 A 체인의 단백질 원자와 리간드 872/9001을 선택합니다. SDF 생성 스크립트는 CCD에서 화학 구조 정의를 가져오고 PDB 리간드에서 관측된 중원자 좌표를 사용합니다. 실험 pH에 따른 양성자화 상태는 지정하지 않았습니다.
 
-## GNINA command
+## GNINA 실행 명령
 
-The container entrypoint was overridden to invoke the GNINA executable:
+컨테이너의 기본 실행 프로그램 대신 GNINA 실행 파일을 직접 호출했습니다.
 
 ```powershell
 docker run --rm --gpus all --mount "type=bind,source=<REPOSITORY_ROOT>,target=/work" -w /work `
@@ -71,39 +53,24 @@ docker run --rm --gpus all --mount "type=bind,source=<REPOSITORY_ROOT>,target=/w
   --log /work/experiment/01_structure_validation/output/2iit_872_redocking.log
 ```
 
-GNINA produced nine poses. The container sees CUDA 12.6 and the RTX 4060 was
-explicitly selected with `--device 0`. The run emitted a non-fatal Open Babel
-warning about perceiving/kekulizing aromatic bonds. Follow-up checks isolated
-the warning to Open Babel bond-order perception from the receptor PDB: direct
-conversion of the CCD-based reference-ligand SDF did not emit it. GNINA
-completed despite the warning; review receptor bond-order handling before
-launching a large library screen.
+GNINA는 9개 자세를 생성했습니다. 컨테이너에서 CUDA 12.6을 확인했고 RTX 4060을 `--device 0`으로 지정했습니다. 실행 중 Open Babel의 방향족 결합 해석 경고가 발생했습니다. 후속 확인 결과, 이 경고는 수용체 PDB에서 결합 차수를 추정하는 과정과 관련됐습니다. CCD 기준 리간드 SDF만 별도 변환했을 때는 같은 경고가 없었습니다. 경고가 있었지만 GNINA 계산은 완료됐습니다. 대규모 스크리닝 전에 수용체 결합 차수 처리를 검토해야 합니다.
 
-## Result
+## 결과
 
-- Poses written: 9
-- Top-ranked pose: CNNscore 0.9691745639; CNNaffinity 8.0287923813;
-  minimizedAffinity -8.77671 kcal/mol
-- Top-ranked pose symmetry-aware, direct heavy-atom RMSD: 0.915765 Å
-- RMSD definition: minimum over graph-isomorphic ligand atom mappings, without
-  translation or rotation fitting; reference coordinates are the experimental
-  Chain A ligand 872 coordinates.
-- Per-pose results: `output/redocking_pose_metrics.csv`
-- Full output: `output/2iit_872_redocked.sdf`
-- GNINA log: `output/2iit_872_redocking.log`
+- 생성된 자세: 9개
+- 가장 높은 순위 자세: CNNscore `0.9691745639`, CNNaffinity `8.0287923813`, minimizedAffinity `-8.77671 kcal/mol`
+- 최고 순위 자세의 대칭성을 고려한 직접 중원자 RMSD: `0.915765 Å`
+- RMSD 계산: 기준 리간드와 도킹 리간드의 그래프 구조가 같은 원자 대응을 비교해 최소값을 구했습니다. 회전·이동 정렬은 적용하지 않았으며, 기준 좌표는 공결정 구조의 A 체인 리간드 872입니다.
+- 자세별 결과: `output/redocking_pose_metrics.csv`
+- 전체 도킹 결과: `output/2iit_872_redocked.sdf`
+- GNINA 로그: `output/2iit_872_redocking.log`
 
-The near-native pose in this one-ligand check supports continuing to a small
-pilot, but does not validate virtual-screening enrichment, score calibration,
-ADMET predictions, or other chemical classes. CNNscore and CNNaffinity are
-model scores, not measured binding affinity.
+이 단일 리간드에서 결정 구조와 가까운 자세를 얻은 결과는 소규모 파일럿을 진행할 근거가 됩니다. 그러나 가상 스크리닝에서 활성 물질을 잘 찾아내는지, 점수가 실험 결합력을 반영하는지, ADMET를 예측할 수 있는지, 다른 화학 구조에서도 성능이 유지되는지를 입증하지는 않습니다. CNNscore와 CNNaffinity는 모델 점수이며 실험으로 측정한 결합력은 아닙니다.
 
-## Limitations and next checks
+## 한계와 후속 확인 사항
 
-- The extraction retains only Chain A `ATOM` records and removes waters,
-  glycans, sodium, Chain B, and the crystallographic ligand from the receptor.
-- No pH-specific protonation-state assignment or water-mediated interaction
-  analysis was done.
-- The run emitted the Open Babel warning above; follow-up checks associate it with receptor PDB parsing. Review receptor bond-order handling before scale-up.
-- This step does not select the ChEMBL library size or any downstream filters.
-- Before a larger run, inspect several poses, confirm GNINA's GPU/runtime and
-  receptor handling, then measure throughput on a small, documented pilot set.
+- 수용체에는 A 체인의 `ATOM` 기록만 남겼습니다. 물, 당사슬, 나트륨, B 체인과 공결정 리간드는 수용체에서 제외했습니다.
+- pH에 따른 양성자화 상태나 물 분자가 매개하는 상호작용은 분석하지 않았습니다.
+- Open Babel 경고는 후속 확인에서 수용체 PDB 해석과 연결됐습니다. 규모를 키우기 전에 수용체 결합 차수 처리를 확인해야 합니다.
+- 이번 단계에서는 ChEMBL 화합물 규모나 후속 필터를 정하지 않았습니다.
+- 대규모 실행 전 여러 자세를 확인하고 GNINA의 GPU·실행 환경 및 수용체 처리를 검토한 뒤, 기록을 남기는 소규모 파일럿으로 처리량을 측정해야 합니다.
