@@ -1,6 +1,6 @@
 {
-  "snapshot_local_datetime": "2026-12-16T23:26:00+09:00",
-  "method": "Completed batches 1-50 plus parseable ChEMBL IDs in live SDF outputs for batch 51-60; active SDF counts are provisional until the batch completes and IDs are verified.",
+  "snapshot_local_datetime": "2026-12-17T04:22:50+09:00",
+  "method": "Completed batches 1-60 plus parseable ChEMBL IDs in live SDF outputs for batch 61-70; active SDF counts are provisional until the batch completes and IDs are verified.",
   "gnina_configuration": {
     "workers": 10,
     "cpu_per_worker": 2,
@@ -11,26 +11,27 @@
   "prepared_compounds_total": 136867,
   "completed_and_ID_verified_chunks": 40,
   "completed_compounds_in_chunks_1_to_40": 39980,
-  "active_compounds_with_at_least_one_pose_at_snapshot": 8445,
+  "active_compounds_with_at_least_one_pose_at_snapshot": 8711,
   "active_containers": 10,
-  "total_compounds_with_pose_at_snapshot": 58421,
-  "remaining_prepared_compounds_at_snapshot": 78446,
-  "active_batch_elapsed_hours": 8.9911,
-  "observed_active_batch_throughput_compounds_per_second": 0.56973,
-  "estimated_remaining_hours_at_observed_rate": 38.25,
+  "total_compounds_with_pose_at_snapshot": 68680,
+  "remaining_prepared_compounds_at_snapshot": 68187,
+  "active_batch_elapsed_hours": 13.9383,
+  "observed_active_batch_throughput_compounds_per_second": 0.57196,
+  "estimated_remaining_hours_at_observed_rate": 33.12,
   "planning_range_hours_assuming_rate_varies_by_20_percent": [
-    31.87,
-    47.81
+    27.6,
+    41.39
   ],
-  "approximate_remaining_time": "Approximately 38.2 hours at elapsed-batch rate; +/-20% planning interval 31.9-47.8 hours.",
+  "approximate_remaining_time": "Approximately 33.1 hours at cumulative throughput; +/-20% planning interval 27.6-41.4 hours.",
   "exclusions_from_eta": "Recovered 3D structures are run in a small supplemental GNINA queue; this adds a short separate job.",
   "caveats": [
     "Ligand sizes and flexibility vary, so per-compound runtime is not constant.",
     "The estimate assumes 10 workers remain available and no system shutdown or job interruption.",
     "An instantaneous 30-second pose-count sample was noisier than the elapsed batch average; the 20% range is for planning, not a statistical confidence interval."
   ],
-  "active_sdf_note": "Chunks 51-60 are still being written. Active output count is provisional; the controller updates progress after the 10-chunk batch completes.",
-  "completed_chunks": 50,
+  "active_sdf_note": "Chunks 61-70 are still being written. Active output count is provisional; the controller updates progress after the 10-chunk batch completes.",
+  "completed_chunks": 60,
   "completed_compounds_in_chunks_41_to_50": 9996,
-  "recent_hour_throughput_compounds_per_second": 0.50915
+  "recent_hour_throughput_compounds_per_second": 0.50915,
+  "completed_compounds_in_chunks_51_to_60": 9993
 }
