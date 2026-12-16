@@ -1,5 +1,5 @@
 {
-  "snapshot_local_datetime": "2026-12-16T17:43:39+09:00",
+  "snapshot_local_datetime": "2026-12-16T17:48:27+09:00",
   "method": "Elapsed time and unique ChEMBL IDs in active GNINA outputs under the actual 10-worker production configuration; this is a throughput estimate, not a guaranteed finish time.",
   "gnina_configuration": {
     "workers": 10,
@@ -11,18 +11,18 @@
   "prepared_compounds_total": 136867,
   "completed_and_ID_verified_chunks": 40,
   "completed_compounds_in_chunks_1_to_40": 39980,
-  "active_compounds_with_at_least_one_pose_at_snapshot": 7035,
+  "active_compounds_with_at_least_one_pose_at_snapshot": 7174,
   "active_containers": 10,
-  "total_compounds_with_pose_at_snapshot": 47015,
-  "remaining_prepared_compounds_at_snapshot": 89852,
-  "active_batch_elapsed_hours": 3.285,
-  "observed_active_batch_throughput_compounds_per_second": 0.5946,
-  "estimated_remaining_hours_at_observed_rate": 42.0,
+  "total_compounds_with_pose_at_snapshot": 47154,
+  "remaining_prepared_compounds_at_snapshot": 89713,
+  "active_batch_elapsed_hours": 3.3652,
+  "observed_active_batch_throughput_compounds_per_second": 0.59217,
+  "estimated_remaining_hours_at_observed_rate": 42.08,
   "planning_range_hours_assuming_rate_varies_by_20_percent": [
-    35.0,
-    48.8
+    35.07,
+    52.6
   ],
-  "approximate_remaining_time": "? 42??; ?? ?? ? 35?49??(? 1.5?2?)",
+  "approximate_remaining_time": "?? ?? ?? ? 42??; ??? ?? ?20%? ??? ?? ?? ? 35?53??(? 1.5?2.2?)",
   "exclusions_from_eta": "68 molecules that failed 3D preparation are not in this prepared-compound throughput denominator; recovered retry molecules, if any, will be docked in a small separate supplemental batch.",
   "caveats": [
     "Ligand sizes and flexibility vary, so per-compound runtime is not constant.",
