@@ -1,6 +1,6 @@
 {
-  "snapshot_local_datetime": "2026-12-16T17:48:27+09:00",
-  "method": "Elapsed time and unique ChEMBL IDs in active GNINA outputs under the actual 10-worker production configuration; this is a throughput estimate, not a guaranteed finish time.",
+  "snapshot_local_datetime": "2026-12-16T18:29:22+09:00",
+  "method": "Current live SDF outputs for GNINA chunks 41-50; count only parseable ChEMBL IDs in actively written files. This is a provisional lower-bound progress count; runtime ETA uses elapsed production-batch rate and is not guaranteed.",
   "gnina_configuration": {
     "workers": 10,
     "cpu_per_worker": 2,
@@ -11,22 +11,23 @@
   "prepared_compounds_total": 136867,
   "completed_and_ID_verified_chunks": 40,
   "completed_compounds_in_chunks_1_to_40": 39980,
-  "active_compounds_with_at_least_one_pose_at_snapshot": 7174,
+  "active_compounds_with_at_least_one_pose_at_snapshot": 8448,
   "active_containers": 10,
-  "total_compounds_with_pose_at_snapshot": 47154,
-  "remaining_prepared_compounds_at_snapshot": 89713,
-  "active_batch_elapsed_hours": 3.3652,
-  "observed_active_batch_throughput_compounds_per_second": 0.59217,
-  "estimated_remaining_hours_at_observed_rate": 42.08,
+  "total_compounds_with_pose_at_snapshot": 48428,
+  "remaining_prepared_compounds_at_snapshot": 88439,
+  "active_batch_elapsed_hours": 4.0471,
+  "observed_active_batch_throughput_compounds_per_second": 0.57983,
+  "estimated_remaining_hours_at_observed_rate": 42.37,
   "planning_range_hours_assuming_rate_varies_by_20_percent": [
-    35.07,
-    52.6
+    35.31,
+    52.96
   ],
-  "approximate_remaining_time": "?? ?? ?? ? 42??; ??? ?? ?20%? ??? ?? ?? ? 35?53??(? 1.5?2.2?)",
-  "exclusions_from_eta": "68 molecules that failed 3D preparation are not in this prepared-compound throughput denominator; recovered retry molecules, if any, will be docked in a small separate supplemental batch.",
+  "approximate_remaining_time": "Approximately 42.4 hours at the elapsed-batch rate; plan for about 35-53 hours with +/-20% throughput variation.",
+  "exclusions_from_eta": "68 molecules that initially failed 3D preparation are handled by a separate retry and supplemental docking queue. Recovered ligands will be docked separately after retries finish.",
   "caveats": [
     "Ligand sizes and flexibility vary, so per-compound runtime is not constant.",
     "The estimate assumes 10 workers remain available and no system shutdown or job interruption.",
     "An instantaneous 30-second pose-count sample was noisier than the elapsed batch average; the 20% range is for planning, not a statistical confidence interval."
-  ]
+  ],
+  "active_sdf_note": "Chunks 41-50 are still being written; partial SDF tails can be unreadable. The active ID count is provisional until chunks complete and the controller verifies them."
 }
