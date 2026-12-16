@@ -1,6 +1,6 @@
 {
-  "snapshot_local_datetime": "2026-12-16T18:29:22+09:00",
-  "method": "Current live SDF outputs for GNINA chunks 41-50; count only parseable ChEMBL IDs in actively written files. This is a provisional lower-bound progress count; runtime ETA uses elapsed production-batch rate and is not guaranteed.",
+  "snapshot_local_datetime": "2026-12-16T19:29:30+09:00",
+  "method": "Count parseable ChEMBL IDs in completed output chunks plus current live SDF files. The active chunk count is provisional until each chunk completes and ID verification succeeds.",
   "gnina_configuration": {
     "workers": 10,
     "cpu_per_worker": 2,
@@ -11,23 +11,26 @@
   "prepared_compounds_total": 136867,
   "completed_and_ID_verified_chunks": 40,
   "completed_compounds_in_chunks_1_to_40": 39980,
-  "active_compounds_with_at_least_one_pose_at_snapshot": 8448,
+  "active_compounds_with_at_least_one_pose_at_snapshot": 289,
   "active_containers": 10,
-  "total_compounds_with_pose_at_snapshot": 48428,
-  "remaining_prepared_compounds_at_snapshot": 88439,
-  "active_batch_elapsed_hours": 4.0471,
-  "observed_active_batch_throughput_compounds_per_second": 0.57983,
-  "estimated_remaining_hours_at_observed_rate": 42.37,
+  "total_compounds_with_pose_at_snapshot": 50265,
+  "remaining_prepared_compounds_at_snapshot": 86602,
+  "active_batch_elapsed_hours": 5.0494,
+  "observed_active_batch_throughput_compounds_per_second": 0.56579,
+  "estimated_remaining_hours_at_observed_rate": 42.52,
   "planning_range_hours_assuming_rate_varies_by_20_percent": [
-    35.31,
-    52.96
+    35.43,
+    53.15
   ],
-  "approximate_remaining_time": "Approximately 42.4 hours at the elapsed-batch rate; plan for about 35-53 hours with +/-20% throughput variation.",
-  "exclusions_from_eta": "68 molecules that initially failed 3D preparation are handled by a separate retry and supplemental docking queue. Recovered ligands will be docked separately after retries finish.",
+  "approximate_remaining_time": "Approximately 42.5 h at elapsed-batch rate; latest hour 0.51 compounds/s implies about 47.2 h if it persists.",
+  "exclusions_from_eta": "Recovered 3D structures are run in a small supplemental GNINA queue; this adds a short separate job.",
   "caveats": [
     "Ligand sizes and flexibility vary, so per-compound runtime is not constant.",
     "The estimate assumes 10 workers remain available and no system shutdown or job interruption.",
     "An instantaneous 30-second pose-count sample was noisier than the elapsed batch average; the 20% range is for planning, not a statistical confidence interval."
   ],
-  "active_sdf_note": "Chunks 41-50 are still being written; partial SDF tails can be unreadable. The active ID count is provisional until chunks complete and the controller verifies them."
+  "active_sdf_note": "Chunks 51-60 are still being written; current active count is provisional. The GNINA controller updates progress after all ten chunks in the batch finish.",
+  "completed_chunks": 50,
+  "completed_compounds_in_chunks_41_to_50": 9996,
+  "recent_hour_throughput_compounds_per_second": 0.50915
 }

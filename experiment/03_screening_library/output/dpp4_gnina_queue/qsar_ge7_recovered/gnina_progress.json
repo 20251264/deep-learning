@@ -1,0 +1,33 @@
+{
+  "run_id": "qsar_ge7_recovered",
+  "completed_or_checked_chunks": 2,
+  "total_chunks": 2,
+  "completed_chunks": 2,
+  "incomplete_chunks": [],
+  "failed_chunks": [],
+  "last_batch": [
+    {
+      "input": "ligands_00001.sdf",
+      "output": "ligands_00001_gnina.sdf",
+      "status": "completed",
+      "return_code": 0,
+      "elapsed_seconds": 178.25,
+      "input_compounds": 10,
+      "compounds_with_poses": 10,
+      "poses": 30,
+      "log": "ligands_00001_gnina.log"
+    },
+    {
+      "input": "ligands_00002.sdf",
+      "output": "ligands_00002_gnina.sdf",
+      "status": "completed",
+      "return_code": 0,
+      "elapsed_seconds": 53.53,
+      "input_compounds": 5,
+      "compounds_with_poses": 5,
+      "poses": 15,
+      "log": "ligands_00002_gnina.log"
+    }
+  ],
+  "updated_at_epoch": 1797417046.0698247
+}

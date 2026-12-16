@@ -1,0 +1,22 @@
+{
+  "source_retry_summary": "experiment\\03_screening_library\\output\\dpp4_gnina_queue\\qsar_ge7_full_retry\\retry_summary.json",
+  "run_id": "qsar_ge7_recovered",
+  "requested_limit": 15,
+  "prepared_count": 15,
+  "seed": 20261216,
+  "method": "Structure-preserving ETKDGv3 retry results; see the source retry CSV for seeds, attempts, and identity checks.",
+  "chunks": [
+    {
+      "file": "ligands_00001.sdf",
+      "input_count": 10,
+      "prepared_count": 10
+    },
+    {
+      "file": "ligands_00002.sdf",
+      "input_count": 5,
+      "prepared_count": 5
+    }
+  ],
+  "embedding_failures": [],
+  "status": "completed"
+}

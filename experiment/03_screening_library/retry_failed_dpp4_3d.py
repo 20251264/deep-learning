@@ -160,6 +160,11 @@ def main() -> None:
         print(f"Retry {len(records)}/{len(failures)}: {chembl_id} -> {record['status']}", flush=True)
 
     ordered = [records[item["molecule_chembl_id"]] for item in failures]
+    # The first molecule recovered by the interrupted pilot predates the
+    # current checkpoint schema and has its ID only as the records dictionary
+    # key. Normalize it before writing the final CSV/SDF summary.
+    for item, record in zip(failures, ordered):
+        record.setdefault("molecule_chembl_id", item["molecule_chembl_id"])
     recovered_ids = [
         record["molecule_chembl_id"] for record in ordered
         if record["status"].startswith("recovered")
@@ -192,7 +197,12 @@ def main() -> None:
         "recovered": len(recovered_ids),
         "unresolved": len(failures) - len(recovered_ids),
         "unresolved_ids": [record["molecule_chembl_id"] for record in ordered if not record["status"].startswith("recovered")],
-        "elapsed_seconds_this_run": round(time.time() - started, 2),
+        "recorded_embedding_attempt_seconds": round(sum(
+            attempt.get("elapsed_seconds", 0.0)
+            for record in ordered
+            for attempt in record.get("attempts", [])
+        ), 2),
+        "initial_pilot_recovery_timing_available": False,
         "recovered_sdf": str(combined_sdf.relative_to(ROOT)),
         "retry_results_csv": str(results_csv.relative_to(ROOT)),
         "retry_progress_json": str(progress_path.relative_to(ROOT)),

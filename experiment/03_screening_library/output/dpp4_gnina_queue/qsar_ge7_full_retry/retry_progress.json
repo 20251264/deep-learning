@@ -1,0 +1,3170 @@
+{
+  "records": {
+    "CHEMBL4244834": {
+      "status": "recovered_in_initial_retry_pilot",
+      "queue_index": 5316,
+      "canonical_smiles": "N#C[C@@H]1CCCN1C(=O)CN1C[C@H]2C[C@H](C1)c1c(Br)cc(Br)c(=O)n1C2",
+      "predicted_pchembl_dpp4_qsar": "7.4342",
+      "successful_attempt": "pilot details unavailable",
+      "molecule_chembl_id": "CHEMBL4244834"
+    },
+    "CHEMBL4248813": {
+      "queue_index": 7015,
+      "molecule_chembl_id": "CHEMBL4248813",
+      "canonical_smiles": "N#C[C@@H]1CCCN1C(=O)CN1C[C@H]2C[C@H](C1)c1cccc(=O)n1C2",
+      "predicted_pchembl_dpp4_qsar": "7.4007",
+      "status": "recovered",
+      "successful_attempt": 2,
+      "mmff_optimized": true,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21268234,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 5.646,
+          "failure_causes": {
+            "INITIAL_COORDS": 357,
+            "ETK_MINIMIZATION": 3,
+            "CHECK_CHIRAL_CENTERS2": 640
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22268264,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": 0,
+          "elapsed_seconds": 1.136,
+          "failure_causes": {
+            "INITIAL_COORDS": 90,
+            "ETK_MINIMIZATION": 1,
+            "CHECK_CHIRAL_CENTERS2": 151
+          },
+          "isomeric_smiles_identity_check": true
+        }
+      ]
+    },
+    "CHEMBL4088803": {
+      "queue_index": 7363,
+      "molecule_chembl_id": "CHEMBL4088803",
+      "canonical_smiles": "C=C1C(=O)[C@]23[C@H](OC(=O)c4ccnc(Cl)c4)[C@H]1CC[C@H]2[C@]12C=CCC(C)(C)[C@H]1[C@H](O)[C@]3(O)OC2",
+      "predicted_pchembl_dpp4_qsar": "7.3949",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21268582,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 10.549,
+          "failure_causes": {
+            "INITIAL_COORDS": 499,
+            "FINAL_CHIRAL_BOUNDS": 72,
+            "CHECK_CHIRAL_CENTERS2": 429
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22268612,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 10.698,
+          "failure_causes": {
+            "INITIAL_COORDS": 478,
+            "FINAL_CHIRAL_BOUNDS": 84,
+            "CHECK_CHIRAL_CENTERS2": 438
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23268596,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 51.31,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 28,
+            "FINAL_CHIRAL_BOUNDS": 298,
+            "CHECK_CHIRAL_CENTERS2": 1674
+          }
+        }
+      ]
+    },
+    "CHEMBL1416029": {
+      "queue_index": 8398,
+      "molecule_chembl_id": "CHEMBL1416029",
+      "canonical_smiles": "Cc1oc(-c2ccc(F)cc2F)nc1CN1C[C@@H]2C[C@@H](C1)c1cccc(=O)n1C2",
+      "predicted_pchembl_dpp4_qsar": "7.3791",
+      "status": "recovered",
+      "successful_attempt": 1,
+      "mmff_optimized": true,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21269617,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": 0,
+          "elapsed_seconds": 1.642,
+          "failure_causes": {
+            "INITIAL_COORDS": 61,
+            "CHECK_CHIRAL_CENTERS2": 104
+          },
+          "isomeric_smiles_identity_check": true
+        }
+      ]
+    },
+    "CHEMBL4060591": {
+      "queue_index": 9713,
+      "molecule_chembl_id": "CHEMBL4060591",
+      "canonical_smiles": "C=C1C(=O)[C@]23[C@H](OC(=O)/C=C/c4ccc(F)cc4)[C@H]1CC[C@H]2[C@]12C=CCC(C)(C)[C@H]1[C@H](O)[C@]3(O)OC2",
+      "predicted_pchembl_dpp4_qsar": "7.3620",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21270932,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 11.792,
+          "failure_causes": {
+            "INITIAL_COORDS": 641,
+            "FINAL_CHIRAL_BOUNDS": 61,
+            "LINEAR_DOUBLE_BOND": 2,
+            "CHECK_CHIRAL_CENTERS2": 296
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22270962,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 12.229,
+          "failure_causes": {
+            "INITIAL_COORDS": 628,
+            "FIRST_MINIMIZATION": 1,
+            "FINAL_CHIRAL_BOUNDS": 67,
+            "LINEAR_DOUBLE_BOND": 2,
+            "CHECK_CHIRAL_CENTERS2": 302
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23270946,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 73.579,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 20,
+            "FINAL_CHIRAL_BOUNDS": 272,
+            "LINEAR_DOUBLE_BOND": 32,
+            "CHECK_CHIRAL_CENTERS2": 1676
+          }
+        }
+      ]
+    },
+    "CHEMBL3919658": {
+      "queue_index": 15563,
+      "molecule_chembl_id": "CHEMBL3919658",
+      "canonical_smiles": "C=CCNc1nc2c(s1)CC(C)(C)[C@H]1[C@H](O)[C@]3(O)OC[C@@]21[C@@H]1CC[C@H]2C(=C)C(=O)[C@]13[C@@H]2O",
+      "predicted_pchembl_dpp4_qsar": "7.3052",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21276782,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 13.613,
+          "failure_causes": {
+            "INITIAL_COORDS": 288,
+            "FIRST_MINIMIZATION": 5,
+            "ETK_MINIMIZATION": 2,
+            "FINAL_CHIRAL_BOUNDS": 269,
+            "CHECK_CHIRAL_CENTERS2": 436
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22276812,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 18.011,
+          "failure_causes": {
+            "INITIAL_COORDS": 285,
+            "FIRST_MINIMIZATION": 2,
+            "FINAL_CHIRAL_BOUNDS": 298,
+            "CHECK_CHIRAL_CENTERS2": 415
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23276796,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 55.196,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 53,
+            "FINAL_CHIRAL_BOUNDS": 589,
+            "CHECK_CHIRAL_CENTERS2": 1358
+          }
+        }
+      ]
+    },
+    "CHEMBL1485089": {
+      "queue_index": 18124,
+      "molecule_chembl_id": "CHEMBL1485089",
+      "canonical_smiles": "COc1cc(C)c(-c2nc(CN3C[C@@H]4C[C@@H](C3)c3cccc(=O)n3C4)c(C)o2)cc1C",
+      "predicted_pchembl_dpp4_qsar": "7.2846",
+      "status": "recovered",
+      "successful_attempt": 2,
+      "mmff_optimized": true,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21279343,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 10.039,
+          "failure_causes": {
+            "INITIAL_COORDS": 456,
+            "ETK_MINIMIZATION": 1,
+            "CHECK_CHIRAL_CENTERS2": 543
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22279373,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": 0,
+          "elapsed_seconds": 2.991,
+          "failure_causes": {
+            "INITIAL_COORDS": 108,
+            "CHECK_CHIRAL_CENTERS2": 158
+          },
+          "isomeric_smiles_identity_check": true
+        }
+      ]
+    },
+    "CHEMBL2296153": {
+      "queue_index": 25413,
+      "molecule_chembl_id": "CHEMBL2296153",
+      "canonical_smiles": "CCN1C[C@@H]2CC[C@H](OC)[C@]34C1[C@@H](C[C@H]23)[C@@]1(O)C[C@@H](OC)[C@@]2(O)C[C@@H]4[C@@H]1[C@H]2OC(=O)c1ccccc1",
+      "predicted_pchembl_dpp4_qsar": "7.2406",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21286632,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 17.712,
+          "failure_causes": {
+            "INITIAL_COORDS": 426,
+            "FIRST_MINIMIZATION": 13,
+            "FINAL_CHIRAL_BOUNDS": 33,
+            "CHECK_CHIRAL_CENTERS2": 528
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22286662,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 17.257,
+          "failure_causes": {
+            "INITIAL_COORDS": 428,
+            "FIRST_MINIMIZATION": 14,
+            "FINAL_CHIRAL_BOUNDS": 33,
+            "CHECK_CHIRAL_CENTERS2": 525
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23286646,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 57.512,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 56,
+            "ETK_MINIMIZATION": 4,
+            "FINAL_CHIRAL_BOUNDS": 94,
+            "CHECK_CHIRAL_CENTERS2": 1846
+          }
+        }
+      ]
+    },
+    "CHEMBL589791": {
+      "queue_index": 25552,
+      "molecule_chembl_id": "CHEMBL589791",
+      "canonical_smiles": "Nc1nc(Cl)nc2c1ncn2[C@H]1[C@H](O)[C@H](O)[C@@]2(/C=C/P(=O)(O)O)C[C@H]12",
+      "predicted_pchembl_dpp4_qsar": "7.2398",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21286771,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 7.175,
+          "failure_causes": {
+            "INITIAL_COORDS": 289,
+            "FIRST_MINIMIZATION": 1,
+            "FINAL_CENTER_IN_VOLUME": 654,
+            "CHECK_CHIRAL_CENTERS2": 56
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22286801,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 7.508,
+          "failure_causes": {
+            "INITIAL_COORDS": 257,
+            "FINAL_CENTER_IN_VOLUME": 685,
+            "CHECK_CHIRAL_CENTERS2": 58
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23286785,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 23.13,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 17,
+            "FINAL_CHIRAL_BOUNDS": 2,
+            "FINAL_CENTER_IN_VOLUME": 1195,
+            "LINEAR_DOUBLE_BOND": 2,
+            "CHECK_CHIRAL_CENTERS2": 784
+          }
+        }
+      ]
+    },
+    "CHEMBL2373578": {
+      "queue_index": 26122,
+      "molecule_chembl_id": "CHEMBL2373578",
+      "canonical_smiles": "O=C(O)/C=C(/C(=O)O)[C@]12CCN3CC4=CCO[C@@H]5CC(=O)N[C@@H]1C5[C@H]4C[C@H]32",
+      "predicted_pchembl_dpp4_qsar": "7.2371",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21287341,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 11.864,
+          "failure_causes": {
+            "INITIAL_COORDS": 244,
+            "FINAL_CHIRAL_BOUNDS": 17,
+            "CHECK_CHIRAL_CENTERS2": 739
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22287371,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 11.841,
+          "failure_causes": {
+            "INITIAL_COORDS": 233,
+            "FINAL_CHIRAL_BOUNDS": 14,
+            "LINEAR_DOUBLE_BOND": 1,
+            "CHECK_CHIRAL_CENTERS2": 752
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23287355,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 31.069,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 42,
+            "FINAL_CHIRAL_BOUNDS": 77,
+            "LINEAR_DOUBLE_BOND": 1,
+            "CHECK_CHIRAL_CENTERS2": 1880
+          }
+        }
+      ]
+    },
+    "CHEMBL1741691": {
+      "queue_index": 26129,
+      "molecule_chembl_id": "CHEMBL1741691",
+      "canonical_smiles": "O=C(O)/C=C(/C(=O)O)[C@]12CCN3CC4=CCO[C@@H]5CC(=O)N[C@@H]1[C@H]5[C@H]4C[C@H]32",
+      "predicted_pchembl_dpp4_qsar": "7.2371",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21287348,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 10.044,
+          "failure_causes": {
+            "INITIAL_COORDS": 202,
+            "FIRST_MINIMIZATION": 1,
+            "FINAL_CHIRAL_BOUNDS": 20,
+            "LINEAR_DOUBLE_BOND": 2,
+            "CHECK_CHIRAL_CENTERS2": 775
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22287378,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 10.857,
+          "failure_causes": {
+            "INITIAL_COORDS": 247,
+            "FIRST_MINIMIZATION": 2,
+            "FINAL_CHIRAL_BOUNDS": 22,
+            "CHECK_CHIRAL_CENTERS2": 729
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23287362,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 31.561,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 76,
+            "FINAL_CHIRAL_BOUNDS": 107,
+            "LINEAR_DOUBLE_BOND": 1,
+            "CHECK_CHIRAL_CENTERS2": 1816
+          }
+        }
+      ]
+    },
+    "CHEMBL398822": {
+      "queue_index": 26294,
+      "molecule_chembl_id": "CHEMBL398822",
+      "canonical_smiles": "C/C=C1/CN2CC[C@]34C(=Nc5ccccc53)[C@@H]2C[C@H]1C4(C(=O)OC)C(=O)OC(C)=O",
+      "predicted_pchembl_dpp4_qsar": "7.2363",
+      "status": "recovered",
+      "successful_attempt": 2,
+      "mmff_optimized": true,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21287513,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 14.631,
+          "failure_causes": {
+            "INITIAL_COORDS": 132,
+            "FINAL_CHIRAL_BOUNDS": 16,
+            "CHECK_CHIRAL_CENTERS2": 852
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22287543,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": 0,
+          "elapsed_seconds": 0.322,
+          "failure_causes": {
+            "INITIAL_COORDS": 3,
+            "CHECK_CHIRAL_CENTERS2": 16
+          },
+          "isomeric_smiles_identity_check": true
+        }
+      ]
+    },
+    "CHEMBL5572964": {
+      "queue_index": 26689,
+      "molecule_chembl_id": "CHEMBL5572964",
+      "canonical_smiles": "C#CCN(CCC[C@H]1O[C@@H]2O[C@]3(C)CC[C@H]4[C@H](C)CC[C@@H]([C@H]1C)[C@@]24OO3)C(=O)CCC1(C)N=N1",
+      "predicted_pchembl_dpp4_qsar": "7.2344",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21287908,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 10.646,
+          "failure_causes": {
+            "INITIAL_COORDS": 626,
+            "FINAL_CHIRAL_BOUNDS": 95,
+            "CHECK_CHIRAL_CENTERS2": 279
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22287938,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 9.622,
+          "failure_causes": {
+            "INITIAL_COORDS": 651,
+            "FINAL_CHIRAL_BOUNDS": 87,
+            "CHECK_CHIRAL_CENTERS2": 262
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23287922,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 56.523,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 14,
+            "FINAL_CHIRAL_BOUNDS": 380,
+            "CHECK_CHIRAL_CENTERS2": 1606
+          }
+        }
+      ]
+    },
+    "CHEMBL4979821": {
+      "queue_index": 29288,
+      "molecule_chembl_id": "CHEMBL4979821",
+      "canonical_smiles": "O=C1CCC[C@H]2[C@@H]3C[C@H](CN(Cc4cccc5nonc45)C3)CN12",
+      "predicted_pchembl_dpp4_qsar": "7.2219",
+      "status": "recovered",
+      "successful_attempt": 1,
+      "mmff_optimized": true,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21290507,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": 0,
+          "elapsed_seconds": 0.07,
+          "failure_causes": {
+            "INITIAL_COORDS": 4,
+            "CHECK_CHIRAL_CENTERS2": 5
+          },
+          "isomeric_smiles_identity_check": true
+        }
+      ]
+    },
+    "CHEMBL466384": {
+      "queue_index": 31595,
+      "molecule_chembl_id": "CHEMBL466384",
+      "canonical_smiles": "C[C@@]12NC(=O)[C@H](C[C@@]13C(=O)N(Cc1ccccc1)c1ccccc13)n1c2nc2ccccc2c1=O",
+      "predicted_pchembl_dpp4_qsar": "7.2123",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21292814,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 21.413,
+          "failure_causes": {
+            "INITIAL_COORDS": 283,
+            "FIRST_MINIMIZATION": 1,
+            "FINAL_CHIRAL_BOUNDS": 4,
+            "CHECK_CHIRAL_CENTERS2": 712
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22292844,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 20.582,
+          "failure_causes": {
+            "INITIAL_COORDS": 277,
+            "FINAL_CHIRAL_BOUNDS": 10,
+            "CHECK_CHIRAL_CENTERS2": 713
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23292828,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 64.696,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 22,
+            "FINAL_CHIRAL_BOUNDS": 35,
+            "CHECK_CHIRAL_CENTERS2": 1943
+          }
+        }
+      ]
+    },
+    "CHEMBL513530": {
+      "queue_index": 31596,
+      "molecule_chembl_id": "CHEMBL513530",
+      "canonical_smiles": "C[C@@]12NC(=O)[C@H](C[C@]13C(=O)N(Cc1ccccc1)c1ccccc13)n1c2nc2ccccc2c1=O",
+      "predicted_pchembl_dpp4_qsar": "7.2123",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21292815,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 20.772,
+          "failure_causes": {
+            "INITIAL_COORDS": 298,
+            "FINAL_CHIRAL_BOUNDS": 5,
+            "CHECK_CHIRAL_CENTERS2": 697
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22292845,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 20.263,
+          "failure_causes": {
+            "INITIAL_COORDS": 309,
+            "FIRST_MINIMIZATION": 1,
+            "FINAL_CHIRAL_BOUNDS": 8,
+            "CHECK_CHIRAL_CENTERS2": 682
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23292829,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 60.703,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 10,
+            "FINAL_CHIRAL_BOUNDS": 53,
+            "LINEAR_DOUBLE_BOND": 4,
+            "CHECK_CHIRAL_CENTERS2": 1933
+          }
+        }
+      ]
+    },
+    "CHEMBL467444": {
+      "queue_index": 32850,
+      "molecule_chembl_id": "CHEMBL467444",
+      "canonical_smiles": "CN1C(=O)[C@@H]2C[C@]3(C(=O)N(Cc4ccccc4)c4ccccc43)[C@]1(C)c1nc3ccccc3c(=O)n12",
+      "predicted_pchembl_dpp4_qsar": "7.2070",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21294069,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 24.849,
+          "failure_causes": {
+            "INITIAL_COORDS": 274,
+            "FINAL_CHIRAL_BOUNDS": 19,
+            "LINEAR_DOUBLE_BOND": 1,
+            "CHECK_CHIRAL_CENTERS2": 706
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22294099,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 23.635,
+          "failure_causes": {
+            "INITIAL_COORDS": 280,
+            "FIRST_MINIMIZATION": 1,
+            "FINAL_CHIRAL_BOUNDS": 7,
+            "CHECK_CHIRAL_CENTERS2": 712
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23294083,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 72.862,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 11,
+            "FINAL_CHIRAL_BOUNDS": 52,
+            "CHECK_CHIRAL_CENTERS2": 1937
+          }
+        }
+      ]
+    },
+    "CHEMBL466385": {
+      "queue_index": 32851,
+      "molecule_chembl_id": "CHEMBL466385",
+      "canonical_smiles": "CN1C(=O)[C@@H]2C[C@@]3(C(=O)N(Cc4ccccc4)c4ccccc43)[C@]1(C)c1nc3ccccc3c(=O)n12",
+      "predicted_pchembl_dpp4_qsar": "7.2070",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21294070,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 23.718,
+          "failure_causes": {
+            "INITIAL_COORDS": 293,
+            "FIRST_MINIMIZATION": 2,
+            "FINAL_CHIRAL_BOUNDS": 19,
+            "CHECK_CHIRAL_CENTERS2": 686
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22294100,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 23.607,
+          "failure_causes": {
+            "INITIAL_COORDS": 294,
+            "FINAL_CHIRAL_BOUNDS": 24,
+            "CHECK_CHIRAL_CENTERS2": 682
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23294084,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 58.981,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 16,
+            "FINAL_CHIRAL_BOUNDS": 40,
+            "LINEAR_DOUBLE_BOND": 1,
+            "CHECK_CHIRAL_CENTERS2": 1943
+          }
+        }
+      ]
+    },
+    "CHEMBL600231": {
+      "queue_index": 34604,
+      "molecule_chembl_id": "CHEMBL600231",
+      "canonical_smiles": "Nc1ncnc2c1ncn2[C@H]1[C@H](O)[C@H](O)[C@@]2(/C=C/P(=O)(O)O)C[C@H]12",
+      "predicted_pchembl_dpp4_qsar": "7.2002",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21295823,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 6.601,
+          "failure_causes": {
+            "INITIAL_COORDS": 234,
+            "FIRST_MINIMIZATION": 3,
+            "FINAL_CENTER_IN_VOLUME": 695,
+            "CHECK_CHIRAL_CENTERS2": 68
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22295853,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 6.242,
+          "failure_causes": {
+            "INITIAL_COORDS": 268,
+            "FIRST_MINIMIZATION": 3,
+            "FINAL_CENTER_IN_VOLUME": 671,
+            "CHECK_CHIRAL_CENTERS2": 58
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23295837,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 19.014,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 19,
+            "FINAL_CHIRAL_BOUNDS": 1,
+            "FINAL_CENTER_IN_VOLUME": 1222,
+            "CHECK_CHIRAL_CENTERS2": 758
+          }
+        }
+      ]
+    },
+    "CHEMBL4082596": {
+      "queue_index": 37714,
+      "molecule_chembl_id": "CHEMBL4082596",
+      "canonical_smiles": "C=C1C(=O)[C@]23[C@H](OC(=O)C4CCCCC4)[C@H]1CC[C@H]2[C@]12C=CCC(C)(C)[C@H]1[C@H](O)[C@]3(O)OC2",
+      "predicted_pchembl_dpp4_qsar": "7.1887",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21298933,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 11.306,
+          "failure_causes": {
+            "INITIAL_COORDS": 467,
+            "FINAL_CHIRAL_BOUNDS": 98,
+            "CHECK_CHIRAL_CENTERS2": 435
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22298963,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 12.627,
+          "failure_causes": {
+            "INITIAL_COORDS": 436,
+            "FIRST_MINIMIZATION": 1,
+            "FINAL_CHIRAL_BOUNDS": 106,
+            "CHECK_CHIRAL_CENTERS2": 457
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23298947,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 46.127,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 35,
+            "FINAL_CHIRAL_BOUNDS": 332,
+            "CHECK_CHIRAL_CENTERS2": 1633
+          }
+        }
+      ]
+    },
+    "CHEMBL5280247": {
+      "queue_index": 41414,
+      "molecule_chembl_id": "CHEMBL5280247",
+      "canonical_smiles": "CC(C)(O)[C@]12C[C@@](NC(=O)c3cnc4nc(C5CC5)ccc4c3)(C1)C2",
+      "predicted_pchembl_dpp4_qsar": "7.1762",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21302633,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 8.165,
+          "failure_causes": {
+            "INITIAL_COORDS": 300,
+            "FINAL_CHIRAL_BOUNDS": 461,
+            "CHECK_CHIRAL_CENTERS2": 239
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22302663,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 7.946,
+          "failure_causes": {
+            "INITIAL_COORDS": 319,
+            "FINAL_CHIRAL_BOUNDS": 432,
+            "CHECK_CHIRAL_CENTERS2": 249
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23302647,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 26.882,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 8,
+            "FINAL_CHIRAL_BOUNDS": 1381,
+            "CHECK_CHIRAL_CENTERS2": 611
+          }
+        }
+      ]
+    },
+    "CHEMBL4072998": {
+      "queue_index": 43827,
+      "molecule_chembl_id": "CHEMBL4072998",
+      "canonical_smiles": "C=C1C(=O)[C@]23[C@H](OC(=O)c4cc(C)ccc4C)[C@H]1CC[C@H]2[C@]12C=CCC(C)(C)[C@H]1[C@H](O)[C@]3(O)OC2",
+      "predicted_pchembl_dpp4_qsar": "7.1689",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21305046,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 15.485,
+          "failure_causes": {
+            "INITIAL_COORDS": 460,
+            "FIRST_MINIMIZATION": 1,
+            "FINAL_CHIRAL_BOUNDS": 95,
+            "CHECK_CHIRAL_CENTERS2": 444
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22305076,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 15.049,
+          "failure_causes": {
+            "INITIAL_COORDS": 430,
+            "FINAL_CHIRAL_BOUNDS": 104,
+            "CHECK_CHIRAL_CENTERS2": 466
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23305060,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 55.979,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 29,
+            "FINAL_CHIRAL_BOUNDS": 278,
+            "CHECK_CHIRAL_CENTERS2": 1693
+          }
+        }
+      ]
+    },
+    "CHEMBL5282346": {
+      "queue_index": 46668,
+      "molecule_chembl_id": "CHEMBL5282346",
+      "canonical_smiles": "CC(C)(O)[C@]12C[C@@](NC(=O)c3cnc4cc(C5CC5)ncc4c3)(C1)C2",
+      "predicted_pchembl_dpp4_qsar": "7.1606",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21307887,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 6.695,
+          "failure_causes": {
+            "INITIAL_COORDS": 333,
+            "FIRST_MINIMIZATION": 2,
+            "FINAL_CHIRAL_BOUNDS": 426,
+            "CHECK_CHIRAL_CENTERS2": 239
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22307917,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 5.942,
+          "failure_causes": {
+            "INITIAL_COORDS": 361,
+            "FINAL_CHIRAL_BOUNDS": 405,
+            "CHECK_CHIRAL_CENTERS2": 234
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23307901,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 21.317,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 2,
+            "FINAL_CHIRAL_BOUNDS": 1342,
+            "CHECK_CHIRAL_CENTERS2": 656
+          }
+        }
+      ]
+    },
+    "CHEMBL3892728": {
+      "queue_index": 47644,
+      "molecule_chembl_id": "CHEMBL3892728",
+      "canonical_smiles": "C=C1C(=O)[C@]23[C@H](O)[C@H]1CC[C@H]2[C@@]12CO[C@@]3(O)[C@@H](O)[C@@H]1C(C)(C)Cc1sc(NC)nc12",
+      "predicted_pchembl_dpp4_qsar": "7.1578",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21308863,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 9.171,
+          "failure_causes": {
+            "INITIAL_COORDS": 230,
+            "FIRST_MINIMIZATION": 3,
+            "FINAL_CHIRAL_BOUNDS": 337,
+            "CHECK_CHIRAL_CENTERS2": 430
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22308893,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 10.445,
+          "failure_causes": {
+            "INITIAL_COORDS": 212,
+            "FIRST_MINIMIZATION": 9,
+            "ETK_MINIMIZATION": 1,
+            "FINAL_CHIRAL_BOUNDS": 337,
+            "CHECK_CHIRAL_CENTERS2": 441
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23308877,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 29.458,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 69,
+            "FINAL_CHIRAL_BOUNDS": 535,
+            "CHECK_CHIRAL_CENTERS2": 1396
+          }
+        }
+      ]
+    },
+    "CHEMBL1525580": {
+      "queue_index": 50065,
+      "molecule_chembl_id": "CHEMBL1525580",
+      "canonical_smiles": "O=C1/C(=C/c2cccnc2)N2CCC1CC2",
+      "predicted_pchembl_dpp4_qsar": "7.1510",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21311284,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 1.497,
+          "failure_causes": {
+            "INITIAL_COORDS": 65,
+            "ETK_MINIMIZATION": 935
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22311314,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 1.484,
+          "failure_causes": {
+            "INITIAL_COORDS": 71,
+            "ETK_MINIMIZATION": 929
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23311298,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 4.894,
+          "failure_causes": {
+            "ETK_MINIMIZATION": 2000
+          }
+        }
+      ]
+    },
+    "CHEMBL1545463": {
+      "queue_index": 50071,
+      "molecule_chembl_id": "CHEMBL1545463",
+      "canonical_smiles": "O=C1/C(=C\\c2cccnc2)N2CCC1CC2",
+      "predicted_pchembl_dpp4_qsar": "7.1510",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21311290,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 1.632,
+          "failure_causes": {
+            "INITIAL_COORDS": 67,
+            "ETK_MINIMIZATION": 933
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22311320,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 1.676,
+          "failure_causes": {
+            "INITIAL_COORDS": 63,
+            "ETK_MINIMIZATION": 937
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23311304,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 5.81,
+          "failure_causes": {
+            "ETK_MINIMIZATION": 2000
+          }
+        }
+      ]
+    },
+    "CHEMBL4096500": {
+      "queue_index": 52189,
+      "molecule_chembl_id": "CHEMBL4096500",
+      "canonical_smiles": "C=C1C(=O)[C@]23[C@H](OC(=O)c4cccc(C)c4)[C@H]1CC[C@H]2[C@]12C=CCC(C)(C)[C@H]1[C@H](O)[C@]3(O)OC2",
+      "predicted_pchembl_dpp4_qsar": "7.1455",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21313408,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 10.894,
+          "failure_causes": {
+            "INITIAL_COORDS": 472,
+            "FIRST_MINIMIZATION": 1,
+            "FINAL_CHIRAL_BOUNDS": 96,
+            "CHECK_CHIRAL_CENTERS2": 431
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22313438,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 12.312,
+          "failure_causes": {
+            "INITIAL_COORDS": 455,
+            "FINAL_CHIRAL_BOUNDS": 105,
+            "CHECK_CHIRAL_CENTERS2": 440
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23313422,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 46.487,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 29,
+            "FINAL_CHIRAL_BOUNDS": 327,
+            "CHECK_CHIRAL_CENTERS2": 1644
+          }
+        }
+      ]
+    },
+    "CHEMBL4081942": {
+      "queue_index": 53216,
+      "molecule_chembl_id": "CHEMBL4081942",
+      "canonical_smiles": "O=C(OCc1ccccc1)N1CC[C@@H]2C[C@@H]1c1ccc(N3CCN(C4CCC4)CC3)cc12",
+      "predicted_pchembl_dpp4_qsar": "7.1429",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21314435,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 8.901,
+          "failure_causes": {
+            "INITIAL_COORDS": 604,
+            "CHECK_CHIRAL_CENTERS2": 396
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22314465,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 8.954,
+          "failure_causes": {
+            "INITIAL_COORDS": 604,
+            "CHECK_CHIRAL_CENTERS2": 396
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23314449,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 56.321,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 1,
+            "CHECK_CHIRAL_CENTERS2": 1999
+          }
+        }
+      ]
+    },
+    "CHEMBL4060037": {
+      "queue_index": 53641,
+      "molecule_chembl_id": "CHEMBL4060037",
+      "canonical_smiles": "O=C(OCc1ccccc1)N1CC[C@@H]2C[C@@H]1c1cc(N3CCN(C4CCC4)CC3)ccc12",
+      "predicted_pchembl_dpp4_qsar": "7.1419",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21314860,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 12.757,
+          "failure_causes": {
+            "INITIAL_COORDS": 603,
+            "CHECK_CHIRAL_CENTERS2": 397
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22314890,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 12.349,
+          "failure_causes": {
+            "INITIAL_COORDS": 637,
+            "CHECK_CHIRAL_CENTERS2": 363
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23314874,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 50.503,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 2,
+            "CHECK_CHIRAL_CENTERS2": 1998
+          }
+        }
+      ]
+    },
+    "CHEMBL3955868": {
+      "queue_index": 58694,
+      "molecule_chembl_id": "CHEMBL3955868",
+      "canonical_smiles": "C=C1C(=O)[C@]23[C@H](O)[C@H]1CC[C@H]2[C@@]12CO[C@@]3(O)[C@@H](O)[C@@H]1C(C)(C)Cc1sc(NC(C)=O)nc12",
+      "predicted_pchembl_dpp4_qsar": "7.1295",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21319913,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 12.377,
+          "failure_causes": {
+            "INITIAL_COORDS": 327,
+            "FIRST_MINIMIZATION": 1,
+            "FINAL_CHIRAL_BOUNDS": 297,
+            "CHECK_CHIRAL_CENTERS2": 375
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22319943,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 12.643,
+          "failure_causes": {
+            "INITIAL_COORDS": 336,
+            "FIRST_MINIMIZATION": 2,
+            "FINAL_CHIRAL_BOUNDS": 289,
+            "CHECK_CHIRAL_CENTERS2": 373
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23319927,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 45.114,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 54,
+            "FINAL_CHIRAL_BOUNDS": 560,
+            "CHECK_CHIRAL_CENTERS2": 1386
+          }
+        }
+      ]
+    },
+    "CHEMBL5285935": {
+      "queue_index": 58879,
+      "molecule_chembl_id": "CHEMBL5285935",
+      "canonical_smiles": "Nc1ncnc2c1ncn2[C@]12C[C@H](O)[C@@H](CO)[C@@H]1C2",
+      "predicted_pchembl_dpp4_qsar": "7.1290",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21320098,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 3.933,
+          "failure_causes": {
+            "INITIAL_COORDS": 98,
+            "FIRST_MINIMIZATION": 2,
+            "FINAL_CHIRAL_BOUNDS": 2,
+            "FINAL_CENTER_IN_VOLUME": 834,
+            "CHECK_CHIRAL_CENTERS2": 64
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22320128,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 4.14,
+          "failure_causes": {
+            "INITIAL_COORDS": 87,
+            "FIRST_MINIMIZATION": 2,
+            "FINAL_CHIRAL_BOUNDS": 1,
+            "FINAL_CENTER_IN_VOLUME": 837,
+            "CHECK_CHIRAL_CENTERS2": 73
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23320112,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 10.116,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 32,
+            "FINAL_CHIRAL_BOUNDS": 4,
+            "FINAL_CENTER_IN_VOLUME": 1603,
+            "CHECK_CHIRAL_CENTERS2": 361
+          }
+        }
+      ]
+    },
+    "CHEMBL4100608": {
+      "queue_index": 61653,
+      "molecule_chembl_id": "CHEMBL4100608",
+      "canonical_smiles": "C=C1C(=O)[C@]23[C@H](OC(C)=O)[C@H]1CC[C@H]2[C@]12C=CCC(C)(C)[C@H]1[C@H](O)[C@]3(O)OC2",
+      "predicted_pchembl_dpp4_qsar": "7.1230",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21322872,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 11.464,
+          "failure_causes": {
+            "INITIAL_COORDS": 172,
+            "FIRST_MINIMIZATION": 8,
+            "FINAL_CHIRAL_BOUNDS": 173,
+            "CHECK_CHIRAL_CENTERS2": 647
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22322902,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 11.6,
+          "failure_causes": {
+            "INITIAL_COORDS": 161,
+            "FIRST_MINIMIZATION": 5,
+            "FINAL_CHIRAL_BOUNDS": 167,
+            "CHECK_CHIRAL_CENTERS2": 667
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23322886,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 29.429,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 63,
+            "FINAL_CHIRAL_BOUNDS": 310,
+            "CHECK_CHIRAL_CENTERS2": 1627
+          }
+        }
+      ]
+    },
+    "CHEMBL4072115": {
+      "queue_index": 61866,
+      "molecule_chembl_id": "CHEMBL4072115",
+      "canonical_smiles": "C=C1C(=O)[C@]23[C@H](O)[C@H]1CC[C@H]2[C@]12C=CCC(C)(C)[C@H]1[C@H](O)[C@]3(O)OC2",
+      "predicted_pchembl_dpp4_qsar": "7.1225",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21323085,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 6.908,
+          "failure_causes": {
+            "INITIAL_COORDS": 103,
+            "FIRST_MINIMIZATION": 6,
+            "FINAL_CHIRAL_BOUNDS": 348,
+            "CHECK_CHIRAL_CENTERS2": 543
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22323115,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 6.579,
+          "failure_causes": {
+            "INITIAL_COORDS": 100,
+            "FIRST_MINIMIZATION": 5,
+            "FINAL_CHIRAL_BOUNDS": 346,
+            "CHECK_CHIRAL_CENTERS2": 549
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23323099,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 18.821,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 68,
+            "FINAL_CHIRAL_BOUNDS": 423,
+            "CHECK_CHIRAL_CENTERS2": 1509
+          }
+        }
+      ]
+    },
+    "CHEMBL4101565": {
+      "queue_index": 61949,
+      "molecule_chembl_id": "CHEMBL4101565",
+      "canonical_smiles": "C=C1C(=O)[C@]23[C@H](OC(=O)CCCCCCC)[C@H]1CC[C@H]2[C@]12C=CCC(C)(C)[C@H]1[C@H](O)[C@]3(O)OC2",
+      "predicted_pchembl_dpp4_qsar": "7.1223",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21323168,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 4.912,
+          "failure_causes": {
+            "INITIAL_COORDS": 719,
+            "FINAL_CHIRAL_BOUNDS": 37,
+            "CHECK_CHIRAL_CENTERS2": 244
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22323198,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 4.935,
+          "failure_causes": {
+            "INITIAL_COORDS": 716,
+            "FIRST_MINIMIZATION": 3,
+            "FINAL_CHIRAL_BOUNDS": 44,
+            "CHECK_CHIRAL_CENTERS2": 237
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23323182,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 38.157,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 26,
+            "ETK_MINIMIZATION": 2,
+            "FINAL_CHIRAL_BOUNDS": 303,
+            "CHECK_CHIRAL_CENTERS2": 1669
+          }
+        }
+      ]
+    },
+    "CHEMBL4748729": {
+      "queue_index": 62037,
+      "molecule_chembl_id": "CHEMBL4748729",
+      "canonical_smiles": "C=C1C(=O)[C@]23[C@H](OC(=O)/C=C/c4ccccc4)[C@@H]1CC[C@H]2[C@]12C=CCC(C)(C)[C@H]1[C@H](O)[C@]3(O)OC2",
+      "predicted_pchembl_dpp4_qsar": "7.1220",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21323256,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 10.216,
+          "failure_causes": {
+            "INITIAL_COORDS": 604,
+            "FIRST_MINIMIZATION": 1,
+            "LINEAR_DOUBLE_BOND": 3,
+            "CHECK_CHIRAL_CENTERS2": 392
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22323286,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 9.343,
+          "failure_causes": {
+            "INITIAL_COORDS": 613,
+            "FIRST_MINIMIZATION": 1,
+            "FINAL_CHIRAL_BOUNDS": 4,
+            "LINEAR_DOUBLE_BOND": 2,
+            "CHECK_CHIRAL_CENTERS2": 380
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23323270,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 54.195,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 38,
+            "FINAL_CHIRAL_BOUNDS": 5,
+            "LINEAR_DOUBLE_BOND": 33,
+            "CHECK_CHIRAL_CENTERS2": 1924
+          }
+        }
+      ]
+    },
+    "CHEMBL4096510": {
+      "queue_index": 62071,
+      "molecule_chembl_id": "CHEMBL4096510",
+      "canonical_smiles": "C=C1C(=O)[C@]23[C@H](OC(=O)/C=C/c4ccccc4)[C@H]1CC[C@H]2[C@]12C=CCC(C)(C)[C@H]1[C@H](O)[C@]3(O)OC2",
+      "predicted_pchembl_dpp4_qsar": "7.1220",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21323290,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 8.659,
+          "failure_causes": {
+            "INITIAL_COORDS": 643,
+            "FIRST_MINIMIZATION": 1,
+            "FINAL_CHIRAL_BOUNDS": 51,
+            "CHECK_CHIRAL_CENTERS2": 305
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22323320,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 9.145,
+          "failure_causes": {
+            "INITIAL_COORDS": 630,
+            "FIRST_MINIMIZATION": 1,
+            "FINAL_CHIRAL_BOUNDS": 59,
+            "CHECK_CHIRAL_CENTERS2": 310
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23323304,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 54.04,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 29,
+            "FINAL_CHIRAL_BOUNDS": 280,
+            "LINEAR_DOUBLE_BOND": 17,
+            "CHECK_CHIRAL_CENTERS2": 1674
+          }
+        }
+      ]
+    },
+    "CHEMBL5406103": {
+      "queue_index": 65206,
+      "molecule_chembl_id": "CHEMBL5406103",
+      "canonical_smiles": "CC(=O)N1CCC(N2C[C@@H]3C[C@@H](C2)c2ccc(-c4ccccc4CN4CCOCC4)c(=O)n2C3)CC1",
+      "predicted_pchembl_dpp4_qsar": "7.1152",
+      "status": "recovered",
+      "successful_attempt": 2,
+      "mmff_optimized": true,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21326425,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 9.741,
+          "failure_causes": {
+            "INITIAL_COORDS": 549,
+            "ETK_MINIMIZATION": 2,
+            "CHECK_CHIRAL_CENTERS2": 449
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22326455,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": 0,
+          "elapsed_seconds": 9.494,
+          "failure_causes": {
+            "INITIAL_COORDS": 458,
+            "ETK_MINIMIZATION": 2,
+            "CHECK_CHIRAL_CENTERS2": 383
+          },
+          "isomeric_smiles_identity_check": true
+        }
+      ]
+    },
+    "CHEMBL4091225": {
+      "queue_index": 65239,
+      "molecule_chembl_id": "CHEMBL4091225",
+      "canonical_smiles": "C=C1C(=O)[C@]23[C@H](OC(=O)c4ccc([N+](=O)[O-])cc4)[C@H]1CC[C@H]2[C@]12C=CCC(C)(C)[C@H]1[C@H](O)[C@]3(O)OC2",
+      "predicted_pchembl_dpp4_qsar": "7.1152",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21326458,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 13.123,
+          "failure_causes": {
+            "INITIAL_COORDS": 554,
+            "FINAL_CHIRAL_BOUNDS": 76,
+            "CHECK_CHIRAL_CENTERS2": 370
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22326488,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 14.362,
+          "failure_causes": {
+            "INITIAL_COORDS": 554,
+            "FIRST_MINIMIZATION": 2,
+            "FINAL_CHIRAL_BOUNDS": 64,
+            "CHECK_CHIRAL_CENTERS2": 380
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23326472,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 68.932,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 25,
+            "FINAL_CHIRAL_BOUNDS": 315,
+            "CHECK_CHIRAL_CENTERS2": 1660
+          }
+        }
+      ]
+    },
+    "CHEMBL1830380": {
+      "queue_index": 66282,
+      "molecule_chembl_id": "CHEMBL1830380",
+      "canonical_smiles": "CC(C)N1CC(=O)N=C1N/C(=N\\C12CC3CC(CC(C3)C1)C2)Nc1ccc(Cl)c(Cl)c1",
+      "predicted_pchembl_dpp4_qsar": "7.1129",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21327501,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 3.618,
+          "failure_causes": {
+            "INITIAL_COORDS": 312,
+            "CHECK_TETRAHEDRAL_CENTERS": 688
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22327531,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 3.727,
+          "failure_causes": {
+            "INITIAL_COORDS": 353,
+            "CHECK_TETRAHEDRAL_CENTERS": 647
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23327515,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 24.129,
+          "failure_causes": {
+            "CHECK_TETRAHEDRAL_CENTERS": 2000
+          }
+        }
+      ]
+    },
+    "CHEMBL4069276": {
+      "queue_index": 67616,
+      "molecule_chembl_id": "CHEMBL4069276",
+      "canonical_smiles": "C=C1C(=O)[C@]23[C@H](OC(=O)c4cccc(Cl)c4)[C@H]1CC[C@H]2[C@]12C=CCC(C)(C)[C@H]1[C@H](O)[C@]3(O)OC2",
+      "predicted_pchembl_dpp4_qsar": "7.1102",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21328835,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 13.34,
+          "failure_causes": {
+            "INITIAL_COORDS": 488,
+            "FIRST_MINIMIZATION": 2,
+            "FINAL_CHIRAL_BOUNDS": 93,
+            "CHECK_CHIRAL_CENTERS2": 417
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22328865,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 13.337,
+          "failure_causes": {
+            "INITIAL_COORDS": 486,
+            "FINAL_CHIRAL_BOUNDS": 103,
+            "CHECK_CHIRAL_CENTERS2": 411
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23328849,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 53.85,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 31,
+            "FINAL_CHIRAL_BOUNDS": 313,
+            "CHECK_CHIRAL_CENTERS2": 1656
+          }
+        }
+      ]
+    },
+    "CHEMBL2205095": {
+      "queue_index": 68905,
+      "molecule_chembl_id": "CHEMBL2205095",
+      "canonical_smiles": "NC1=N[C@@]23CCCN2C(=O)c2[nH]cc(Br)c2[C@@H]3N1",
+      "predicted_pchembl_dpp4_qsar": "7.1074",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21330124,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 4.581,
+          "failure_causes": {
+            "INITIAL_COORDS": 45,
+            "FIRST_MINIMIZATION": 1,
+            "CHECK_CHIRAL_CENTERS2": 954
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22330154,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 3.814,
+          "failure_causes": {
+            "INITIAL_COORDS": 47,
+            "CHECK_CHIRAL_CENTERS2": 953
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23330138,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 9.433,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 10,
+            "CHECK_CHIRAL_CENTERS2": 1990
+          }
+        }
+      ]
+    },
+    "CHEMBL4112232": {
+      "queue_index": 69786,
+      "molecule_chembl_id": "CHEMBL4112232",
+      "canonical_smiles": "CS(=O)(=O)c1cc(-c2ccc(C[C@@H](C#N)NC(=O)[C@]34CC[C@@H](CN3)C4)cc2)ccc1C#N",
+      "predicted_pchembl_dpp4_qsar": "7.1056",
+      "status": "recovered",
+      "successful_attempt": 1,
+      "mmff_optimized": true,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21331005,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": 0,
+          "elapsed_seconds": 3.367,
+          "failure_causes": {
+            "INITIAL_COORDS": 185,
+            "FIRST_MINIMIZATION": 1,
+            "ETK_MINIMIZATION": 1,
+            "FINAL_CHIRAL_BOUNDS": 50,
+            "CHECK_CHIRAL_CENTERS2": 122
+          },
+          "isomeric_smiles_identity_check": true
+        }
+      ]
+    },
+    "CHEMBL459742": {
+      "queue_index": 70051,
+      "molecule_chembl_id": "CHEMBL459742",
+      "canonical_smiles": "CC1(C)[C@@H]2CC[C@]1(CS(=O)(=O)N1CCN(c3ccc(C(F)(F)F)cn3)CC1)C(=O)C2",
+      "predicted_pchembl_dpp4_qsar": "7.1050",
+      "status": "recovered",
+      "successful_attempt": 1,
+      "mmff_optimized": true,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21331270,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": 0,
+          "elapsed_seconds": 1.72,
+          "failure_causes": {
+            "INITIAL_COORDS": 263,
+            "CHECK_TETRAHEDRAL_CENTERS": 152,
+            "FINAL_CHIRAL_BOUNDS": 12,
+            "CHECK_CHIRAL_CENTERS2": 30
+          },
+          "isomeric_smiles_identity_check": true
+        }
+      ]
+    },
+    "CHEMBL3702580": {
+      "queue_index": 73466,
+      "molecule_chembl_id": "CHEMBL3702580",
+      "canonical_smiles": "CS(=O)(=O)c1cc(-c2ccc(C[C@@H](C#N)NC(=O)[C@]34CCC[C@@H](CN3)C4)cc2)ccc1C#N",
+      "predicted_pchembl_dpp4_qsar": "7.0985",
+      "status": "recovered",
+      "successful_attempt": 3,
+      "mmff_optimized": true,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21334685,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 8.907,
+          "failure_causes": {
+            "INITIAL_COORDS": 531,
+            "ETK_MINIMIZATION": 9,
+            "FINAL_CHIRAL_BOUNDS": 102,
+            "CHECK_CHIRAL_CENTERS2": 358
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22334715,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 10.845,
+          "failure_causes": {
+            "INITIAL_COORDS": 491,
+            "ETK_MINIMIZATION": 7,
+            "FINAL_CHIRAL_BOUNDS": 125,
+            "CHECK_CHIRAL_CENTERS2": 377
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23334699,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": 0,
+          "elapsed_seconds": 4.406,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 1,
+            "ETK_MINIMIZATION": 8,
+            "FINAL_CHIRAL_BOUNDS": 54,
+            "CHECK_CHIRAL_CENTERS2": 177
+          },
+          "isomeric_smiles_identity_check": true
+        }
+      ]
+    },
+    "CHEMBL488201": {
+      "queue_index": 73806,
+      "molecule_chembl_id": "CHEMBL488201",
+      "canonical_smiles": "CC[C@H]1C[C@@H]2CN3CC[C@]4(O)C(=Nc5ccc(OC)cc54)[C@](C(=O)OC)(C2)[C@H]13",
+      "predicted_pchembl_dpp4_qsar": "7.0977",
+      "status": "recovered",
+      "successful_attempt": 1,
+      "mmff_optimized": true,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21335025,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": 0,
+          "elapsed_seconds": 1.748,
+          "failure_causes": {
+            "INITIAL_COORDS": 20,
+            "FINAL_CHIRAL_BOUNDS": 1,
+            "CHECK_CHIRAL_CENTERS2": 142
+          },
+          "isomeric_smiles_identity_check": true
+        }
+      ]
+    },
+    "CHEMBL3084813": {
+      "queue_index": 74680,
+      "molecule_chembl_id": "CHEMBL3084813",
+      "canonical_smiles": "NC(=O)[C@@H]1CCCN1C(=O)CN[C@]12C[C@@H]3C[C@@H](C[C@@](O)(C3)C1)C2",
+      "predicted_pchembl_dpp4_qsar": "7.0961",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21335899,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 4.049,
+          "failure_causes": {
+            "INITIAL_COORDS": 423,
+            "ETK_MINIMIZATION": 1,
+            "FINAL_CHIRAL_BOUNDS": 8,
+            "CHECK_CHIRAL_CENTERS2": 568
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22335929,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 4.214,
+          "failure_causes": {
+            "INITIAL_COORDS": 385,
+            "FINAL_CHIRAL_BOUNDS": 12,
+            "CHECK_CHIRAL_CENTERS2": 603
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23335913,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 16.043,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 12,
+            "ETK_MINIMIZATION": 2,
+            "FINAL_CHIRAL_BOUNDS": 63,
+            "CHECK_CHIRAL_CENTERS2": 1923
+          }
+        }
+      ]
+    },
+    "CHEMBL3936022": {
+      "queue_index": 77055,
+      "molecule_chembl_id": "CHEMBL3936022",
+      "canonical_smiles": "C=C1C(=O)[C@]23[C@H](O)[C@H]1CC[C@H]2[C@@]12CO[C@@]3(O)[C@@H](O)[C@@H]1C(C)(C)Cc1sc(N)nc12",
+      "predicted_pchembl_dpp4_qsar": "7.0916",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21338274,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 11.181,
+          "failure_causes": {
+            "INITIAL_COORDS": 161,
+            "FIRST_MINIMIZATION": 7,
+            "FINAL_CHIRAL_BOUNDS": 403,
+            "CHECK_CHIRAL_CENTERS2": 429
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22338304,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 11.087,
+          "failure_causes": {
+            "INITIAL_COORDS": 165,
+            "FIRST_MINIMIZATION": 8,
+            "FINAL_CHIRAL_BOUNDS": 368,
+            "CHECK_CHIRAL_CENTERS2": 459
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23338288,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 30.502,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 89,
+            "FINAL_CHIRAL_BOUNDS": 603,
+            "CHECK_CHIRAL_CENTERS2": 1308
+          }
+        }
+      ]
+    },
+    "CHEMBL3623118": {
+      "queue_index": 79877,
+      "molecule_chembl_id": "CHEMBL3623118",
+      "canonical_smiles": "C[C@]12O[C@@](C)(C[C@H]1N)[C@H]1C(=O)N(c3ccc(C#N)c(C(F)(F)F)c3)C(=O)[C@H]12",
+      "predicted_pchembl_dpp4_qsar": "7.0862",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21341096,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 12.446,
+          "failure_causes": {
+            "INITIAL_COORDS": 164,
+            "FINAL_CHIRAL_BOUNDS": 663,
+            "CHECK_CHIRAL_CENTERS2": 173
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22341126,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 12.564,
+          "failure_causes": {
+            "INITIAL_COORDS": 164,
+            "FINAL_CHIRAL_BOUNDS": 682,
+            "CHECK_CHIRAL_CENTERS2": 154
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23341110,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 31.549,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 13,
+            "FINAL_CHIRAL_BOUNDS": 1559,
+            "CHECK_CHIRAL_CENTERS2": 428
+          }
+        }
+      ]
+    },
+    "CHEMBL3084826": {
+      "queue_index": 81768,
+      "molecule_chembl_id": "CHEMBL3084826",
+      "canonical_smiles": "O=C(O)[C@@H]1CCCN1C(=O)CN[C@]12C[C@@H]3C[C@@H](C[C@@](O)(C3)C1)C2",
+      "predicted_pchembl_dpp4_qsar": "7.0828",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21342987,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 4.623,
+          "failure_causes": {
+            "INITIAL_COORDS": 382,
+            "FINAL_CHIRAL_BOUNDS": 11,
+            "CHECK_CHIRAL_CENTERS2": 607
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22343017,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 4.59,
+          "failure_causes": {
+            "INITIAL_COORDS": 398,
+            "ETK_MINIMIZATION": 1,
+            "FINAL_CHIRAL_BOUNDS": 9,
+            "CHECK_CHIRAL_CENTERS2": 592
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23343001,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 16.721,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 7,
+            "ETK_MINIMIZATION": 2,
+            "FINAL_CHIRAL_BOUNDS": 47,
+            "CHECK_CHIRAL_CENTERS2": 1944
+          }
+        }
+      ]
+    },
+    "CHEMBL4074880": {
+      "queue_index": 83013,
+      "molecule_chembl_id": "CHEMBL4074880",
+      "canonical_smiles": "C=C1C(=O)[C@]23[C@H](OC(=O)CCCC)[C@H]1CC[C@H]2[C@]12C=CCC(C)(C)[C@H]1[C@H](O)[C@]3(O)OC2",
+      "predicted_pchembl_dpp4_qsar": "7.0807",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21344232,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 9.753,
+          "failure_causes": {
+            "INITIAL_COORDS": 431,
+            "FINAL_CHIRAL_BOUNDS": 101,
+            "CHECK_CHIRAL_CENTERS2": 468
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22344262,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 9.385,
+          "failure_causes": {
+            "INITIAL_COORDS": 451,
+            "FIRST_MINIMIZATION": 3,
+            "ETK_MINIMIZATION": 1,
+            "FINAL_CHIRAL_BOUNDS": 98,
+            "CHECK_CHIRAL_CENTERS2": 447
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23344246,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 36.243,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 55,
+            "FINAL_CHIRAL_BOUNDS": 316,
+            "CHECK_CHIRAL_CENTERS2": 1629
+          }
+        }
+      ]
+    },
+    "CHEMBL1345248": {
+      "queue_index": 86796,
+      "molecule_chembl_id": "CHEMBL1345248",
+      "canonical_smiles": "O=C1/C(=C\\c2ccncc2)N2CCC1CC2",
+      "predicted_pchembl_dpp4_qsar": "7.0740",
+      "status": "recovered",
+      "successful_attempt": 2,
+      "mmff_optimized": true,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21348015,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 1.772,
+          "failure_causes": {
+            "INITIAL_COORDS": 66,
+            "ETK_MINIMIZATION": 934
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22348045,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": 0,
+          "elapsed_seconds": 1.096,
+          "failure_causes": {
+            "INITIAL_COORDS": 41,
+            "ETK_MINIMIZATION": 556
+          },
+          "isomeric_smiles_identity_check": true
+        }
+      ]
+    },
+    "CHEMBL1345145": {
+      "queue_index": 86798,
+      "molecule_chembl_id": "CHEMBL1345145",
+      "canonical_smiles": "O=C1/C(=C/c2ccncc2)N2CCC1CC2",
+      "predicted_pchembl_dpp4_qsar": "7.0740",
+      "status": "recovered",
+      "successful_attempt": 3,
+      "mmff_optimized": true,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21348017,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 1.75,
+          "failure_causes": {
+            "INITIAL_COORDS": 60,
+            "ETK_MINIMIZATION": 940
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22348047,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 1.725,
+          "failure_causes": {
+            "INITIAL_COORDS": 64,
+            "ETK_MINIMIZATION": 936
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23348031,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": 0,
+          "elapsed_seconds": 2.21,
+          "failure_causes": {
+            "ETK_MINIMIZATION": 803
+          },
+          "isomeric_smiles_identity_check": true
+        }
+      ]
+    },
+    "CHEMBL4641541": {
+      "queue_index": 87512,
+      "molecule_chembl_id": "CHEMBL4641541",
+      "canonical_smiles": "COC(=O)[C@@]12C[C@@H]3CC([C@H](C)O)[C@@H]1[N@@](CC[C@]1(O)C2=Nc2ccc(OC)cc21)C3",
+      "predicted_pchembl_dpp4_qsar": "7.0728",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21348731,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 14.322,
+          "failure_causes": {
+            "INITIAL_COORDS": 155,
+            "FINAL_CHIRAL_BOUNDS": 2,
+            "CHECK_CHIRAL_CENTERS2": 843
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22348761,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 13.843,
+          "failure_causes": {
+            "INITIAL_COORDS": 155,
+            "FINAL_CHIRAL_BOUNDS": 3,
+            "CHECK_CHIRAL_CENTERS2": 842
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23348745,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 38.333,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 12,
+            "FINAL_CHIRAL_BOUNDS": 4,
+            "CHECK_CHIRAL_CENTERS2": 1984
+          }
+        }
+      ]
+    },
+    "CHEMBL3901688": {
+      "queue_index": 87942,
+      "molecule_chembl_id": "CHEMBL3901688",
+      "canonical_smiles": "C=C1C(=O)[C@]23[C@H](O)[C@H]1CC[C@H]2[C@@]12CO[C@@]3(O)[C@@H](O)[C@@H]1C(C)(C)Cc1sc(NCCCC)nc12",
+      "predicted_pchembl_dpp4_qsar": "7.0721",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21349161,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 9.184,
+          "failure_causes": {
+            "INITIAL_COORDS": 491,
+            "FIRST_MINIMIZATION": 2,
+            "FINAL_CHIRAL_BOUNDS": 198,
+            "CHECK_CHIRAL_CENTERS2": 309
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22349191,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 10.082,
+          "failure_causes": {
+            "INITIAL_COORDS": 455,
+            "FIRST_MINIMIZATION": 2,
+            "FINAL_CHIRAL_BOUNDS": 230,
+            "CHECK_CHIRAL_CENTERS2": 313
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23349175,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 40.72,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 51,
+            "ETK_MINIMIZATION": 2,
+            "FINAL_CHIRAL_BOUNDS": 570,
+            "CHECK_CHIRAL_CENTERS2": 1377
+          }
+        }
+      ]
+    },
+    "CHEMBL3286761": {
+      "queue_index": 91362,
+      "molecule_chembl_id": "CHEMBL3286761",
+      "canonical_smiles": "CC[C@@]12C[C@@H](C(=O)OC)C3=Nc4cc(OC)ccc4[C@@]34CCN(CCOC1=O)[C@H]24",
+      "predicted_pchembl_dpp4_qsar": "7.0663",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21352581,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 14.576,
+          "failure_causes": {
+            "INITIAL_COORDS": 209,
+            "FINAL_CHIRAL_BOUNDS": 18,
+            "CHECK_CHIRAL_CENTERS2": 773
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22352611,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 14.709,
+          "failure_causes": {
+            "INITIAL_COORDS": 202,
+            "FIRST_MINIMIZATION": 1,
+            "FINAL_CHIRAL_BOUNDS": 15,
+            "CHECK_CHIRAL_CENTERS2": 782
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23352595,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 40.471,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 40,
+            "FINAL_CHIRAL_BOUNDS": 49,
+            "CHECK_CHIRAL_CENTERS2": 1911
+          }
+        }
+      ]
+    },
+    "CHEMBL1741860": {
+      "queue_index": 98876,
+      "molecule_chembl_id": "CHEMBL1741860",
+      "canonical_smiles": "O=C1C[C@H]2OCC=C3CN4CC[C@@]5(C(=O)O)[C@H](N1)[C@H]2[C@H]3C[C@H]45",
+      "predicted_pchembl_dpp4_qsar": "7.0541",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21360095,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 7.039,
+          "failure_causes": {
+            "INITIAL_COORDS": 84,
+            "FIRST_MINIMIZATION": 6,
+            "FINAL_CHIRAL_BOUNDS": 434,
+            "CHECK_CHIRAL_CENTERS2": 476
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22360125,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 7.517,
+          "failure_causes": {
+            "INITIAL_COORDS": 75,
+            "FIRST_MINIMIZATION": 9,
+            "FINAL_CHIRAL_BOUNDS": 443,
+            "CHECK_CHIRAL_CENTERS2": 473
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23360109,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 16.918,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 129,
+            "FINAL_CHIRAL_BOUNDS": 823,
+            "CHECK_CHIRAL_CENTERS2": 1048
+          }
+        }
+      ]
+    },
+    "CHEMBL4642640": {
+      "queue_index": 107257,
+      "molecule_chembl_id": "CHEMBL4642640",
+      "canonical_smiles": "O=C(CNC(=O)N1CCN(Cc2ccccc2)CC1)NC1=CC2=CC=N[C@@H]2C=C1",
+      "predicted_pchembl_dpp4_qsar": "7.0409",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21368476,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 5.909,
+          "failure_causes": {
+            "INITIAL_COORDS": 674,
+            "CHECK_CHIRAL_CENTERS2": 326
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22368506,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 5.739,
+          "failure_causes": {
+            "INITIAL_COORDS": 672,
+            "LINEAR_DOUBLE_BOND": 1,
+            "CHECK_CHIRAL_CENTERS2": 327
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23368490,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 35.84,
+          "failure_causes": {
+            "CHECK_CHIRAL_CENTERS2": 2000
+          }
+        }
+      ]
+    },
+    "CHEMBL2112979": {
+      "queue_index": 107536,
+      "molecule_chembl_id": "CHEMBL2112979",
+      "canonical_smiles": "C1=C[C@@H]2C(=NO[C@H]2CN2CCN(C/C=C/c3ccccc3)CC2)c2ccccc21",
+      "predicted_pchembl_dpp4_qsar": "7.0405",
+      "status": "recovered",
+      "successful_attempt": 1,
+      "mmff_optimized": true,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21368755,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": 0,
+          "elapsed_seconds": 1.669,
+          "failure_causes": {
+            "INITIAL_COORDS": 399,
+            "ETK_MINIMIZATION": 2,
+            "LINEAR_DOUBLE_BOND": 1,
+            "CHECK_CHIRAL_CENTERS2": 133
+          },
+          "isomeric_smiles_identity_check": true
+        }
+      ]
+    },
+    "CHEMBL5201216": {
+      "queue_index": 109836,
+      "molecule_chembl_id": "CHEMBL5201216",
+      "canonical_smiles": "CNC(=O)[C@]12C[C@@H]1[C@@H](n1cnc3c(C)nc(C#Cc4ccc(F)c(F)c4)nc31)[C@H](O)[C@@H]2O",
+      "predicted_pchembl_dpp4_qsar": "7.0372",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21371055,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 13.223,
+          "failure_causes": {
+            "INITIAL_COORDS": 459,
+            "FINAL_CENTER_IN_VOLUME": 436,
+            "CHECK_CHIRAL_CENTERS2": 105
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22371085,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 15.751,
+          "failure_causes": {
+            "INITIAL_COORDS": 468,
+            "FIRST_MINIMIZATION": 1,
+            "FINAL_CENTER_IN_VOLUME": 398,
+            "CHECK_CHIRAL_CENTERS2": 133
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23371069,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 71.098,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 13,
+            "FINAL_CHIRAL_BOUNDS": 1,
+            "FINAL_CENTER_IN_VOLUME": 1544,
+            "LINEAR_DOUBLE_BOND": 1,
+            "CHECK_CHIRAL_CENTERS2": 441
+          }
+        }
+      ]
+    },
+    "CHEMBL4066388": {
+      "queue_index": 115202,
+      "molecule_chembl_id": "CHEMBL4066388",
+      "canonical_smiles": "C=CCNc1nc2c(s1)CC(C)(C)[C@H]1[C@H](O)[C@]3(O)OC[C@@]21[C@@H]1CC[C@@H]2[C@@H](O)[C@@]13C(=O)C21CN1",
+      "predicted_pchembl_dpp4_qsar": "7.0296",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21376421,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 12.033,
+          "failure_causes": {
+            "INITIAL_COORDS": 340,
+            "FINAL_CHIRAL_BOUNDS": 263,
+            "CHECK_CHIRAL_CENTERS2": 397
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22376451,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 12.256,
+          "failure_causes": {
+            "INITIAL_COORDS": 321,
+            "FIRST_MINIMIZATION": 2,
+            "ETK_MINIMIZATION": 1,
+            "FINAL_CHIRAL_BOUNDS": 282,
+            "CHECK_CHIRAL_CENTERS2": 394
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23376435,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 42.348,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 49,
+            "ETK_MINIMIZATION": 6,
+            "FINAL_CHIRAL_BOUNDS": 575,
+            "CHECK_CHIRAL_CENTERS2": 1370
+          }
+        }
+      ]
+    },
+    "CHEMBL5281049": {
+      "queue_index": 116705,
+      "molecule_chembl_id": "CHEMBL5281049",
+      "canonical_smiles": "CNC(=O)[C@]12C[C@@H]1[C@@H](n1cnc3c(NC)nc(C#Cc4ccc(Cl)s4)cc31)[C@H](O)[C@@H]2O",
+      "predicted_pchembl_dpp4_qsar": "7.0274",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21377924,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 15.168,
+          "failure_causes": {
+            "INITIAL_COORDS": 446,
+            "FIRST_MINIMIZATION": 2,
+            "FINAL_CENTER_IN_VOLUME": 428,
+            "CHECK_CHIRAL_CENTERS2": 124
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22377954,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 15.94,
+          "failure_causes": {
+            "INITIAL_COORDS": 409,
+            "FIRST_MINIMIZATION": 1,
+            "FINAL_CHIRAL_BOUNDS": 1,
+            "FINAL_CENTER_IN_VOLUME": 474,
+            "CHECK_CHIRAL_CENTERS2": 115
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23377938,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 54.149,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 11,
+            "FINAL_CENTER_IN_VOLUME": 1418,
+            "CHECK_CHIRAL_CENTERS2": 571
+          }
+        }
+      ]
+    },
+    "CHEMBL3972756": {
+      "queue_index": 118017,
+      "molecule_chembl_id": "CHEMBL3972756",
+      "canonical_smiles": "C=C1C(=O)[C@]23[C@H](O)[C@H]1CC[C@H]2[C@@]12CO[C@@]3(O)[C@@H](O)[C@@H]1C(C)(C)Cc1sc(N(C)C)nc12",
+      "predicted_pchembl_dpp4_qsar": "7.0255",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21379236,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 10.466,
+          "failure_causes": {
+            "INITIAL_COORDS": 293,
+            "FIRST_MINIMIZATION": 3,
+            "FINAL_CHIRAL_BOUNDS": 282,
+            "CHECK_CHIRAL_CENTERS2": 422
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22379266,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 10.765,
+          "failure_causes": {
+            "INITIAL_COORDS": 297,
+            "FIRST_MINIMIZATION": 5,
+            "FINAL_CHIRAL_BOUNDS": 287,
+            "CHECK_CHIRAL_CENTERS2": 411
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23379250,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 31.669,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 55,
+            "FINAL_CHIRAL_BOUNDS": 559,
+            "CHECK_CHIRAL_CENTERS2": 1386
+          }
+        }
+      ]
+    },
+    "CHEMBL4747238": {
+      "queue_index": 120897,
+      "molecule_chembl_id": "CHEMBL4747238",
+      "canonical_smiles": "CC1(C)[C@@H]2CC[C@]1(CS(=O)(=O)NCCc1nc(-c3ccccc3)cs1)C(=O)C2",
+      "predicted_pchembl_dpp4_qsar": "7.0215",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21382116,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 4.146,
+          "failure_causes": {
+            "INITIAL_COORDS": 529,
+            "CHECK_TETRAHEDRAL_CENTERS": 345,
+            "ETK_MINIMIZATION": 57,
+            "FINAL_CHIRAL_BOUNDS": 24,
+            "CHECK_CHIRAL_CENTERS2": 45
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22382146,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 3.969,
+          "failure_causes": {
+            "INITIAL_COORDS": 558,
+            "FIRST_MINIMIZATION": 1,
+            "CHECK_TETRAHEDRAL_CENTERS": 318,
+            "ETK_MINIMIZATION": 44,
+            "FINAL_CHIRAL_BOUNDS": 33,
+            "CHECK_CHIRAL_CENTERS2": 46
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23382130,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 17.758,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 4,
+            "CHECK_TETRAHEDRAL_CENTERS": 1518,
+            "ETK_MINIMIZATION": 91,
+            "FINAL_CHIRAL_BOUNDS": 104,
+            "LINEAR_DOUBLE_BOND": 1,
+            "CHECK_CHIRAL_CENTERS2": 282
+          }
+        }
+      ]
+    },
+    "CHEMBL603128": {
+      "queue_index": 126009,
+      "molecule_chembl_id": "CHEMBL603128",
+      "canonical_smiles": "Nc1nc(Cl)nc2c1ncn2[C@H]1[C@H](O)[C@H](O)[C@@]2(COP(=O)(O)O)C[C@H]12",
+      "predicted_pchembl_dpp4_qsar": "7.0144",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21387228,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 8.206,
+          "failure_causes": {
+            "INITIAL_COORDS": 269,
+            "FINAL_CHIRAL_BOUNDS": 1,
+            "FINAL_CENTER_IN_VOLUME": 659,
+            "CHECK_CHIRAL_CENTERS2": 71
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22387258,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 8.238,
+          "failure_causes": {
+            "INITIAL_COORDS": 256,
+            "FINAL_CHIRAL_BOUNDS": 3,
+            "FINAL_CENTER_IN_VOLUME": 664,
+            "CHECK_CHIRAL_CENTERS2": 77
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23387242,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 24.577,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 17,
+            "FINAL_CHIRAL_BOUNDS": 7,
+            "FINAL_CENTER_IN_VOLUME": 1388,
+            "CHECK_CHIRAL_CENTERS2": 588
+          }
+        }
+      ]
+    },
+    "CHEMBL1916503": {
+      "queue_index": 128311,
+      "molecule_chembl_id": "CHEMBL1916503",
+      "canonical_smiles": "CN1CCN(c2cc(N3[C@@H]4CCC[C@@H]3C4)ncn2)CC1",
+      "predicted_pchembl_dpp4_qsar": "7.0114",
+      "status": "recovered",
+      "successful_attempt": 1,
+      "mmff_optimized": true,
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21389530,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": 0,
+          "elapsed_seconds": 3.517,
+          "failure_causes": {
+            "INITIAL_COORDS": 178,
+            "CHECK_CHIRAL_CENTERS2": 533
+          },
+          "isomeric_smiles_identity_check": true
+        }
+      ]
+    },
+    "CHEMBL4636647": {
+      "queue_index": 130783,
+      "molecule_chembl_id": "CHEMBL4636647",
+      "canonical_smiles": "COC(=O)[C@@]12C[C@@H]3CC([C@H](C)O)[C@@H]1[N@@](CC[C@]1(O)C2=Nc2ccccc21)C3",
+      "predicted_pchembl_dpp4_qsar": "7.0080",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21392002,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 11.294,
+          "failure_causes": {
+            "INITIAL_COORDS": 118,
+            "CHECK_CHIRAL_CENTERS2": 882
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22392032,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 11.942,
+          "failure_causes": {
+            "INITIAL_COORDS": 94,
+            "FIRST_MINIMIZATION": 1,
+            "FINAL_CHIRAL_BOUNDS": 2,
+            "CHECK_CHIRAL_CENTERS2": 903
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23392016,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 28.546,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 13,
+            "FINAL_CHIRAL_BOUNDS": 6,
+            "CHECK_CHIRAL_CENTERS2": 1981
+          }
+        }
+      ]
+    },
+    "CHEMBL5170783": {
+      "queue_index": 132212,
+      "molecule_chembl_id": "CHEMBL5170783",
+      "canonical_smiles": "CCOC(=O)[C@]12C[C@@H]1[C@@H](n1cnc3c(NC)nc(C#Cc4ccc(Cl)s4)cc31)[C@H](O)[C@@H]2O",
+      "predicted_pchembl_dpp4_qsar": "7.0061",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21393431,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 16.175,
+          "failure_causes": {
+            "INITIAL_COORDS": 441,
+            "FINAL_CENTER_IN_VOLUME": 441,
+            "CHECK_CHIRAL_CENTERS2": 118
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22393461,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 20.356,
+          "failure_causes": {
+            "INITIAL_COORDS": 457,
+            "FINAL_CENTER_IN_VOLUME": 441,
+            "LINEAR_DOUBLE_BOND": 1,
+            "CHECK_CHIRAL_CENTERS2": 101
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23393445,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 83.136,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 9,
+            "FINAL_CHIRAL_BOUNDS": 2,
+            "FINAL_CENTER_IN_VOLUME": 1437,
+            "LINEAR_DOUBLE_BOND": 3,
+            "CHECK_CHIRAL_CENTERS2": 549
+          }
+        }
+      ]
+    },
+    "CHEMBL2112156": {
+      "queue_index": 135687,
+      "molecule_chembl_id": "CHEMBL2112156",
+      "canonical_smiles": "CNC(=O)[C@]12C[C@@H]1[C@@H](n1cnc3c(NCc4cc(Cl)ccc4Cl)nc(Cl)nc31)[C@H](O)[C@@H]2O",
+      "predicted_pchembl_dpp4_qsar": "7.0016",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21396906,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 15.433,
+          "failure_causes": {
+            "INITIAL_COORDS": 426,
+            "FIRST_MINIMIZATION": 2,
+            "ETK_MINIMIZATION": 5,
+            "FINAL_CHIRAL_BOUNDS": 2,
+            "FINAL_CENTER_IN_VOLUME": 462,
+            "CHECK_CHIRAL_CENTERS2": 103
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22396936,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 14.89,
+          "failure_causes": {
+            "INITIAL_COORDS": 422,
+            "ETK_MINIMIZATION": 13,
+            "FINAL_CENTER_IN_VOLUME": 473,
+            "CHECK_CHIRAL_CENTERS2": 92
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23396920,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 66.513,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 16,
+            "ETK_MINIMIZATION": 44,
+            "FINAL_CHIRAL_BOUNDS": 1,
+            "FINAL_CENTER_IN_VOLUME": 910,
+            "CHECK_CHIRAL_CENTERS2": 1029
+          }
+        }
+      ]
+    }
+  },
+  "status": "completed",
+  "processed_failures": 68,
+  "total_failures": 68,
+  "updated_at_epoch": 1797416992.8143244,
+  "summary": {
+    "original_embedding_failures": 68,
+    "retry_method": "Two new ETKDGv3 seeds at maxIterations=1000, followed by one random-coordinate ETKDGv3 attempt at maxIterations=2000; input graph and stereochemistry preserved.",
+    "recovered": 15,
+    "unresolved": 53,
+    "unresolved_ids": [
+      "CHEMBL4088803",
+      "CHEMBL4060591",
+      "CHEMBL3919658",
+      "CHEMBL2296153",
+      "CHEMBL589791",
+      "CHEMBL2373578",
+      "CHEMBL1741691",
+      "CHEMBL5572964",
+      "CHEMBL466384",
+      "CHEMBL513530",
+      "CHEMBL467444",
+      "CHEMBL466385",
+      "CHEMBL600231",
+      "CHEMBL4082596",
+      "CHEMBL5280247",
+      "CHEMBL4072998",
+      "CHEMBL5282346",
+      "CHEMBL3892728",
+      "CHEMBL1525580",
+      "CHEMBL1545463",
+      "CHEMBL4096500",
+      "CHEMBL4081942",
+      "CHEMBL4060037",
+      "CHEMBL3955868",
+      "CHEMBL5285935",
+      "CHEMBL4100608",
+      "CHEMBL4072115",
+      "CHEMBL4101565",
+      "CHEMBL4748729",
+      "CHEMBL4096510",
+      "CHEMBL4091225",
+      "CHEMBL1830380",
+      "CHEMBL4069276",
+      "CHEMBL2205095",
+      "CHEMBL3084813",
+      "CHEMBL3936022",
+      "CHEMBL3623118",
+      "CHEMBL3084826",
+      "CHEMBL4074880",
+      "CHEMBL4641541",
+      "CHEMBL3901688",
+      "CHEMBL3286761",
+      "CHEMBL1741860",
+      "CHEMBL4642640",
+      "CHEMBL5201216",
+      "CHEMBL4066388",
+      "CHEMBL5281049",
+      "CHEMBL3972756",
+      "CHEMBL4747238",
+      "CHEMBL603128",
+      "CHEMBL4636647",
+      "CHEMBL5170783",
+      "CHEMBL2112156"
+    ],
+    "recorded_embedding_attempt_seconds": 3381.91,
+    "initial_pilot_recovery_timing_available": false,
+    "recovered_sdf": "experiment\\03_screening_library\\output\\dpp4_gnina_queue\\qsar_ge7_full_retry\\recovered_retry_ligands.sdf",
+    "retry_results_csv": "experiment\\03_screening_library\\output\\dpp4_gnina_queue\\qsar_ge7_full_retry\\retry_results.csv",
+    "retry_progress_json": "experiment\\03_screening_library\\output\\dpp4_gnina_queue\\qsar_ge7_full_retry\\retry_progress.json",
+    "unresolved_are_technical_preparation_failures_not_inactive_compounds": true
+  }
+}

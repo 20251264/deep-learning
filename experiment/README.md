@@ -123,3 +123,9 @@ GNINA 원시 pose 파일은 재생성 가능한 대용량 중간 산출물이므
 3D 생성 실패 68개는 ETKDGv3의 시드 변경 및 무작위 좌표 설정으로 재시도 중입니다. 2026-12-16 17:56 KST 체크포인트에서는 17개를 처리해 6개 구조를 복구했고, 11개는 세 가지 시도 뒤에도 미복구였으며 51개가 대기 중이었습니다. 복구 구조는 원래 입체화학 SMILES와 일치하는지 확인한 뒤 소규모 별도 GNINA 작업에 넣습니다. Open Babel 대체 출력은 좌표가 0인 2D 구조로 확인되어 사용하지 않습니다. 최신 재시도 기록은 `output/dpp4_gnina_queue/qsar_ge7_full_retry/retry_progress.json`에 있습니다.
 
 도킹 완료 전 준비한 후속 단계는 `03_screening_library/ADMET_SCREENING_PROTOCOL.md`와 `03_screening_library/REPORT_VISUALIZATION_PLAN.md`에 정리했습니다. 물성은 이미 전체 QSAR 파일에 포함되어 있어 다시 계산하지 않으며, ADMET-AI는 도킹 자원을 방해하지 않도록 전체 도킹 이후 실행하는 계획입니다.
+
+### 진행 업데이트 (2026-12-16 19:32 KST)
+
+GNINA은 137개 중 50개 청크를 완료 확인했고, 51–60번 청크가 실행 중입니다. 현재 확인된 pose ID는 50,265개(완료 49,976개 + 활성 출력 289개)이며, 활성 출력 수는 잠정치입니다. 준비된 미처리 후보는 86,602개입니다. 배치 평균 기준 잔여 약 42.5시간, 최근 한 시간 처리량 기준 약 47시간으로 추정합니다(계획 범위 약 35–53시간).
+
+3D 재시도 68개는 완료되어 15개를 복구했고 53개는 세 가지 ETKDGv3 설정 뒤에도 복구되지 않았습니다. 복구한 15개는 별도 GNINA 도킹에서 화합물당 3개씩 총 45개 자세를 얻었습니다. 점수표는 `03_screening_library/output/dpp4_gnina_queue/qsar_ge7_recovered/gnina_compound_scores.csv`에 있습니다.

@@ -1,0 +1,41 @@
+{
+  "run_id": "qsar_ge7_recovered",
+  "gnina_image": "gnina/gnina:v1.3.3",
+  "workers": 2,
+  "cpu_per_worker": 2,
+  "exhaustiveness": 4,
+  "num_modes": 3,
+  "cnn_scoring": "rescore",
+  "receptor": "experiment\\01_structure_validation\\input\\2iit_chainA_receptor_raw.pdb",
+  "autobox_reference": "experiment\\01_structure_validation\\input\\2iit_872_reference.sdf",
+  "autobox_add_angstrom": 8,
+  "requested_chunks": 2,
+  "completed_chunks": 2,
+  "incomplete_chunks": [],
+  "failed_chunks": [],
+  "elapsed_seconds": 179.23,
+  "chunk_results": [
+    {
+      "input": "ligands_00001.sdf",
+      "output": "ligands_00001_gnina.sdf",
+      "status": "completed",
+      "return_code": 0,
+      "elapsed_seconds": 178.25,
+      "input_compounds": 10,
+      "compounds_with_poses": 10,
+      "poses": 30,
+      "log": "ligands_00001_gnina.log"
+    },
+    {
+      "input": "ligands_00002.sdf",
+      "output": "ligands_00002_gnina.sdf",
+      "status": "completed",
+      "return_code": 0,
+      "elapsed_seconds": 53.53,
+      "input_compounds": 5,
+      "compounds_with_poses": 5,
+      "poses": 15,
+      "log": "ligands_00002_gnina.log"
+    }
+  ]
+}
