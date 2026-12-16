@@ -1,9 +1,9 @@
 # 최종 보고서 작성 지침
 
-이 문서는 OpenCode에서 **Solar Mini 4.5** 등의 모델로 최종 보고서를 작성할 때 따라야 할 지침이다.
+이 문서는 OpenCode에서 **Solar Mini 4.5 (`upstage/solar-mini-4-5`, variant `max`)** 로 최종 보고서를 작성할 때 따라야 할 지침이다.
 
-> 사용 가능한 모델 예시: Solar Mini 4.5 (`solar-mini-4-5`)
-> 모델 ID는 계정/설정에 따라 다를 수 있으므로, **실제로 사용한 모델명은 반드시 직접 확인해 기록**한다. (아래 5절 참고)
+> 보고서 작성 모델: **Solar Mini 4.5 (`upstage/solar-mini-4-5`)**, 기본 variant **`max`** (`reasoningEffort: max`)
+> 모델/variant/컨텍스트 설정은 `/api/model/default`와 `/api/session/{sessionID}/context/usage`로 확인하고, 실제 값을 보고서에 기록한다. (아래 5절 참고)
 
 ## 1. 작성 전 읽어야 할 자료
 
@@ -31,7 +31,7 @@
 3. 단계별 후보 필터링 과정 (각 단계의 기준값, 입력 수, 통과 수, 제외 수)
 4. 최종 후보의 분자 구조와 예측 결과
 5. 한계와 해석상 주의 (예측은 실험적 효능·임상적 효과의 증명이 아님)
-6. 재현 정보 (사용 모델명, 데이터 출처, 실행 조건 — 자료에 있는 것만)
+6. 재현 정보 (사용 모델명/variant, 데이터 출처, 실행 조건 — 자료에 있는 것만)
 
 각 항목은 `experiment/`에 근거 자료가 있을 때만 구체적으로 작성한다. 근거가 없으면 "해당 없음" 또는 "확인 필요"로 둔다.
 
@@ -55,12 +55,22 @@
 - 표는 열을 최소화하고 비교 대상과 기준을 먼저 배치한다. 통과/제외 기준, 표본 수, 점수 방향은 표 제목이나 각주에서 바로 확인할 수 있게 한다.
 - 캡션에는 예측 결과와 실험 사실을 구분하는 표현을 사용한다. 예: “모델 예측 점수 분포”, “도킹 점수 상위 화합물”.
 
-## 5. 사용 모델명 기재
+## 5. 사용 모델 및 실행 조건 기재
 
-- 보고서에 **보고서 작성에 실제로 사용한 모델명**을 반드시 기재한다.
-- Solar Mini 4.5(`solar-mini-4-5`)나 Solar Pro 4 등은 보고서 작성에 사용할 수 있는 **모델 예시일 뿐이며, 특정 모델 하나만 사용하도록 제한하지 않는다.**
-- 작성 시점에 실제로 선택·사용된 모델명(예: `/models` 화면이나 세션 정보 기준)을 확인해 보고서에 그대로 적는다.
+- 보고서 작성에 사용한 모델은 **Solar Mini 4.5 (`upstage/solar-mini-4-5`)** 로 고정한다. 다른 모델을 쓰려면 이 지침을 먼저 수정하고, 변경 이유와 실제 모델/variant를 보고서와 커밋에 남긴다.
+- 기본 변형(variant)은 **`max`** (`reasoningEffort: max`)로 한다. `--thinking`은 thinking 블록을 표시하는 옵션이며 reasoning level을 바꾸는 옵션이 아니다.
+- 작성 전에 `/api/model/default`와 `/api/session/{sessionID}/context/usage`로 다음을 확인한다:
+  - model ID/provider/variant/reasoningEffort
+  - context/output limit
+  - 현재 컨텍스트 창, compaction trigger/reserve, `compacted` 여부
+- 보고서에 다음을 기재한다:
+  - 실제 사용한 model/provider/variant/reasoningEffort
+  - context/output limit과 작성 시점의 현재 컨텍스트 창/컴팩션 상태
+  - 모델/변형을 선택한 방법(CLI `--model ...#max`, `/report` 커맨드, 세션 설정 등)
+  - 가능하면 입력/출력/reasoning 토큰 사용량
 - 확인하지 못했다면 추정해서 쓰지 말고 "확인 필요"로 표시한다.
+- 주의: reasoning level은 설정이며, 더 많은 reasoning 토큰이나 더 나은 답을 보장하지 않는다. `#max`와 `#medium`의 reasoning 토큰 수는 프롬프트/세션에 따라 달라질 수 있다.
+- 재현 커맨드: `.opencode/commands/report.md`의 `/report`는 `model: upstage/solar-mini-4-5#max`로 실행되도록 설정한다. 커맨드가 없으면 `opencode run --model upstage/solar-mini-4-5#max ...`를 사용한다.
 
 ## 6. 작성 전 확인 사항 정리 (누락·모순 처리)
 
@@ -84,7 +94,7 @@
 
 1. 이 지침(`skill/report_instructions.md`)을 수정한다.
 2. 수정한 지침과 `skill/project_brief.md`, `experiment/`의 자료를 기준으로 보고서를 **다시 생성**한다.
-3. 재생성 시 사용한 모델명과 날짜를 보고서에 다시 기록한다.
+3. 재생성 시 사용한 모델명, variant/reasoningEffort, 날짜, 컨텍스트 상태를 보고서에 다시 기록한다.
 4. 지침 수정 내용과 새 보고서를 함께 commit하여 변경 이력을 남긴다.
 
 이렇게 하면 같은 지침과 자료로 같은 방향의 보고서를 다시 만들 수 있다.
