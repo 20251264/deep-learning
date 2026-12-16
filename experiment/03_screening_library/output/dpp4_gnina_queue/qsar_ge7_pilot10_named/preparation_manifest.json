@@ -1,0 +1,67 @@
+{
+  "source_queue": "experiment\\03_screening_library\\output\\chembl37_dpp4_qsar_predicted_ge7_priority_queue.csv.gz",
+  "run_id": "qsar_ge7_pilot10_named",
+  "seed": 20261216,
+  "requested_limit": 100,
+  "chunk_size": 10,
+  "workers": 8,
+  "method": "RDKit ETKDGv3, maxIterations=1000; MMFF optimization up to 200 iterations when parameters are available",
+  "chunks": [
+    {
+      "file": "ligands_00001.sdf",
+      "input_count": 10,
+      "prepared_count": 10
+    },
+    {
+      "file": "ligands_00002.sdf",
+      "input_count": 10,
+      "prepared_count": 10
+    },
+    {
+      "file": "ligands_00003.sdf",
+      "input_count": 10,
+      "prepared_count": 10
+    },
+    {
+      "file": "ligands_00004.sdf",
+      "input_count": 10,
+      "prepared_count": 10
+    },
+    {
+      "file": "ligands_00005.sdf",
+      "input_count": 10,
+      "prepared_count": 10
+    },
+    {
+      "file": "ligands_00006.sdf",
+      "input_count": 10,
+      "prepared_count": 10
+    },
+    {
+      "file": "ligands_00007.sdf",
+      "input_count": 10,
+      "prepared_count": 10
+    },
+    {
+      "file": "ligands_00008.sdf",
+      "input_count": 10,
+      "prepared_count": 10
+    },
+    {
+      "file": "ligands_00009.sdf",
+      "input_count": 10,
+      "prepared_count": 10
+    },
+    {
+      "file": "ligands_00010.sdf",
+      "input_count": 10,
+      "prepared_count": 10
+    }
+  ],
+  "embedding_failures": [],
+  "mmff_optimized_count": 100,
+  "mmff_parameters_unavailable_count": 0,
+  "prepared_count": 100,
+  "status": "completed",
+  "elapsed_seconds": 4.09
+}

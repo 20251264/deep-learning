@@ -1,0 +1,12 @@
+{
+  "run_id": "qsar_ge7_pilot10_named",
+  "input_compounds": 100,
+  "compounds_with_scored_poses": 100,
+  "compounds_without_scored_pose": 0,
+  "total_scored_poses": 300,
+  "poses_per_compound_distribution": {
+    "3": 100
+  },
+  "compound_score_csv": "experiment\\03_screening_library\\output\\dpp4_gnina_queue\\qsar_ge7_pilot10_named\\gnina_compound_scores.csv",
+  "primary_ranking_metric": "maximum GNINA CNN_VS among returned poses; model score, not measured binding affinity"
+}

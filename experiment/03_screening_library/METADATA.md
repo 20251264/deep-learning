@@ -184,3 +184,11 @@ ChEMBL 물리화학 필터 통과 후보 1,813,583개 전부를, ChEMBL DPP-4 IC
 - GNINA 점수 추출은 pose별 `CNN_VS`를 우선 지표로 사용하되, 모델 점수임을 명시합니다. 실험 결합력이나 효능으로 해석하지 않습니다.
 
 재현 스크립트는 `score_full_library_with_dpp4_qsar.py`, `select_dpp4_qsar_priority_queue.py`, `prepare_dpp4_gnina_queue.py`, `run_dpp4_gnina_queue.py`, `summarize_dpp4_gnina_queue.py`입니다.
+
+## 전체 GNINA 처리 진행 상태 (2026-12-16)
+
+- 우선순위 큐 136,935개 중 RDKit ETKDGv3로 3D 좌표를 만든 구조는 136,867개입니다. 68개는 embedding에 실패해 ID와 큐 순위를 manifest에 기록했습니다. 성공 구조 중 136,865개는 MMFF 최적화했고, 2개는 MMFF parameter를 사용할 수 없어 최적화 없이 보존했습니다.
+- GNINA 중간 설정은 10개 컨테이너 병렬, 각 CPU 2개, exhaustiveness 4, 최대 pose 3개, CNN rescore입니다. 상위 100개 파일럿에서 이 설정을 확인한 뒤 큐 전체 계산을 시작했습니다.
+- 현재 137개 입력 청크 중 앞의 40개(40,000개 입력)에 대해 출력 분자 ID를 확인했습니다. 청크 41–50은 컨테이너 10개가 실행 중이며, 완료 후 남은 청크를 같은 설정으로 처리하도록 재개 가능한 관리자를 백그라운드에서 실행 중입니다.
+- 장기 실행은 청크별 SDF에 GNINA pose와 점수를 저장합니다. 원시 SDF·로그는 용량 때문에 Git에서 제외하고, 화합물별 통합 점수표·요약 통계·실패 ID를 최종 산출물로 저장할 계획입니다. 현재 전체 GNINA 점수 취합은 완료 전입니다.
+- 실행 관리자 진행표는 `output/dpp4_gnina_queue/qsar_ge7_full/gnina_progress.json`, 입력 준비 manifest는 `preparation_manifest.json`, 표준 출력·오류 기록은 `controller_stdout.log`, `controller_stderr.log`에 기록됩니다. `run_dpp4_gnina_queue.py`를 다시 실행하면 이미 출력에 모든 입력 ID가 있는 청크는 건너뜁니다.

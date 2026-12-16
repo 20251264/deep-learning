@@ -5,8 +5,8 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import json
-import subprocess
 import time
+import subprocess
 from pathlib import Path
 
 from rdkit import Chem, rdBase
@@ -22,8 +22,43 @@ IMAGE = "gnina/gnina:v1.3.3"
 
 def run_chunk(args: tuple[Path, Path, Path, int, int]) -> dict:
     sdf_path, output_path, log_path, cpu, seed = args
+    expected_ids = []
+    for mol in Chem.SDMolSupplier(str(sdf_path), removeHs=False):
+        if mol and mol.HasProp("molecule_chembl_id"):
+            expected_ids.append(mol.GetProp("molecule_chembl_id"))
+
+    def active_container_id() -> str | None:
+        listing = subprocess.run(["docker", "ps", "-q"], capture_output=True, text=True)
+        for container_id in listing.stdout.splitlines():
+            inspected = subprocess.run(
+                ["docker", "inspect", "--format", "{{json .Config.Cmd}}", container_id],
+                capture_output=True, text=True,
+            )
+            if sdf_path.name in inspected.stdout:
+                return container_id
+        return None
+
+    active_id = active_container_id()
+    if active_id:
+        while True:
+            time.sleep(20)
+            if not active_container_id():
+                break
+
     if output_path.exists() and output_path.stat().st_size > 0:
-        return {"input": sdf_path.name, "output": output_path.name, "status": "skipped_existing"}
+        output_ids = []
+        for mol in Chem.SDMolSupplier(str(output_path), removeHs=False, sanitize=False):
+            if mol and mol.HasProp("molecule_chembl_id"):
+                output_ids.append(mol.GetProp("molecule_chembl_id"))
+        if set(output_ids) >= set(expected_ids) and len(set(expected_ids)) == len(expected_ids):
+            return {
+                "input": sdf_path.name,
+                "output": output_path.name,
+                "status": "skipped_existing_complete",
+                "input_compounds": len(expected_ids),
+                "compounds_with_poses": len(set(output_ids)),
+                "poses": len(output_ids),
+            }
     command = [
         "docker", "run", "--rm", "--gpus", "all",
         "--mount", f"type=bind,source={ROOT},target=/work",
@@ -39,12 +74,21 @@ def run_chunk(args: tuple[Path, Path, Path, int, int]) -> dict:
     completed = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
     log_path.write_text(completed.stdout + "\n--- STDERR ---\n" + completed.stderr, encoding="utf-8", errors="replace")
     status = "completed" if completed.returncode == 0 and output_path.exists() else "failed"
+    output_ids = []
+    if status == "completed":
+        for mol in Chem.SDMolSupplier(str(output_path), removeHs=False, sanitize=False):
+            if mol and mol.HasProp("molecule_chembl_id"):
+                output_ids.append(mol.GetProp("molecule_chembl_id"))
+    status = "completed" if status == "completed" and set(output_ids) >= set(expected_ids) else "incomplete"
     return {
         "input": sdf_path.name,
         "output": output_path.name,
         "status": status,
         "return_code": completed.returncode,
         "elapsed_seconds": round(time.time() - started, 2),
+        "input_compounds": len(expected_ids),
+        "compounds_with_poses": len(set(output_ids)),
+        "poses": len(output_ids),
         "log": log_path.name,
     }
 
@@ -71,14 +115,30 @@ def main() -> None:
 
     results = []
     start = time.time()
-    with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futures = {pool.submit(run_chunk, task): task[0].name for task in tasks}
-        for future in concurrent.futures.as_completed(futures):
-            result = future.result()
-            results.append(result)
-            done = len(results)
-            if done % max(1, args.workers) == 0 or done == len(tasks):
-                print(f"Finished GNINA chunks {done:,}/{len(tasks):,}", flush=True)
+    progress_path = run_dir / "gnina_progress.json"
+    for batch_start in range(0, len(tasks), args.workers):
+        batch = tasks[batch_start : batch_start + args.workers]
+        batch_results = []
+        with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
+            futures = {pool.submit(run_chunk, task): task[0].name for task in batch}
+            for future in concurrent.futures.as_completed(futures):
+                result = future.result()
+                batch_results.append(result)
+                results.append(result)
+        batch_results.sort(key=lambda result: result["input"])
+        done = len(results)
+        progress = {
+            "run_id": args.run_id,
+            "completed_or_checked_chunks": done,
+            "total_chunks": len(tasks),
+            "completed_chunks": sum(result["status"] in {"completed", "skipped_existing_complete"} for result in results),
+            "incomplete_chunks": [result for result in results if result["status"] == "incomplete"],
+            "failed_chunks": [result for result in results if result["status"] == "failed"],
+            "last_batch": batch_results,
+            "updated_at_epoch": time.time(),
+        }
+        progress_path.write_text(json.dumps(progress, indent=2), encoding="utf-8")
+        print(f"Finished GNINA chunks {done:,}/{len(tasks):,}", flush=True)
 
     result_by_input = {result["input"]: result for result in results}
     ordered_results = [result_by_input[task[0].name] for task in tasks]
@@ -94,7 +154,8 @@ def main() -> None:
         "autobox_reference": str(REFERENCE.relative_to(ROOT)),
         "autobox_add_angstrom": 8,
         "requested_chunks": len(tasks),
-        "completed_chunks": sum(result["status"] in {"completed", "skipped_existing"} for result in ordered_results),
+        "completed_chunks": sum(result["status"] in {"completed", "skipped_existing_complete"} for result in ordered_results),
+        "incomplete_chunks": [result for result in ordered_results if result["status"] == "incomplete"],
         "failed_chunks": [result for result in ordered_results if result["status"] == "failed"],
         "elapsed_seconds": round(time.time() - start, 2),
         "chunk_results": ordered_results,

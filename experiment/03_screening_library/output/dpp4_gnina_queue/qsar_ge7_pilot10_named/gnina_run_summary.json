@@ -1,0 +1,98 @@
+{
+  "run_id": "qsar_ge7_pilot10_named",
+  "gnina_image": "gnina/gnina:v1.3.3",
+  "workers": 10,
+  "cpu_per_worker": 2,
+  "exhaustiveness": 4,
+  "num_modes": 3,
+  "cnn_scoring": "rescore",
+  "receptor": "experiment\\01_structure_validation\\input\\2iit_chainA_receptor_raw.pdb",
+  "autobox_reference": "experiment\\01_structure_validation\\input\\2iit_872_reference.sdf",
+  "autobox_add_angstrom": 8,
+  "requested_chunks": 10,
+  "completed_chunks": 10,
+  "failed_chunks": [],
+  "elapsed_seconds": 208.44,
+  "chunk_results": [
+    {
+      "input": "ligands_00001.sdf",
+      "output": "ligands_00001_gnina.sdf",
+      "status": "completed",
+      "return_code": 0,
+      "elapsed_seconds": 175.12,
+      "log": "ligands_00001_gnina.log"
+    },
+    {
+      "input": "ligands_00002.sdf",
+      "output": "ligands_00002_gnina.sdf",
+      "status": "completed",
+      "return_code": 0,
+      "elapsed_seconds": 188.45,
+      "log": "ligands_00002_gnina.log"
+    },
+    {
+      "input": "ligands_00003.sdf",
+      "output": "ligands_00003_gnina.sdf",
+      "status": "completed",
+      "return_code": 0,
+      "elapsed_seconds": 192.21,
+      "log": "ligands_00003_gnina.log"
+    },
+    {
+      "input": "ligands_00004.sdf",
+      "output": "ligands_00004_gnina.sdf",
+      "status": "completed",
+      "return_code": 0,
+      "elapsed_seconds": 193.87,
+      "log": "ligands_00004_gnina.log"
+    },
+    {
+      "input": "ligands_00005.sdf",
+      "output": "ligands_00005_gnina.sdf",
+      "status": "completed",
+      "return_code": 0,
+      "elapsed_seconds": 208.43,
+      "log": "ligands_00005_gnina.log"
+    },
+    {
+      "input": "ligands_00006.sdf",
+      "output": "ligands_00006_gnina.sdf",
+      "status": "completed",
+      "return_code": 0,
+      "elapsed_seconds": 188.07,
+      "log": "ligands_00006_gnina.log"
+    },
+    {
+      "input": "ligands_00007.sdf",
+      "output": "ligands_00007_gnina.sdf",
+      "status": "completed",
+      "return_code": 0,
+      "elapsed_seconds": 176.68,
+      "log": "ligands_00007_gnina.log"
+    },
+    {
+      "input": "ligands_00008.sdf",
+      "output": "ligands_00008_gnina.sdf",
+      "status": "completed",
+      "return_code": 0,
+      "elapsed_seconds": 191.95,
+      "log": "ligands_00008_gnina.log"
+    },
+    {
+      "input": "ligands_00009.sdf",
+      "output": "ligands_00009_gnina.sdf",
+      "status": "completed",
+      "return_code": 0,
+      "elapsed_seconds": 179.9,
+      "log": "ligands_00009_gnina.log"
+    },
+    {
+      "input": "ligands_00010.sdf",
+      "output": "ligands_00010_gnina.sdf",
+      "status": "completed",
+      "return_code": 0,
+      "elapsed_seconds": 160.79,
+      "log": "ligands_00010_gnina.log"
+    }
+  ]
+}

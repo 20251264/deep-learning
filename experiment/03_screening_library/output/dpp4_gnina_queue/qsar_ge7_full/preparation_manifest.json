@@ -1,0 +1,975 @@
+{
+  "source_queue": "experiment\\03_screening_library\\output\\chembl37_dpp4_qsar_predicted_ge7_priority_queue.csv.gz",
+  "run_id": "qsar_ge7_full",
+  "seed": 20261216,
+  "requested_limit": 136935,
+  "chunk_size": 1000,
+  "workers": 8,
+  "method": "RDKit ETKDGv3, maxIterations=1000; MMFF optimization up to 200 iterations when parameters are available",
+  "chunks": [
+    {
+      "file": "ligands_00001.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00002.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00003.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00004.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00005.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00006.sdf",
+      "input_count": 1000,
+      "prepared_count": 999
+    },
+    {
+      "file": "ligands_00007.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00008.sdf",
+      "input_count": 1000,
+      "prepared_count": 998
+    },
+    {
+      "file": "ligands_00009.sdf",
+      "input_count": 1000,
+      "prepared_count": 999
+    },
+    {
+      "file": "ligands_00010.sdf",
+      "input_count": 1000,
+      "prepared_count": 999
+    },
+    {
+      "file": "ligands_00011.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00012.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00013.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00014.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00015.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00016.sdf",
+      "input_count": 1000,
+      "prepared_count": 999
+    },
+    {
+      "file": "ligands_00017.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00018.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00019.sdf",
+      "input_count": 1000,
+      "prepared_count": 999
+    },
+    {
+      "file": "ligands_00020.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00021.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00022.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00023.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00024.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00025.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00026.sdf",
+      "input_count": 1000,
+      "prepared_count": 998
+    },
+    {
+      "file": "ligands_00027.sdf",
+      "input_count": 1000,
+      "prepared_count": 996
+    },
+    {
+      "file": "ligands_00028.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00029.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00030.sdf",
+      "input_count": 1000,
+      "prepared_count": 999
+    },
+    {
+      "file": "ligands_00031.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00032.sdf",
+      "input_count": 1000,
+      "prepared_count": 998
+    },
+    {
+      "file": "ligands_00033.sdf",
+      "input_count": 1000,
+      "prepared_count": 998
+    },
+    {
+      "file": "ligands_00034.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00035.sdf",
+      "input_count": 1000,
+      "prepared_count": 999
+    },
+    {
+      "file": "ligands_00036.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00037.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00038.sdf",
+      "input_count": 1000,
+      "prepared_count": 999
+    },
+    {
+      "file": "ligands_00039.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00040.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00041.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00042.sdf",
+      "input_count": 1000,
+      "prepared_count": 999
+    },
+    {
+      "file": "ligands_00043.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00044.sdf",
+      "input_count": 1000,
+      "prepared_count": 999
+    },
+    {
+      "file": "ligands_00045.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00046.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00047.sdf",
+      "input_count": 1000,
+      "prepared_count": 999
+    },
+    {
+      "file": "ligands_00048.sdf",
+      "input_count": 1000,
+      "prepared_count": 999
+    },
+    {
+      "file": "ligands_00049.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00050.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00051.sdf",
+      "input_count": 1000,
+      "prepared_count": 998
+    },
+    {
+      "file": "ligands_00052.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00053.sdf",
+      "input_count": 1000,
+      "prepared_count": 999
+    },
+    {
+      "file": "ligands_00054.sdf",
+      "input_count": 1000,
+      "prepared_count": 998
+    },
+    {
+      "file": "ligands_00055.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00056.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00057.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00058.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00059.sdf",
+      "input_count": 1000,
+      "prepared_count": 998
+    },
+    {
+      "file": "ligands_00060.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00061.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00062.sdf",
+      "input_count": 1000,
+      "prepared_count": 997
+    },
+    {
+      "file": "ligands_00063.sdf",
+      "input_count": 1000,
+      "prepared_count": 998
+    },
+    {
+      "file": "ligands_00064.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00065.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00066.sdf",
+      "input_count": 1000,
+      "prepared_count": 998
+    },
+    {
+      "file": "ligands_00067.sdf",
+      "input_count": 1000,
+      "prepared_count": 999
+    },
+    {
+      "file": "ligands_00068.sdf",
+      "input_count": 1000,
+      "prepared_count": 999
+    },
+    {
+      "file": "ligands_00069.sdf",
+      "input_count": 1000,
+      "prepared_count": 999
+    },
+    {
+      "file": "ligands_00070.sdf",
+      "input_count": 1000,
+      "prepared_count": 999
+    },
+    {
+      "file": "ligands_00071.sdf",
+      "input_count": 1000,
+      "prepared_count": 999
+    },
+    {
+      "file": "ligands_00072.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00073.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00074.sdf",
+      "input_count": 1000,
+      "prepared_count": 998
+    },
+    {
+      "file": "ligands_00075.sdf",
+      "input_count": 1000,
+      "prepared_count": 999
+    },
+    {
+      "file": "ligands_00076.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00077.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00078.sdf",
+      "input_count": 1000,
+      "prepared_count": 999
+    },
+    {
+      "file": "ligands_00079.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00080.sdf",
+      "input_count": 1000,
+      "prepared_count": 999
+    },
+    {
+      "file": "ligands_00081.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00082.sdf",
+      "input_count": 1000,
+      "prepared_count": 999
+    },
+    {
+      "file": "ligands_00083.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00084.sdf",
+      "input_count": 1000,
+      "prepared_count": 999
+    },
+    {
+      "file": "ligands_00085.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00086.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00087.sdf",
+      "input_count": 1000,
+      "prepared_count": 998
+    },
+    {
+      "file": "ligands_00088.sdf",
+      "input_count": 1000,
+      "prepared_count": 998
+    },
+    {
+      "file": "ligands_00089.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00090.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00091.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00092.sdf",
+      "input_count": 1000,
+      "prepared_count": 999
+    },
+    {
+      "file": "ligands_00093.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00094.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00095.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00096.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00097.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00098.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00099.sdf",
+      "input_count": 1000,
+      "prepared_count": 999
+    },
+    {
+      "file": "ligands_00100.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00101.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00102.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00103.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00104.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00105.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00106.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00107.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00108.sdf",
+      "input_count": 1000,
+      "prepared_count": 998
+    },
+    {
+      "file": "ligands_00109.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00110.sdf",
+      "input_count": 1000,
+      "prepared_count": 999
+    },
+    {
+      "file": "ligands_00111.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00112.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00113.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00114.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00115.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00116.sdf",
+      "input_count": 1000,
+      "prepared_count": 999
+    },
+    {
+      "file": "ligands_00117.sdf",
+      "input_count": 1000,
+      "prepared_count": 999
+    },
+    {
+      "file": "ligands_00118.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00119.sdf",
+      "input_count": 1000,
+      "prepared_count": 999
+    },
+    {
+      "file": "ligands_00120.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00121.sdf",
+      "input_count": 1000,
+      "prepared_count": 999
+    },
+    {
+      "file": "ligands_00122.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00123.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00124.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00125.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00126.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00127.sdf",
+      "input_count": 1000,
+      "prepared_count": 999
+    },
+    {
+      "file": "ligands_00128.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00129.sdf",
+      "input_count": 1000,
+      "prepared_count": 999
+    },
+    {
+      "file": "ligands_00130.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00131.sdf",
+      "input_count": 1000,
+      "prepared_count": 999
+    },
+    {
+      "file": "ligands_00132.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00133.sdf",
+      "input_count": 1000,
+      "prepared_count": 999
+    },
+    {
+      "file": "ligands_00134.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00135.sdf",
+      "input_count": 1000,
+      "prepared_count": 1000
+    },
+    {
+      "file": "ligands_00136.sdf",
+      "input_count": 1000,
+      "prepared_count": 999
+    },
+    {
+      "file": "ligands_00137.sdf",
+      "input_count": 935,
+      "prepared_count": 935
+    }
+  ],
+  "embedding_failures": [
+    {
+      "queue_index": 5316,
+      "molecule_chembl_id": "CHEMBL4244834"
+    },
+    {
+      "queue_index": 7015,
+      "molecule_chembl_id": "CHEMBL4248813"
+    },
+    {
+      "queue_index": 7363,
+      "molecule_chembl_id": "CHEMBL4088803"
+    },
+    {
+      "queue_index": 8398,
+      "molecule_chembl_id": "CHEMBL1416029"
+    },
+    {
+      "queue_index": 9713,
+      "molecule_chembl_id": "CHEMBL4060591"
+    },
+    {
+      "queue_index": 15563,
+      "molecule_chembl_id": "CHEMBL3919658"
+    },
+    {
+      "queue_index": 18124,
+      "molecule_chembl_id": "CHEMBL1485089"
+    },
+    {
+      "queue_index": 25413,
+      "molecule_chembl_id": "CHEMBL2296153"
+    },
+    {
+      "queue_index": 25552,
+      "molecule_chembl_id": "CHEMBL589791"
+    },
+    {
+      "queue_index": 26122,
+      "molecule_chembl_id": "CHEMBL2373578"
+    },
+    {
+      "queue_index": 26129,
+      "molecule_chembl_id": "CHEMBL1741691"
+    },
+    {
+      "queue_index": 26294,
+      "molecule_chembl_id": "CHEMBL398822"
+    },
+    {
+      "queue_index": 26689,
+      "molecule_chembl_id": "CHEMBL5572964"
+    },
+    {
+      "queue_index": 29288,
+      "molecule_chembl_id": "CHEMBL4979821"
+    },
+    {
+      "queue_index": 31595,
+      "molecule_chembl_id": "CHEMBL466384"
+    },
+    {
+      "queue_index": 31596,
+      "molecule_chembl_id": "CHEMBL513530"
+    },
+    {
+      "queue_index": 32850,
+      "molecule_chembl_id": "CHEMBL467444"
+    },
+    {
+      "queue_index": 32851,
+      "molecule_chembl_id": "CHEMBL466385"
+    },
+    {
+      "queue_index": 34604,
+      "molecule_chembl_id": "CHEMBL600231"
+    },
+    {
+      "queue_index": 37714,
+      "molecule_chembl_id": "CHEMBL4082596"
+    },
+    {
+      "queue_index": 41414,
+      "molecule_chembl_id": "CHEMBL5280247"
+    },
+    {
+      "queue_index": 43827,
+      "molecule_chembl_id": "CHEMBL4072998"
+    },
+    {
+      "queue_index": 46668,
+      "molecule_chembl_id": "CHEMBL5282346"
+    },
+    {
+      "queue_index": 47644,
+      "molecule_chembl_id": "CHEMBL3892728"
+    },
+    {
+      "queue_index": 50065,
+      "molecule_chembl_id": "CHEMBL1525580"
+    },
+    {
+      "queue_index": 50071,
+      "molecule_chembl_id": "CHEMBL1545463"
+    },
+    {
+      "queue_index": 52189,
+      "molecule_chembl_id": "CHEMBL4096500"
+    },
+    {
+      "queue_index": 53216,
+      "molecule_chembl_id": "CHEMBL4081942"
+    },
+    {
+      "queue_index": 53641,
+      "molecule_chembl_id": "CHEMBL4060037"
+    },
+    {
+      "queue_index": 58694,
+      "molecule_chembl_id": "CHEMBL3955868"
+    },
+    {
+      "queue_index": 58879,
+      "molecule_chembl_id": "CHEMBL5285935"
+    },
+    {
+      "queue_index": 61653,
+      "molecule_chembl_id": "CHEMBL4100608"
+    },
+    {
+      "queue_index": 61866,
+      "molecule_chembl_id": "CHEMBL4072115"
+    },
+    {
+      "queue_index": 61949,
+      "molecule_chembl_id": "CHEMBL4101565"
+    },
+    {
+      "queue_index": 62037,
+      "molecule_chembl_id": "CHEMBL4748729"
+    },
+    {
+      "queue_index": 62071,
+      "molecule_chembl_id": "CHEMBL4096510"
+    },
+    {
+      "queue_index": 65206,
+      "molecule_chembl_id": "CHEMBL5406103"
+    },
+    {
+      "queue_index": 65239,
+      "molecule_chembl_id": "CHEMBL4091225"
+    },
+    {
+      "queue_index": 66282,
+      "molecule_chembl_id": "CHEMBL1830380"
+    },
+    {
+      "queue_index": 67616,
+      "molecule_chembl_id": "CHEMBL4069276"
+    },
+    {
+      "queue_index": 68905,
+      "molecule_chembl_id": "CHEMBL2205095"
+    },
+    {
+      "queue_index": 69786,
+      "molecule_chembl_id": "CHEMBL4112232"
+    },
+    {
+      "queue_index": 70051,
+      "molecule_chembl_id": "CHEMBL459742"
+    },
+    {
+      "queue_index": 73466,
+      "molecule_chembl_id": "CHEMBL3702580"
+    },
+    {
+      "queue_index": 73806,
+      "molecule_chembl_id": "CHEMBL488201"
+    },
+    {
+      "queue_index": 74680,
+      "molecule_chembl_id": "CHEMBL3084813"
+    },
+    {
+      "queue_index": 77055,
+      "molecule_chembl_id": "CHEMBL3936022"
+    },
+    {
+      "queue_index": 79877,
+      "molecule_chembl_id": "CHEMBL3623118"
+    },
+    {
+      "queue_index": 81768,
+      "molecule_chembl_id": "CHEMBL3084826"
+    },
+    {
+      "queue_index": 83013,
+      "molecule_chembl_id": "CHEMBL4074880"
+    },
+    {
+      "queue_index": 86796,
+      "molecule_chembl_id": "CHEMBL1345248"
+    },
+    {
+      "queue_index": 86798,
+      "molecule_chembl_id": "CHEMBL1345145"
+    },
+    {
+      "queue_index": 87512,
+      "molecule_chembl_id": "CHEMBL4641541"
+    },
+    {
+      "queue_index": 87942,
+      "molecule_chembl_id": "CHEMBL3901688"
+    },
+    {
+      "queue_index": 91362,
+      "molecule_chembl_id": "CHEMBL3286761"
+    },
+    {
+      "queue_index": 98876,
+      "molecule_chembl_id": "CHEMBL1741860"
+    },
+    {
+      "queue_index": 107257,
+      "molecule_chembl_id": "CHEMBL4642640"
+    },
+    {
+      "queue_index": 107536,
+      "molecule_chembl_id": "CHEMBL2112979"
+    },
+    {
+      "queue_index": 109836,
+      "molecule_chembl_id": "CHEMBL5201216"
+    },
+    {
+      "queue_index": 115202,
+      "molecule_chembl_id": "CHEMBL4066388"
+    },
+    {
+      "queue_index": 116705,
+      "molecule_chembl_id": "CHEMBL5281049"
+    },
+    {
+      "queue_index": 118017,
+      "molecule_chembl_id": "CHEMBL3972756"
+    },
+    {
+      "queue_index": 120897,
+      "molecule_chembl_id": "CHEMBL4747238"
+    },
+    {
+      "queue_index": 126009,
+      "molecule_chembl_id": "CHEMBL603128"
+    },
+    {
+      "queue_index": 128311,
+      "molecule_chembl_id": "CHEMBL1916503"
+    },
+    {
+      "queue_index": 130783,
+      "molecule_chembl_id": "CHEMBL4636647"
+    },
+    {
+      "queue_index": 132212,
+      "molecule_chembl_id": "CHEMBL5170783"
+    },
+    {
+      "queue_index": 135687,
+      "molecule_chembl_id": "CHEMBL2112156"
+    }
+  ],
+  "mmff_optimized_count": 136865,
+  "mmff_parameters_unavailable_count": 2,
+  "prepared_count": 136867,
+  "status": "completed",
+  "elapsed_seconds": 505.4
+}
