@@ -128,3 +128,12 @@ ADMET-AI 2.0.1(Chemprop 2.3.1, CPU)을 우선순위군 136,935개에 실행했�
 - 통합 요약: `03_screening_library/output/dpp4_integrated_screening_summary.json`
 - 통합 그림: `03_screening_library/output/figures/dpp4_integrated_priority_results.png`
 - 재현 스크립트: `03_screening_library/integrate_dpp4_screening_results.py`
+
+
+## 후보 우선 검토
+
+QSAR 우선순위군 GNINA CNN_VS 상위 100개와 저점수 확장 패널에서 우선순위군 95백분위를 넘은 25개를 비교해 10개의 검토 목록을 만들었습니다. 통합 합성 점수는 사용하지 않았습니다. 상위군에서는 검토 플래그 1개 이하, 구조 경고 1개 이하이며 Murcko 골격 중복을 피해 선정했고, 확장군은 동일 조건으로 기존 우선순위군과 골격이 다른 물질을 선정했습니다. 이 수치들은 실험 결과가 아니며, 사람이 추가 확인할 후보입니다.
+
+- 검토표: `03_screening_library/output/dpp4_shortlist_review_10.csv`
+- 구조 그림: `03_screening_library/output/figures/dpp4_shortlist_structures.png`
+- 점수 비교 그림: `03_screening_library/output/figures/dpp4_shortlist_score_landscape.png`

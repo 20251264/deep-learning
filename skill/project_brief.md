@@ -172,3 +172,9 @@
 - 확장 통합표·요약·그림은 `experiment/03_screening_library/output/dpp4_low_qsar_expansion_integrated.csv.gz`, `dpp4_low_qsar_expansion_summary.json`, `figures/dpp4_low_qsar_expansion.png`입니다. 25개 검토 목록은 `dpp4_low_qsar_gnina_above_priority_p95_review.csv`입니다.
 - 전체 계산 행 수·ID 대응·실패/누락·반올림 경계 감사 결과는 `experiment/03_screening_library/output/dpp4_calculation_audit.json`을 참고하세요.
 - 이 900개 패널은 탐색용 표본이며 저점수 후보 전체를 대표하지 않습니다. 표본에서 발견한 결과를 나머지 1,676,648개로 일반화하지 않습니다. 패널 입력·선정 기준·실행 요약은 `experiment/03_screening_library/output/chembl37_dpp4_low_qsar_expansion_panel.csv.gz` 및 같은 폴더의 요약 JSON에 있습니다.
+
+## 후보 우선 검토 목록
+
+- 연합 점수를 임의로 만들지 않고, QSAR 우선순위군과 저점수 확장 패널을 구분해 10개를 우선 검토용으로 선정했습니다. 우선순위군 6개는 상위 100개 중 GNINA CNN_VS가 높고 ADMET 검토 플래그 1개 이하, 구조 경고 1개 이하인 물질에서 골격 중복을 피해 고르고, 확장 패널 4개는 우선순위군 CNN_VS 95백분위(6.1504)를 넘은 25개 중 같은 플래그/골격 조건으로 고르고 우선순위군과 중복되지 않는 골격을 선택했습니다.
+- 후보 목록: `experiment/03_screening_library/output/dpp4_shortlist_review_10.csv`. 구조 그림: `experiment/03_screening_library/output/figures/dpp4_shortlist_structures.png`. 점수 비교 그림: `experiment/03_screening_library/output/figures/dpp4_shortlist_score_landscape.png`.
+- 이는 후보를 사람이 다음 단계에서 살펴볼 목록이며, 실험적 활성 증명이 아닙니다. GNINA CNN_VS, QSAR pChEMBL, ADMET 예측값은 각기 서로 다른 목적과 스케일을 가지므로 하나의 합성 점수로 연결하지 않았습니다. ADMET 플래그는 검토 표시이며 안전성 실험을 대신하지 않습니다.

@@ -256,3 +256,9 @@ QSAR 기준 미만에서 놓칠 후보가 있는지 확인하기 위해 900개 �
 - 재현 스크립트: `select_dpp4_low_qsar_expansion_panel.py`, `prepare_dpp4_gnina_queue.py`, `run_dpp4_gnina_queue.py`, `summarize_dpp4_gnina_queue.py`, `run_dpp4_admet_screen.py`, `integrate_dpp4_expansion_results.py`.
 
 전체 계산 ID 대조, 실패·누락 수, QSAR 경계 반올림을 점검한 기록은 `output/dpp4_calculation_audit.json`이며 `audit_dpp4_calculations.py`로 재생성할 수 있습니다. 우선순위군 53개와 저점수 확장 패널 3개는 각각 같은 세 가지 구조 보존 재시도 후에도 복구되지 않았습니다. 실패 원인은 계산 입력 구조 생성 단계이며, 이 분자들을 비활성으로 분류하지 않았습니다.
+
+## 후보 우선 검토 목록
+
+- 연합 점수를 임의로 만들지 않고, QSAR 우선순위군과 저점수 확장 패널을 구분해 10개를 우선 검토용으로 선정했습니다. 우선순위군 6개는 상위 100개 중 GNINA CNN_VS가 높고 ADMET 검토 플래그 1개 이하, 구조 경고 1개 이하인 물질에서 골격 중복을 피해 고르고, 확장 패널 4개는 우선순위군 CNN_VS 95백분위(6.1504)를 넘은 25개 중 같은 플래그/골격 조건으로 고르고 우선순위군과 중복되지 않는 골격을 선택했습니다.
+- 후보 목록: `experiment/03_screening_library/output/dpp4_shortlist_review_10.csv`. 구조 그림: `experiment/03_screening_library/output/figures/dpp4_shortlist_structures.png`. 점수 비교 그림: `experiment/03_screening_library/output/figures/dpp4_shortlist_score_landscape.png`.
+- 이는 후보를 사람이 다음 단계에서 살펴볼 목록이며, 실험적 활성 증명이 아닙니다. GNINA CNN_VS, QSAR pChEMBL, ADMET 예측값은 각기 서로 다른 목적과 스케일을 가지므로 하나의 합성 점수로 연결하지 않았습니다. ADMET 플래그는 검토 표시이며 안전성 실험을 대신하지 않습니다.
