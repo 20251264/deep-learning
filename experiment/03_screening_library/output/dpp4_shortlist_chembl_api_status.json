@@ -1,0 +1,13 @@
+{
+  "retrieved_utc": "2026-12-18T20:03:25Z",
+  "status": {
+    "activities": 24527044,
+    "chembl_db_version": "ChEMBL_37",
+    "chembl_release_date": "2026-05-01",
+    "compound_records": 3824604,
+    "disinct_compounds": 2921148,
+    "publications": 101100,
+    "status": "UP",
+    "targets": 18552
+  }
+}

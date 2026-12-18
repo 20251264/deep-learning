@@ -1,0 +1,11 @@
+﻿molecule_chembl_id,ChEMBL_activity_record_count,human_DPP4_target_id,human_DPP4_activity_record_count,any_species_DPP4_activity_record_count,other_reported_target_names,human_DPP4_activity_records_json
+CHEMBL1182350,0,CHEMBL284,0,0,,[]
+CHEMBL1197125,0,CHEMBL284,0,0,,[]
+CHEMBL1185114,0,CHEMBL284,0,0,,[]
+CHEMBL1739111,0,CHEMBL284,0,0,,[]
+CHEMBL1739445,0,CHEMBL284,0,0,,[]
+CHEMBL1649911,6,CHEMBL284,0,0,C-C chemokine receptor type 5; Caco-2; Liver microsomes; No relevant target; Voltage-gated inwardly rectifying potassium channel KCNH2,[]
+CHEMBL4781268,4,CHEMBL284,0,0,A549; Human adenovirus 5; Unchecked,[]
+CHEMBL482420,3,CHEMBL284,0,0,Growth hormone secretagogue receptor type 1,[]
+CHEMBL5013572,2,CHEMBL284,0,0,Plasmodium falciparum,[]
+CHEMBL611367,3,CHEMBL284,0,0,Sodium-dependent dopamine transporter; Sodium-dependent noradrenaline transporter; Sodium-dependent serotonin transporter,[]

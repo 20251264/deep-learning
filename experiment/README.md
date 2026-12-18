@@ -137,3 +137,11 @@ QSAR 우선순위군 GNINA CNN_VS 상위 100개와 저점수 확장 패널에서
 - 검토표: `03_screening_library/output/dpp4_shortlist_review_10.csv`
 - 구조 그림: `03_screening_library/output/figures/dpp4_shortlist_structures.png`
 - 점수 비교 그림: `03_screening_library/output/figures/dpp4_shortlist_score_landscape.png`
+
+
+## 도킹 포즈 및 ChEMBL 활성 기록 점검
+
+- 후보 10개의 GNINA 최고 CNN_VS 포즈를 추출해 활성부위 잔기와의 최소 거리를 계산했고, ChEMBL 37에서 사람 DPP-4(CHEMBL284) 활성 데이터를 조회했습니다. 후보 모두 인간 DPP-4 활성 기록이 조회되지 않아, 이를 비활성으로 해석하지 않았습니다.
+- 방법·해석·수치 표·참고자료는 [`POSE_REVIEW.md`](03_screening_library/POSE_REVIEW.md)에, 원시 결과는 `03_screening_library/output/dpp4_shortlist_pose_review.csv`, `03_screening_library/output/dpp4_shortlist_residue_contacts.csv`, `03_screening_library/output/dpp4_shortlist_chembl_activity_crosscheck.csv`에 있습니다.
+- 접촉 히트맵: `03_screening_library/output/figures/dpp4_shortlist_pose_contact_heatmap.png`; 선정 포즈: `03_screening_library/output/dpp4_shortlist_best_poses.sdf`; 재현 코드: `03_screening_library/analyze_dpp4_shortlist_poses.py`.
+- N/O/S 원자 사이 거리를 극성 접촉 참고로만 사용했고, 수소결합으로 확정하지 않았습니다. 도킹 자세는 예측 결과이므로 실험적 억제 증거가 아닙니다.

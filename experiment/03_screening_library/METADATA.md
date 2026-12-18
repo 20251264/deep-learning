@@ -262,3 +262,11 @@ QSAR 기준 미만에서 놓칠 후보가 있는지 확인하기 위해 900개 �
 - 연합 점수를 임의로 만들지 않고, QSAR 우선순위군과 저점수 확장 패널을 구분해 10개를 우선 검토용으로 선정했습니다. 우선순위군 6개는 상위 100개 중 GNINA CNN_VS가 높고 ADMET 검토 플래그 1개 이하, 구조 경고 1개 이하인 물질에서 골격 중복을 피해 고르고, 확장 패널 4개는 우선순위군 CNN_VS 95백분위(6.1504)를 넘은 25개 중 같은 플래그/골격 조건으로 고르고 우선순위군과 중복되지 않는 골격을 선택했습니다.
 - 후보 목록: `experiment/03_screening_library/output/dpp4_shortlist_review_10.csv`. 구조 그림: `experiment/03_screening_library/output/figures/dpp4_shortlist_structures.png`. 점수 비교 그림: `experiment/03_screening_library/output/figures/dpp4_shortlist_score_landscape.png`.
 - 이는 후보를 사람이 다음 단계에서 살펴볼 목록이며, 실험적 활성 증명이 아닙니다. GNINA CNN_VS, QSAR pChEMBL, ADMET 예측값은 각기 서로 다른 목적과 스케일을 가지므로 하나의 합성 점수로 연결하지 않았습니다. ADMET 플래그는 검토 표시이며 안전성 실험을 대신하지 않습니다.
+
+
+## 도킹 포즈 및 ChEMBL 활성 기록 점검
+
+- 후보 10개의 GNINA 최고 CNN_VS 포즈를 추출해 활성부위 잔기와의 최소 거리를 계산했고, ChEMBL 37에서 사람 DPP-4(CHEMBL284) 활성 데이터를 조회했습니다. 후보 모두 인간 DPP-4 활성 기록이 조회되지 않아, 이를 비활성으로 해석하지 않았습니다.
+- 방법·해석·수치 표·참고자료는 [`POSE_REVIEW.md`](POSE_REVIEW.md)에, 원시 결과는 `output/dpp4_shortlist_pose_review.csv`, `output/dpp4_shortlist_residue_contacts.csv`, `output/dpp4_shortlist_chembl_activity_crosscheck.csv`에 있습니다.
+- 접촉 히트맵: `output/figures/dpp4_shortlist_pose_contact_heatmap.png`; 선정 포즈: `output/dpp4_shortlist_best_poses.sdf`; 재현 코드: `analyze_dpp4_shortlist_poses.py`.
+- N/O/S 원자 사이 거리를 극성 접촉 참고로만 사용했고, 수소결합으로 확정하지 않았습니다. 도킹 자세는 예측 결과이므로 실험적 억제 증거가 아닙니다.
