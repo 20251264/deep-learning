@@ -145,3 +145,12 @@ QSAR 우선순위군 GNINA CNN_VS 상위 100개와 저점수 확장 패널에서
 - 방법·해석·수치 표·참고자료는 [`POSE_REVIEW.md`](03_screening_library/POSE_REVIEW.md)에, 원시 결과는 `03_screening_library/output/dpp4_shortlist_pose_review.csv`, `03_screening_library/output/dpp4_shortlist_residue_contacts.csv`, `03_screening_library/output/dpp4_shortlist_chembl_activity_crosscheck.csv`에 있습니다.
 - 접촉 히트맵: `03_screening_library/output/figures/dpp4_shortlist_pose_contact_heatmap.png`; 선정 포즈: `03_screening_library/output/dpp4_shortlist_best_poses.sdf`; 재현 코드: `03_screening_library/analyze_dpp4_shortlist_poses.py`.
 - N/O/S 원자 사이 거리를 극성 접촉 참고로만 사용했고, 수소결합으로 확정하지 않았습니다. 도킹 자세는 예측 결과이므로 실험적 억제 증거가 아닙니다.
+
+
+## QSAR 학습 중첩 및 후보 후속 우선순위
+
+- 후보 10개의 학습 화합물 최대 Morgan Tanimoto 유사도를 구하고, 유사 활성 학습 화합물과 우선 후보를 역할별로 구분했습니다. 결과와 개별 해석은 [`03_screening_library/CANDIDATE_SELECTION.md`](03_screening_library/CANDIDATE_SELECTION.md)에 있습니다.
+- 학습 3,920개 중 435개가 스크리닝 풀에 남았고(모두 학습 median pChEMBL <6), 그중 5개가 QSAR 우선순위 큐에 포함되어 GNINA·ADMET를 수행했습니다. 계산은 보존하고 학습 ID 비포함 후보 집계에서만 제외했습니다.
+- 학습 ID 제외 스크리닝 풀은 1,813,148개, 반올림 QSAR 우선순위 큐는 136,930개입니다. 그중 GNINA 136,877개가 점수를 얻었고, 53개는 기술적 3D 생성 미복구 항목입니다. ADMET는 학습 ID 제외 큐 136,930개 전체 계산을 확인했습니다. 원시 우선순위 큐의 34개 반올림 경계 포함은 그대로 표시합니다.
+- 내용은 예측 순위화의 수정이며, 최종 실험 활성을 선언하는 것이 아닙니다. QSAR의 내부 검증 MAE는 0.624 pChEMBL이지만, 이는 전체 ChEMBL 라이브러리에 대한 외부 검증이 아닙니다.
+- 결과 파일: `03_screening_library/output/dpp4_qsar_applicability_and_leakage_audit.json`, `03_screening_library/output/dpp4_training_overlap_in_screening.csv`, `03_screening_library/output/dpp4_nontraining_qsar_priority_queue.csv.gz`, `03_screening_library/output/dpp4_review_sets_training_similarity.csv`, `03_screening_library/output/dpp4_shortlist_top5_qsar_training_neighbors.csv`, `03_screening_library/output/figures/dpp4_shortlist_training_similarity.png`; 재현 코드: `03_screening_library/audit_dpp4_qsar_applicability.py`.

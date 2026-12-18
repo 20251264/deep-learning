@@ -70,3 +70,8 @@ ADMET-AI 공식 저장소는 로컬 명령행 예측을 지원하고 사용 가�
 - [현재 PyPI 패키지 버전](https://pypi.org/project/admet-ai/)
 
 실행 시점에 확인된 로컬 환경: ADMET-AI 2.0.1, Chemprop 2.3.1, PyTorch 2.15.0 CPU 빌드, Python 3.14.10. CUDA를 사용할 수 없어 이번 ADMET 예측은 CPU로 수행한다. 실행 결과 manifest에 실제 환경을 기록한다.
+
+
+## QSAR 학습 자료 중첩 점검
+
+QSAR 학습 3,920개 중 435개가 필터 통과 풀에 포함된 사실을 후속 점검에서 확인했다. 이 435개의 학습 median pChEMBL은 모두 6 미만이며, 5개가 반올림 점수 기준 QSAR 우선위 큐에 들어가 GNINA·ADMET 계산을 받았다. 이 열의 원시 계산은 삭제하지 않고 남겨두되, 이후 신규 후보를 보고할 때는 제외한다. 학습 활성이 6 미만이라는 사실만으로 비활성으로 분류하지 않는다. 학습 ID를 제외한 우선위군은 136,930개이며, 이 중 GNINA 136,877개 성공, 53개는 3D 구조 생성 미복구, ADMET 136,930개 전체에 결과가 있다. 상세 감사는 `output/dpp4_qsar_applicability_and_leakage_audit.json`과 `CANDIDATE_SELECTION.md`를 본다.

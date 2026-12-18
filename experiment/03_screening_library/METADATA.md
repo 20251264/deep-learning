@@ -270,3 +270,11 @@ QSAR 기준 미만에서 놓칠 후보가 있는지 확인하기 위해 900개 �
 - 방법·해석·수치 표·참고자료는 [`POSE_REVIEW.md`](POSE_REVIEW.md)에, 원시 결과는 `output/dpp4_shortlist_pose_review.csv`, `output/dpp4_shortlist_residue_contacts.csv`, `output/dpp4_shortlist_chembl_activity_crosscheck.csv`에 있습니다.
 - 접촉 히트맵: `output/figures/dpp4_shortlist_pose_contact_heatmap.png`; 선정 포즈: `output/dpp4_shortlist_best_poses.sdf`; 재현 코드: `analyze_dpp4_shortlist_poses.py`.
 - N/O/S 원자 사이 거리를 극성 접촉 참고로만 사용했고, 수소결합으로 확정하지 않았습니다. 도킹 자세는 예측 결과이므로 실험적 억제 증거가 아닙니다.
+
+
+## QSAR 학습 중첩 및 적용 범위 감사
+
+- QSAR 학습 3,920개 중 435개가 필터 통과 풀에 남아 있었으며, 모두 측정 median pChEMBL <6입니다. 5개는 반올림 QSAR 우선위 큐에 들어가 GNINA·ADMET를 수행했지만, 새 스크리닝 후보 집계에서는 분리했습니다. 이들을 비활성으로 해석하지 않고 원시 계산을 보존합니다.
+- 학습 ID를 제외한 우선위 큐는 136,930개이며, GNINA 136,877개 점수 여부와 ADMET 136,930개의 계산 완료를 확인했습니다. 53개는 3D 구조 생성 미복구로 남아 있습니다.
+- 후보 10개 중 5개는 학습 자료와 Morgan Tanimoto 0.85 이상, 5개는 0.32 이하였습니다. 유사도는 구조 유사를 설명할 뿐, 보증된 예측 신뢰도 임계값은 아닙니다.
+- 요약: [`CANDIDATE_SELECTION.md`](CANDIDATE_SELECTION.md); 감사 JSON: `output/dpp4_qsar_applicability_and_leakage_audit.json`; 학습 중첩 CSV: `output/dpp4_training_overlap_in_screening.csv`; 재현 코드: `audit_dpp4_qsar_applicability.py`.

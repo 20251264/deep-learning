@@ -1,0 +1,57 @@
+{
+  "training_source": "experiment\\03_screening_library\\input\\chembl37_dpp4_ic50_compound_medians.csv",
+  "training_compounds": 3920,
+  "fingerprint": "RDKit Morgan radius=2, 2048 bits; Tanimoto similarity",
+  "screening_library_rows": 1813583,
+  "nontraining_screening_pool_rows_after_excluding_all_qsar_training_ids": 1813148,
+  "raw_qsar_ge7_priority_queue_rows": 136935,
+  "nontraining_qsar_ge7_priority_queue_rows_after_excluding_training_ids": 136930,
+  "nontraining_full_precision_ge7_count_after_excluding_training_queue_ids": 136896,
+  "nontraining_saved_rounding_boundary_overinclusions": 34,
+  "training_compounds_in_screening_library": 435,
+  "overlap_measured_median_pchembl_below_6": 435,
+  "overlap_measured_median_pchembl_at_least_6": 0,
+  "training_compounds_in_qsar_ge7_priority_queue": 5,
+  "training_compounds_with_priority_qsar_ge7": 5,
+  "overlap_priority_calculations_with_gnina_score": 5,
+  "overlap_priority_calculations_with_admet": 5,
+  "shortlist_training_id_overlap": 0,
+  "raw_priority_gnina_scored_rows": 136882,
+  "raw_priority_unscored_gnina_rows": 53,
+  "nontraining_priority_gnina_scored_rows": 136877,
+  "nontraining_priority_admet_rows": 136930,
+  "nontraining_priority_unscored_gnina_rows": 53,
+  "shortlist_max_similarity_summary_by_group": {
+    "low_qsar_panel_above_p95": {
+      "n": 25,
+      "median": 0.2857142857142857,
+      "q1": 0.26153846153846155,
+      "q3": 0.3125,
+      "min": 0.22340425531914893,
+      "max": 0.425531914893617
+    },
+    "priority_top100": {
+      "n": 100,
+      "median": 0.8571428571428571,
+      "q1": 0.31017020256502453,
+      "q3": 0.9818181818181818,
+      "min": 0.2235294117647059,
+      "max": 1.0
+    },
+    "shortlist": {
+      "n": 10,
+      "median": 0.5845744680851064,
+      "q1": 0.29215456674473067,
+      "q3": 0.8661016949152542,
+      "min": 0.234375,
+      "max": 0.9838709677419355
+    }
+  },
+  "interpretation": "Similarity describes structural proximity and is not a calibrated uncertainty estimate or an activity cutoff. Five known training compounds entered the QSAR>=7 downstream queue; retain their calculations but separate them from the non-training candidate queue.",
+  "scaffold_cv_metrics": {
+    "mae": 0.6235747933387756,
+    "rmse": 0.8535013437713074,
+    "r2": 0.4985281825065613,
+    "baseline_mean_mae": 0.9594213962554932
+  }
+}
