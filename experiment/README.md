@@ -10,9 +10,11 @@
 | GNINA 재도킹 점검 | 기준 리간드로 9개 자세를 계산. 최고 순위 자세의 대칭성을 고려한 중원자 RMSD는 약 0.916 Å | `01_structure_validation/` |
 | ChEMBL 양성 대조군 파일럿 | 알려진 활성 화합물 24개를 실행해 216개 자세 생성. 입력 24개 모두 결과에 포함 | `02_chembl_pilot/` |
 | 전체 스크리닝 후보 풀 구성 | ChEMBL 37 구조 레코드 2,897,819개를 순회해 저비용 구조·물성 조건을 적용. 1,813,583개 통과. 기존 1,000개 표본은 초기 테스트용으로 남김 | `03_screening_library/` |
-| 전체 스크리닝 처리량 점검 | 100개 동일 표본으로 GNINA 설정·CPU 동시 작업 수를 비교. GNINA 중간 설정 10개 작업 기준 약 29일 단순 환산. 전체 후보 도킹은 아직 실행하지 않음 | `03_screening_library/output/full_catalog_docking_benchmark_summary.json` |
-| DPP-4 예측 모델·물성·ADMET 평가 | 전체 후보에 쓸 모델 및 최종 필터 미확정. DPP-4 전체 활성 자료 기반 QSAR 검증 필요 | 다음 단계에서 자료·모델 검증 |
-| 최종 후보 선정 | 아직 선정하지 않음 | 파일럿의 양성 대조군은 신규 후보가 아님 |
+| 전체 스크리닝 처리량 점검 | 파일럿 기준 전체 도킹은 약 29일로 단순 추산. 이후 전체 QSAR 점수와 136,935개 우선순위군을 만들고 GNINA 도킹 완료 | `03_screening_library/METADATA.md` |
+| DPP-4 QSAR | 물리화학 필터 통과 후보 1,813,583개 전체 예측 완료. pChEMBL 예측값 ≥7은 계산 자원 배분용 우선순위 기준 | `03_screening_library/output/chembl37_full_catalog_dpp4_qsar_scored.csv.gz` |
+| GNINA·ADMET | 우선순위군 도킹 136,882개 점수 완료, ADMET 136,935개 예측 완료. 3D 미복구 53개 별도 기록 | 통합 결과 및 실행 요약은 `03_screening_library/output/` |
+| 저점수 구간 확장 | 6–7, 5–6, 5 미만 각 300개 패널 구성. 3D 준비 897/900 완료; 추가 GNINA 실행 중 | `03_screening_library/output/chembl37_dpp4_low_qsar_expansion_panel_summary.json` |
+| 최종 후보 선정 | 아직 미확정. 통합 점수표 상위 물질은 검토 대상이며 최종 후보가 아님 | 낮은 QSAR 점수 패널 결과까지 비교한 뒤 선정 |
 
 ## 파일럿 결과를 해석할 때 주의할 점
 
@@ -30,7 +32,7 @@
 - 전체 ChEMBL 37 구조 자료 중 SMILES가 있는 2,897,819개를 읽고 구조·물성 기준을 적용해 1,813,583개 후보를 만들었습니다. 전체 자료를 무작위 표본 6,000개로 제한하지 않았습니다.
 - 기존 1,000개 구조 목록은 초기 파일럿용 부분집합이며 전체 후보 풀을 대표하지 않습니다. 이전 목록은 일부 반응성 작용기를 제외했지만, DPP-4 억제제에 알려진 니트릴 계열까지 제외하는 문제가 있어 전체 목록 기준에서는 작용기를 제거하지 않고 표지만 남겼습니다.
 - 전체 후보에서 뽑은 동일한 100개로 설정을 비교했습니다. 10개 작업 병렬 GNINA 중간 설정은 약 137초였고, 이 속도로 전체 후보를 환산하면 약 29일 연속 실행입니다. 이는 짧은 표본의 단순 외삽이며 보장 시간이 아닙니다.
-- 현재까지 전체 후보 GNINA 계산, ADMET 예측, 최종 후보 선별은 하지 않았습니다. 먼저 DPP-4 표적 활성 자료로 빠른 QSAR 모델의 일반화 성능을 확인한 뒤, 후속 GNINA 실행 범위를 정합니다.
+- 전체 후보에는 빠른 QSAR 점수를 계산했고, 계산량이 큰 GNINA는 예측 pChEMBL ≥7인 우선순위군에 수행했습니다. 낮은 점수는 비활성 판정이 아닙니다. 현재 낮은 점수 세 구간에서 구조 다양성을 고려한 추가 패널 GNINA를 실행 중이며, 최종 후보는 아직 확정하지 않았습니다.
 
 ## 폴더 구성
 
@@ -39,7 +41,7 @@ experiment/
   structures/                 # 선정 및 비교 대상 단백질 구조
   01_structure_validation/    # 수용체·기준 리간드 준비와 재도킹 점검
   02_chembl_pilot/            # ChEMBL 자료, 24개 파일럿 입력·도킹 결과
-  03_screening_library/       # ChEMBL에서 선정한 1,000개 스크리닝 입력 목록
+  03_screening_library/       # 전체 후보 필터링, QSAR, GNINA, ADMET 및 확장 패널
 ```
 
 ## DPP-4 QSAR 학습자료 준비 (2026-12)
@@ -115,4 +117,14 @@ GNINA 설정은 `exhaustiveness=4`, `num_modes=3`, `CNN rescore`, 10개 병렬 �
 - 실행·점수 요약: 같은 폴더의 gnina_run_summary.json, gnina_score_summary.json
 - 복구 분자 점수표: experiment/03_screening_library/output/dpp4_gnina_queue/qsar_ge7_recovered/gnina_compound_scores.csv
 
-GNINA CNN_VS는 모델 예측 점수이며, 실험적으로 측정한 결합력이 아닙니다. 다음은 GNINA·QSAR·물성을 합쳐 후보를 비교하고 ADMET-AI 예측을 진행하는 단계입니다.
+GNINA CNN_VS는 모델 예측 점수이며, 실험적으로 측정한 결합력이 아닙니다. 우선순위군 ADMET-AI 계산과 QSAR·GNINA·ADMET 통합 비교도 완료했습니다. 통합표의 상위 물질은 검토 대상이며 최종 후보는 아닙니다. 낮은 QSAR 점수 추가 패널 도킹을 마친 뒤 결과를 비교합니다.
+
+## ADMET-AI 및 통합 결과
+
+ADMET-AI 2.0.1(Chemprop 2.3.1, CPU)을 우선순위군 136,935개에 실행했습니다. 고유 구조 136,934개를 예측하고 중복 구조 결과를 모든 ChEMBL ID에 연결해 누락 없이 마쳤습니다(약 47분 25초). 52개 물성·ADMET 출력은 모델 예측이며 실험 또는 임상 안전성 결과가 아닙니다. 독성 분류 점수 0.8 이상은 경고 검토 표식으로만 쓰며, 자동 탈락 기준으로 쓰지 않습니다.
+
+- QSAR·GNINA·ADMET 통합표: `03_screening_library/output/dpp4_integrated_priority_results.csv.gz`
+- GNINA 점수 상위 100개 검토표: `03_screening_library/output/dpp4_top100_gnina_review.csv`
+- 통합 요약: `03_screening_library/output/dpp4_integrated_screening_summary.json`
+- 통합 그림: `03_screening_library/output/figures/dpp4_integrated_priority_results.png`
+- 재현 스크립트: `03_screening_library/integrate_dpp4_screening_results.py`

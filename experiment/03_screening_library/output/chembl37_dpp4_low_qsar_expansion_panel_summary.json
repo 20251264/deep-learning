@@ -1,0 +1,31 @@
+{
+  "selection_rule": "300 per each of three QSAR score bands; allocated evenly across within-band score quartiles; one per Murcko scaffold where available, then deterministic fill",
+  "seed": 20261219,
+  "panel_size": 900,
+  "input_candidate_count": 1813583,
+  "bands": {
+    "near_threshold_6_to_7": {
+      "selected": 300,
+      "source_candidates": 1072686,
+      "unique_scaffolds_in_panel": 299,
+      "score_min": 6.0005,
+      "score_max": 6.9817
+    },
+    "moderate_5_to_6": {
+      "selected": 300,
+      "source_candidates": 584295,
+      "unique_scaffolds_in_panel": 284,
+      "score_min": 5.0045,
+      "score_max": 5.9994
+    },
+    "lower_than_5": {
+      "selected": 300,
+      "source_candidates": 19667,
+      "unique_scaffolds_in_panel": 258,
+      "score_min": 4.4293,
+      "score_max": 4.9999
+    }
+  },
+  "interpretation": "Exploratory, scaffold-diverse GNINA panel. It is not a representative random estimate of all lower-scoring compounds and does not establish that omitted compounds are inactive.",
+  "output": "experiment\\03_screening_library\\output\\chembl37_dpp4_low_qsar_expansion_panel.csv.gz"
+}

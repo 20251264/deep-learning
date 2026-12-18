@@ -4,3 +4,8 @@ experiment/03_screening_library/output/dpp4_gnina_queue/**/*.log
 experiment/03_screening_library/output/dpp4_gnina_queue/**/gnina_console*.txt
 experiment/03_screening_library/output/dpp4_gnina_queue/qsar_ge7_full/gnina_progress.json
 experiment/03_screening_library/output/dpp4_gnina_queue/qsar_ge7_pilot/
+experiment/03_screening_library/output/admet_chunks/
+experiment/03_screening_library/output/dpp4_gnina_queue/**/gnina_progress.json
+experiment/03_screening_library/output/admet_script_pilot/
+experiment/03_screening_library/output/admet_*pilot*.csv
+experiment/03_screening_library/output/dpp4_gnina_queue/qsar_ge7_full_retry/obabel_pilot/

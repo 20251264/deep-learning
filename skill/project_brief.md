@@ -156,7 +156,16 @@
 - 3D 실패 68개를 재시도해 15개를 복구했습니다. 별도 도킹에서 45개 자세를 얻었습니다. 53개는 구조 준비 실패로 도킹에서 제외했고, 비활성으로 해석하지 않습니다.
 - GNINA 점수는 모델 예측값이며 실험 결합력이 아닙니다. 전체 점수표 및 요약은 `experiment/03_screening_library/output/dpp4_gnina_queue/qsar_ge7_full/`, 복구 분자 결과는 `experiment/03_screening_library/output/dpp4_gnina_queue/qsar_ge7_recovered/`, 재시도 내역은 `experiment/03_screening_library/output/dpp4_gnina_queue/qsar_ge7_full_retry/`에 있습니다.
 
-## 14. ADMET 후속 평가 계획
+## 14. ADMET-AI 및 우선순위군 통합 결과
 
-- 도킹과 QSAR 우선순위군 결과를 합친 뒤 ADMET-AI 2.0.1(Chemprop v2)로 흡수·대사·독성 등을 평가할 계획입니다. 출력은 예측 결과로 해석하고 임상 안전성이나 효능으로 단정하지 않습니다.
-- 입력 범위, 사전 판정 원칙, 저장 규칙은 `experiment/03_screening_library/ADMET_SCREENING_PROTOCOL.md`에, 보고서용 그림 계획은 `experiment/03_screening_library/REPORT_VISUALIZATION_PLAN.md`에 기록했습니다.
+- ADMET-AI 2.0.1(Chemprop 2.3.1)을 CPU에서 실행해 우선순위군 136,935개를 모두 예측했습니다. 고유 구조는 136,934개이며, 중복 구조 결과를 ChEMBL ID에 연결해 누락은 0개입니다. 실행 시간은 약 47분 25초입니다.
+- QSAR·GNINA·ADMET 결과를 `molecule_chembl_id`로 병합했습니다. 통합표에는 136,935개가 있고, GNINA 점수는 136,882개에 연결됐습니다. 53개는 3D 구조 미복구로 점수가 없으며 활성/비활성 판정이 아닙니다.
+- ADMET 분류 점수 0.8 이상은 검토 표식으로만 사용합니다. 이는 확률 보정이나 임상 안전 기준이 아니며, 이를 근거로 자동 탈락시키지 않습니다.
+- 통합 결과: `experiment/03_screening_library/output/dpp4_integrated_priority_results.csv.gz`; GNINA 상위 100 검토표: `experiment/03_screening_library/output/dpp4_top100_gnina_review.csv`; 요약 그림: `experiment/03_screening_library/output/figures/dpp4_integrated_priority_results.png`.
+- 입력 범위·판정 원칙·저장 규칙은 `experiment/03_screening_library/ADMET_SCREENING_PROTOCOL.md`에 기록했습니다.
+
+## 15. QSAR 저점수 확장 탐색
+
+- 예측 pChEMBL 7 미만을 비활성으로 간주하지 않습니다. 이를 확인하기 위해 6–7, 5–6, 5 미만 구간에서 각각 300개씩, 총 900개를 구조 다양성 및 점수 사분위 기준으로 선정했습니다. 재현 난수 시드는 `20261219`입니다.
+- 3D 생성은 897개 성공, 3개 실패입니다. 성공한 897개에는 기존과 같은 GNINA 설정을 적용해 추가 도킹 중입니다. 완료 후 구간별 도킹 분포를 통합 결과와 비교합니다.
+- 이 900개 패널은 탐색용 표본이며 저점수 후보 전체를 대표하지 않습니다. 표본에서 발견한 결과를 나머지 1,676,648개로 일반화하지 않습니다. 패널 입력·선정 기준·실행 요약은 `experiment/03_screening_library/output/chembl37_dpp4_low_qsar_expansion_panel.csv.gz` 및 같은 폴더의 요약 JSON에 있습니다.

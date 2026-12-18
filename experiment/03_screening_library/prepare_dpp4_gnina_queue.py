@@ -54,15 +54,22 @@ def main() -> None:
     parser.add_argument("--limit", type=int, default=100)
     parser.add_argument("--chunk-size", type=int, default=1000)
     parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--queue-path", type=Path, default=QUEUE, help="Optional CSV/CSV.GZ queue; defaults to the pChEMBL >= 7 queue")
     args = parser.parse_args()
-    queue_summary = json.loads((BASE / "output" / "chembl37_dpp4_qsar_priority_queue_summary.json").read_text(encoding="utf-8"))
-    effective_limit = min(args.limit, queue_summary["selected_for_next_stage"]) if args.limit > 0 else queue_summary["selected_for_next_stage"]
+    queue_path = args.queue_path.resolve()
+    if queue_path == QUEUE.resolve():
+        queue_summary = json.loads((BASE / "output" / "chembl37_dpp4_qsar_priority_queue_summary.json").read_text(encoding="utf-8"))
+        queue_size = queue_summary["selected_for_next_stage"]
+    else:
+        import pandas as pd
+        queue_size = len(pd.read_csv(queue_path, usecols=["molecule_chembl_id"]))
+    effective_limit = min(args.limit, queue_size) if args.limit > 0 else queue_size
     out_dir = BASE / "output" / "dpp4_gnina_queue" / args.run_id
     out_dir.mkdir(parents=True, exist_ok=True)
     manifest_path = out_dir / "preparation_manifest.json"
     start_time = time.time()
     manifest = {
-        "source_queue": str(QUEUE.relative_to(ROOT)),
+        "source_queue": str(queue_path.relative_to(ROOT)) if queue_path.is_relative_to(ROOT) else str(queue_path),
         "run_id": args.run_id,
         "seed": SEED,
         "requested_limit": effective_limit,
@@ -78,7 +85,7 @@ def main() -> None:
     }
 
     with concurrent.futures.ProcessPoolExecutor(max_workers=args.workers) as pool, gzip.open(
-        QUEUE, "rt", encoding="utf-8", newline=""
+        queue_path, "rt", encoding="utf-8", newline=""
     ) as handle:
         rows = iter(csv.DictReader(handle))
         offset = 0

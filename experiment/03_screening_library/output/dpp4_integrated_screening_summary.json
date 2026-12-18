@@ -1,0 +1,31 @@
+{
+  "status": "complete",
+  "scope": "QSAR pChEMBL >= 7 priority queue",
+  "queue_ids": 136935,
+  "admet_ids": 136935,
+  "admet_missing_ids_after_merge": 0,
+  "gnina_scored_ids_including_recovered": 136882,
+  "gnina_missing_ids": 53,
+  "gnina_poses": 410646,
+  "ids_with_any_high_admet_review_score_ge_0_8": 113495,
+  "ids_with_any_structural_alert": 31124,
+  "gnina_cnn_vs_quantiles_scored": {
+    "0.05": 2.0411401868050003,
+    "0.25": 3.15752661225,
+    "0.5": 4.1295118332000005,
+    "0.75": 5.07480752465,
+    "0.95": 6.150444197645
+  },
+  "admet_review_score_threshold": 0.8,
+  "admet_review_columns": [
+    "AMES",
+    "Carcinogens_Lagunin",
+    "ClinTox",
+    "DILI",
+    "hERG",
+    "Skin_Reaction"
+  ],
+  "interpretation": "GNINA and ADMET outputs are model predictions. Review flags are screening aids, not validated safety or efficacy cutoffs.",
+  "integrated_file": "experiment\\03_screening_library\\output\\dpp4_integrated_priority_results.csv.gz",
+  "top_review_file": "experiment\\03_screening_library\\output\\dpp4_top100_gnina_review.csv"
+}

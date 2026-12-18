@@ -218,3 +218,19 @@ CNN_VS를 자세 간 우선순위 점수로 사용했습니다. 이는 모델 �
 - 재현 스크립트: run_dpp4_gnina_queue.py, summarize_dpp4_gnina_queue.py, retry_failed_dpp4_3d.py
 
 청크별 원시 SDF와 로그는 용량이 커 Git에 넣지 않습니다. 통합 점수표와 실행 요약은 이 폴더에 보존합니다.
+
+## ADMET 통합 결과와 저점수 확장 패널
+
+ADMET-AI 2.0.1로 QSAR 우선순위군 136,935개를 CPU에서 계산했습니다. 동일 SMILES 1건은 구조별 1회 예측 후 ID에 연결했으며, 예측 누락과 실행 오류는 없었습니다. 실행 시간은 2,844.65초(약 47분 25초)이고, 모델·물성 출력은 52개입니다. 모든 값은 모델 예측입니다.
+
+QSAR·GNINA·ADMET을 ChEMBL ID 기준으로 병합했습니다. ADMET은 136,935개 모두 연결됐고, GNINA는 136,882개에 점수가 있습니다. 미복구 3D 구조 53개는 누락/실패 상태로 남겼으며 비활성으로 처리하지 않았습니다. 여섯 ADMET 분류 점수(AMES, Carcinogens, ClinTox, DILI, hERG, Skin Reaction) 중 하나 이상이 0.8 이상인 후보가 113,495개였지만, 이는 검토 표식일 뿐 검증된 안전 기준이나 자동 제외 조건이 아닙니다.
+
+- 통합 전체표: `output/dpp4_integrated_priority_results.csv.gz`
+- GNINA 점수 상위 100개 검토표(최종 후보 확정 아님): `output/dpp4_top100_gnina_review.csv`
+- 실행 요약: `output/dpp4_integrated_screening_summary.json`
+- 결과 그림: `output/figures/dpp4_integrated_priority_results.png`
+- 재현 스크립트: `integrate_dpp4_screening_results.py`
+
+QSAR 기준 미만에서 놓칠 후보가 있는지 확인하기 위해 900개 탐색 패널을 별도로 선정했습니다. pChEMBL 6–7, 5–6, 5 미만에서 각각 300개를 뽑고, 각 구간의 예측 점수 사분위에 나누어 배정했습니다. 표본 안에서는 Murcko 골격이 겹치지 않도록 우선 선정하고, 고정 난수 시드 `20261219`를 사용했습니다. 각 구간 원래 후보는 각각 1,072,686개, 584,295개, 19,667개입니다. 이 패널은 전체 저점수 후보를 대표하는 표본이 아니며, 탈락 후보의 활성을 추정하지 않습니다.
+
+패널의 3D 구조 897개가 생성됐고 3개는 실패로 기록했습니다. 동일 GNINA 설정의 추가 도킹을 실행 중이며, 완료 후 성공·실패 수와 결과를 이 절에 갱신합니다. 재현 스크립트: `select_dpp4_low_qsar_expansion_panel.py`, `prepare_dpp4_gnina_queue.py`, `run_dpp4_gnina_queue.py`, `summarize_dpp4_gnina_queue.py`.
