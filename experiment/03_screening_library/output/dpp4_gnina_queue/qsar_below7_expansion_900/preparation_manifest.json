@@ -1,0 +1,75 @@
+{
+  "source_queue": "experiment\\03_screening_library\\output\\chembl37_dpp4_low_qsar_expansion_panel.csv.gz",
+  "run_id": "qsar_below7_expansion_900",
+  "seed": 20261216,
+  "requested_limit": 900,
+  "chunk_size": 100,
+  "workers": 8,
+  "method": "RDKit ETKDGv3, maxIterations=1000; MMFF optimization up to 200 iterations when parameters are available",
+  "chunks": [
+    {
+      "file": "ligands_00001.sdf",
+      "input_count": 100,
+      "prepared_count": 100
+    },
+    {
+      "file": "ligands_00002.sdf",
+      "input_count": 100,
+      "prepared_count": 100
+    },
+    {
+      "file": "ligands_00003.sdf",
+      "input_count": 100,
+      "prepared_count": 100
+    },
+    {
+      "file": "ligands_00004.sdf",
+      "input_count": 100,
+      "prepared_count": 100
+    },
+    {
+      "file": "ligands_00005.sdf",
+      "input_count": 100,
+      "prepared_count": 100
+    },
+    {
+      "file": "ligands_00006.sdf",
+      "input_count": 100,
+      "prepared_count": 100
+    },
+    {
+      "file": "ligands_00007.sdf",
+      "input_count": 100,
+      "prepared_count": 100
+    },
+    {
+      "file": "ligands_00008.sdf",
+      "input_count": 100,
+      "prepared_count": 99
+    },
+    {
+      "file": "ligands_00009.sdf",
+      "input_count": 100,
+      "prepared_count": 98
+    }
+  ],
+  "embedding_failures": [
+    {
+      "queue_index": 782,
+      "molecule_chembl_id": "CHEMBL3779997"
+    },
+    {
+      "queue_index": 847,
+      "molecule_chembl_id": "CHEMBL2402441"
+    },
+    {
+      "queue_index": 851,
+      "molecule_chembl_id": "CHEMBL2368342"
+    }
+  ],
+  "mmff_optimized_count": 897,
+  "mmff_parameters_unavailable_count": 0,
+  "prepared_count": 897,
+  "status": "completed",
+  "elapsed_seconds": 14.19
+}
