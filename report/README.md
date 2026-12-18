@@ -1,29 +1,24 @@
 # 보고서
 
-DPP-4 가상 스크리닝 프로젝트의 보고서를 저장하는 폴더입니다.
+DPP-4 가상 스크리닝 프로젝트의 중간·최종 보고서를 저장합니다.
 
 ## 현재 상태
 
-**진행 보고서(중간)가 생성되어 있습니다:** `DPP-4_가상스크리닝_진행보고서_2026-12-16.docx`
+`DPP-4_가상스크리닝_진행보고서_2026-12-16.docx`는 당시 진행 상황을 기록한 **구버전 중간 보고서**입니다. GNINA 전체 큐가 진행 중이라고 적혀 있어 현재 결과를 나타내지 않습니다. 최신 결과를 반영한 보고서를 Solar Mini 4.5로 다시 작성해야 합니다.
 
-최종 후보 선정, ADMET/물성 최종 필터, 실험적 검증은 아직 끝나지 않았으므로 이 보고서는 중간 보고서입니다. 전체 GNINA 점수 취합과 최종 순위는 진행 중입니다.
-
-## 저장할 것
-
-- 중간 진행 보고서 **DOCX 또는 PDF** 파일
-- 이후 최종 보고서 **DOCX 또는 PDF** 파일 (최종 후보/순위 확정 후)
+재작성할 때 사용할 프롬프트는 [`SOLAR_REPORT_REFRESH_PROMPT.md`](SOLAR_REPORT_REFRESH_PROMPT.md)입니다. 새 DOCX/PDF를 검토하기 전까지 기존 파일은 이력 보존용으로 둡니다.
 
 ## 보고서 조건
 
 - 최대 **20페이지**
 - 본문 글자 크기 **11pt 고정**
-- 보고서 작성 모델은 **Solar Mini 4.5 (`upstage/solar-mini-4-5`, variant `max` / `reasoningEffort: max`)** 로 고정
-- 작성 전 `/api/model/default`와 `/api/session/{sessionID}/context/usage`로 모델/variant/컨텍스트/컴팩션 상태를 확인하고, 실제 값을 보고서에 기록
-- 결과와 예측을 구분하고, 실제로 수행한 계산만 보고
+- 실제 작성 모델을 보고서에 명시 (프로젝트 지침상 Solar Mini 4.5 `upstage/solar-mini-4-5`, variant `max`)
+- 글은 압축하고 단계별 결과는 요약 표와 핵심 그림으로 표현
+- 계산 예측과 실험 사실을 구분
 
-## 재현 방법
+## 재작성
 
-1. `/report` 커맨드 또는 `opencode run --model upstage/solar-mini-4-5#max ...`로 실행합니다.
-2. `../skill/project_brief.md`와 `../experiment/`의 실제 결과를 준비합니다.
-3. `../skill/report_instructions.md`의 지침에 따라 보고서를 작성합니다.
-4. 문체나 구성을 바꾸고 싶으면 보고서를 직접 고치지 말고 **지침을 수정한 뒤 다시 생성**합니다.
+1. OpenCode에서 `SOLAR_REPORT_REFRESH_PROMPT.md`의 내용을 실행합니다.
+2. Solar가 `../skill/project_brief.md`, `../skill/report_instructions.md`, 지정된 산출물과 관련 `METADATA.md`를 읽게 합니다.
+3. 새 보고서를 이 폴더에 새 이름으로 저장합니다. 기존 DOCX를 덮어쓰지 않습니다.
+4. 페이지 수와 본문 11pt를 확인하고, 사용 모델 및 작성 환경 정보를 실제 조회값으로 기록합니다.
