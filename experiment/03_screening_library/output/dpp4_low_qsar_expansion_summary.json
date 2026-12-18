@@ -3,6 +3,13 @@
   "panel_size": 900,
   "gnina_scored_ids": 897,
   "gnina_missing_ids": 3,
+  "3d_retry_recovered": 0,
+  "3d_retry_unresolved": 3,
+  "3d_retry_unresolved_ids": [
+    "CHEMBL3779997",
+    "CHEMBL2402441",
+    "CHEMBL2368342"
+  ],
   "admet_scored_ids": 900,
   "admet_missing_ids": 0,
   "priority_group_gnina_p95_reference": 6.150444197645,

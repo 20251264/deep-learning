@@ -20,6 +20,8 @@ RUN_DIR = OUT / "dpp4_gnina_queue" / RUN_ID
 def main() -> None:
     panel = pd.read_csv(OUT / "chembl37_dpp4_low_qsar_expansion_panel.csv.gz")
     gnina = pd.read_csv(RUN_DIR / "gnina_compound_scores.csv")
+    retry_summary_path = OUT / "dpp4_gnina_queue" / f"{RUN_ID}_retry" / "retry_summary.json"
+    retry_summary = json.loads(retry_summary_path.read_text(encoding="utf-8")) if retry_summary_path.exists() else None
     admet_path = OUT / "admet_low_score_panel" / "admet_ai_predictions.csv.gz"
     admet = pd.read_csv(admet_path)
     result = panel.merge(gnina.drop(columns=["canonical_smiles", "predicted_pchembl_dpp4_qsar"], errors="ignore"),
@@ -52,6 +54,9 @@ def main() -> None:
         "panel_size": int(len(result)),
         "gnina_scored_ids": int(result.best_CNN_VS.notna().sum()),
         "gnina_missing_ids": int(result.best_CNN_VS.isna().sum()),
+        "3d_retry_recovered": retry_summary["recovered"] if retry_summary else 0,
+        "3d_retry_unresolved": retry_summary["unresolved"] if retry_summary else int(result.best_CNN_VS.isna().sum()),
+        "3d_retry_unresolved_ids": retry_summary["unresolved_ids"] if retry_summary else [],
         "admet_scored_ids": int(result.Solubility_AqSolDB.notna().sum()),
         "admet_missing_ids": int(result.Solubility_AqSolDB.isna().sum()),
         "priority_group_gnina_p95_reference": threshold95,

@@ -1,0 +1,20 @@
+{
+  "source_run_id": "qsar_below7_expansion_900",
+  "source_queue": "experiment\\03_screening_library\\output\\chembl37_dpp4_low_qsar_expansion_panel.csv.gz",
+  "retry_run_id": "qsar_below7_expansion_900_retry",
+  "original_embedding_failures": 3,
+  "retry_method": "Two new ETKDGv3 seeds at maxIterations=1000, followed by one random-coordinate ETKDGv3 attempt at maxIterations=2000; input graph and stereochemistry preserved.",
+  "recovered": 0,
+  "unresolved": 3,
+  "unresolved_ids": [
+    "CHEMBL3779997",
+    "CHEMBL2402441",
+    "CHEMBL2368342"
+  ],
+  "recorded_embedding_attempt_seconds": 105.39,
+  "initial_pilot_recovery_timing_available": false,
+  "recovered_sdf": "experiment\\03_screening_library\\output\\dpp4_gnina_queue\\qsar_below7_expansion_900_retry\\recovered_retry_ligands.sdf",
+  "retry_results_csv": "experiment\\03_screening_library\\output\\dpp4_gnina_queue\\qsar_below7_expansion_900_retry\\retry_results.csv",
+  "retry_progress_json": "experiment\\03_screening_library\\output\\dpp4_gnina_queue\\qsar_below7_expansion_900_retry\\retry_progress.json",
+  "unresolved_are_technical_preparation_failures_not_inactive_compounds": true
+}

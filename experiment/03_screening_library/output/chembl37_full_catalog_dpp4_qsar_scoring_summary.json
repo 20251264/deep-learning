@@ -28,5 +28,6 @@
     "8.0": 89
   },
   "scored_candidates_csv_gz": "experiment\\03_screening_library\\output\\chembl37_full_catalog_dpp4_qsar_scored.csv.gz",
-  "interpretation": "Predictions are model-based prioritization scores, not measured activity. Scaffold CV is internal and does not establish performance on this large, potentially out-of-domain library; threshold counts are not hit counts."
+  "interpretation": "Predictions are model-based prioritization scores, not measured activity. Scaffold CV is internal and does not establish performance on this large, potentially out-of-domain library; threshold counts are not hit counts.",
+  "score_serialization_decimal_places": 4
 }

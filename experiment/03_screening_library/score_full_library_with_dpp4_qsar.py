@@ -21,6 +21,7 @@ CANDIDATES = BASE / "output" / "chembl37_full_catalog_prefiltered_candidates.csv
 OUT = BASE / "output"
 SEED = 20261216
 BATCH_SIZE = 5000
+SCORE_DECIMALS = 4
 
 
 def main() -> None:
@@ -62,7 +63,7 @@ def main() -> None:
             predictions = model.predict(X).astype(np.float32)
             score_chunks.append(predictions)
             for row, prediction in zip(batch_rows, predictions):
-                row["predicted_pchembl_dpp4_qsar"] = f"{prediction:.4f}"
+                row["predicted_pchembl_dpp4_qsar"] = f"{prediction:.{SCORE_DECIMALS}f}"
                 writer.writerow(row)
             total += len(batch_rows)
             batch_rows.clear()
@@ -89,6 +90,7 @@ def main() -> None:
         "model": "RandomForestRegressor, 500 trees; Morgan radius=2, 2048 bits",
         "training_compounds": int(len(train_y)),
         "scoring_seed": SEED,
+        "score_serialization_decimal_places": SCORE_DECIMALS,
         "candidate_rows_scored": int(total),
         "invalid_smiles_skipped": int(invalid),
         "prediction_min_max": [float(scores.min()), float(scores.max())] if len(scores) else [],

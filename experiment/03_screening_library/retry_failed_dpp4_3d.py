@@ -17,8 +17,6 @@ rdBase.DisableLog("rdApp.warning")
 rdBase.DisableLog("rdApp.error")
 ROOT = Path(__file__).resolve().parents[2]
 BASE = ROOT / "experiment" / "03_screening_library"
-RUN_DIR = BASE / "output" / "dpp4_gnina_queue" / "qsar_ge7_full"
-OUT = BASE / "output" / "dpp4_gnina_queue" / "qsar_ge7_full_retry"
 QUEUE = BASE / "output" / "chembl37_dpp4_qsar_predicted_ge7_priority_queue.csv.gz"
 SEED = 20261216
 
@@ -29,9 +27,9 @@ def atomic_json(path: Path, data: dict) -> None:
     temp.replace(path)
 
 
-def load_queue_rows(wanted: set[str]) -> dict[str, dict[str, str]]:
+def load_queue_rows(wanted: set[str], queue_path: Path) -> dict[str, dict[str, str]]:
     found = {}
-    with gzip.open(QUEUE, "rt", encoding="utf-8", newline="") as handle:
+    with gzip.open(queue_path, "rt", encoding="utf-8", newline="") as handle:
         for row in csv.DictReader(handle):
             chembl_id = row["molecule_chembl_id"]
             if chembl_id in wanted:
@@ -104,22 +102,33 @@ def write_single_molecule(path: Path, mol: Chem.Mol) -> None:
 
 
 def main() -> None:
-    OUT.mkdir(parents=True, exist_ok=True)
-    recovered_dir = OUT / "recovered_ligands"
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--run-id", default="qsar_ge7_full", help="GNINA preparation run containing embedding_failures")
+    parser.add_argument("--retry-run-id", default=None, help="Output retry folder; defaults to the historical GNINA retry folder for qsar_ge7_full")
+    parser.add_argument("--queue-path", type=Path, default=QUEUE, help="CSV.GZ queue used to map failed IDs to structures")
+    args = parser.parse_args()
+    run_dir = BASE / "output" / "dpp4_gnina_queue" / args.run_id
+    retry_id = args.retry_run_id or ("qsar_ge7_full_retry" if args.run_id == "qsar_ge7_full" else f"{args.run_id}_retry")
+    out_dir = BASE / "output" / "dpp4_gnina_queue" / retry_id
+    queue_path = args.queue_path.resolve()
+    out_dir.mkdir(parents=True, exist_ok=True)
+    recovered_dir = out_dir / "recovered_ligands"
     recovered_dir.mkdir(exist_ok=True)
-    source = json.loads((RUN_DIR / "preparation_manifest.json").read_text(encoding="utf-8"))
+    source = json.loads((run_dir / "preparation_manifest.json").read_text(encoding="utf-8"))
     failures = source["embedding_failures"]
     wanted = {item["molecule_chembl_id"] for item in failures}
-    rows = load_queue_rows(wanted)
+    rows = load_queue_rows(wanted, queue_path)
     if set(rows) != wanted:
         raise RuntimeError(f"Could not map every failed ID to a queue row: {sorted(wanted-set(rows))[:5]}")
 
-    progress_path = OUT / "retry_progress.json"
+    progress_path = out_dir / "retry_progress.json"
     progress = json.loads(progress_path.read_text(encoding="utf-8")) if progress_path.exists() else {"records": {}}
     records = progress["records"]
 
     # Preserve any valid molecule from the earlier interrupted pilot file.
-    old_sdf = OUT / "recovered_retry_ligands.sdf"
+    old_sdf = out_dir / "recovered_retry_ligands.sdf"
     if old_sdf.exists():
         for mol in Chem.SDMolSupplier(str(old_sdf), removeHs=False, sanitize=False):
             if mol and mol.HasProp("molecule_chembl_id"):
@@ -169,7 +178,7 @@ def main() -> None:
         record["molecule_chembl_id"] for record in ordered
         if record["status"].startswith("recovered")
     ]
-    combined_sdf = OUT / "recovered_retry_ligands.sdf"
+    combined_sdf = out_dir / "recovered_retry_ligands.sdf"
     writer = Chem.SDWriter(str(combined_sdf))
     for chembl_id in recovered_ids:
         mol = next(
@@ -180,7 +189,7 @@ def main() -> None:
             writer.write(mol)
     writer.close()
 
-    results_csv = OUT / "retry_results.csv"
+    results_csv = out_dir / "retry_results.csv"
     with results_csv.open("w", encoding="utf-8", newline="") as handle:
         fields = ["queue_index", "molecule_chembl_id", "predicted_pchembl_dpp4_qsar", "canonical_smiles", "status", "successful_attempt", "attempts"]
         table = csv.DictWriter(handle, fieldnames=fields)
@@ -192,6 +201,9 @@ def main() -> None:
             })
 
     summary = {
+        "source_run_id": args.run_id,
+        "source_queue": str(queue_path.relative_to(ROOT)) if queue_path.is_relative_to(ROOT) else str(queue_path),
+        "retry_run_id": retry_id,
         "original_embedding_failures": len(failures),
         "retry_method": "Two new ETKDGv3 seeds at maxIterations=1000, followed by one random-coordinate ETKDGv3 attempt at maxIterations=2000; input graph and stereochemistry preserved.",
         "recovered": len(recovered_ids),
@@ -210,7 +222,7 @@ def main() -> None:
     }
     progress.update({"status": "completed", "summary": summary, "updated_at_epoch": time.time()})
     atomic_json(progress_path, progress)
-    (OUT / "retry_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    (out_dir / "retry_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(json.dumps(summary, indent=2))
 
 

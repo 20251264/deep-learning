@@ -50,9 +50,14 @@ def main() -> None:
             row["priority_rank"] = rank
             writer.writerow(row)
 
+    full_precision_ge7 = scoring_summary["counts_at_predicted_pchembl_thresholds"]["7.0"]
     summary = {
-        "selection_rule": "include all filtered ChEMBL candidates with model-predicted median pChEMBL >= 7.0",
+        "selection_rule": "include all filtered ChEMBL candidates whose saved four-decimal QSAR score is >= 7.0",
         "interpretation_of_cutoff": "Predicted pChEMBL 7 corresponds approximately to IC50 100 nM; this is a prioritization threshold, not experimental confirmation.",
+        "score_storage_precision_decimal_places": 4,
+        "full_precision_model_count_ge7_before_score_serialization": full_precision_ge7,
+        "rounded_boundary_inclusions_count": len(selected) - full_precision_ge7,
+        "rounding_note": "The scorer summary counts float32 predictions before CSV rounding. Queue selection uses the saved four-decimal values, so values just below 7.0 can round to 7.0000 and enter the calculation queue. They are a small over-inclusion, not omitted high-scoring compounds.",
         "input_candidates_scored": scoring_summary["candidate_rows_scored"],
         "selected_for_next_stage": len(selected),
         "fraction_selected": len(selected) / scoring_summary["candidate_rows_scored"],

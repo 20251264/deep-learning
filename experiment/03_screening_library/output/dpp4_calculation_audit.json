@@ -1,0 +1,139 @@
+{
+  "status": "complete_with_documented_technical_structure_failures",
+  "qsar_full_library": {
+    "source_rows": 1813583,
+    "scored_rows": 1813583,
+    "unique_source_ids": 1813583,
+    "unique_scored_ids": 1813583,
+    "missing_ids": 0,
+    "extra_ids": 0,
+    "missing_scores": 0,
+    "threshold_counts_full_precision_vs_saved_rounded": {
+      "5.0": {
+        "full_precision_before_serialization": 1793901,
+        "saved_four_decimal_score": 1793916,
+        "rounded_boundary_overinclusion": 15
+      },
+      "5.5": {
+        "full_precision_before_serialization": 1629075,
+        "saved_four_decimal_score": 1629095,
+        "rounded_boundary_overinclusion": 20
+      },
+      "6.0": {
+        "full_precision_before_serialization": 1209561,
+        "saved_four_decimal_score": 1209621,
+        "rounded_boundary_overinclusion": 60
+      },
+      "6.5": {
+        "full_precision_before_serialization": 617590,
+        "saved_four_decimal_score": 617642,
+        "rounded_boundary_overinclusion": 52
+      },
+      "7.0": {
+        "full_precision_before_serialization": 136901,
+        "saved_four_decimal_score": 136935,
+        "rounded_boundary_overinclusion": 34
+      },
+      "8.0": {
+        "full_precision_before_serialization": 89,
+        "saved_four_decimal_score": 89,
+        "rounded_boundary_overinclusion": 0
+      }
+    },
+    "strict_full_precision_ge7_count_from_run_summary": 136901,
+    "rounded_saved_score_priority_queue_count": 136935,
+    "rounding_boundary_extra_count": 34,
+    "score_storage_precision": "four decimal places; queue selection used the saved rounded value >= 7.0",
+    "interpretation": "The 34-row difference is a rounding-boundary inclusion, not a failed QSAR prediction. These IDs received downstream calculations in the saved priority run."
+  },
+  "priority_queue_downstream": {
+    "queue_ids": 136935,
+    "queue_duplicate_ids": 0,
+    "gnina_scored_ids_including_recovered": 136882,
+    "gnina_unscored_ids": 53,
+    "unscored_ids": [
+      "CHEMBL1525580",
+      "CHEMBL1545463",
+      "CHEMBL1741691",
+      "CHEMBL1741860",
+      "CHEMBL1830380",
+      "CHEMBL2112156",
+      "CHEMBL2205095",
+      "CHEMBL2296153",
+      "CHEMBL2373578",
+      "CHEMBL3084813",
+      "CHEMBL3084826",
+      "CHEMBL3286761",
+      "CHEMBL3623118",
+      "CHEMBL3892728",
+      "CHEMBL3901688",
+      "CHEMBL3919658",
+      "CHEMBL3936022",
+      "CHEMBL3955868",
+      "CHEMBL3972756",
+      "CHEMBL4060037",
+      "CHEMBL4060591",
+      "CHEMBL4066388",
+      "CHEMBL4069276",
+      "CHEMBL4072115",
+      "CHEMBL4072998",
+      "CHEMBL4074880",
+      "CHEMBL4081942",
+      "CHEMBL4082596",
+      "CHEMBL4088803",
+      "CHEMBL4091225",
+      "CHEMBL4096500",
+      "CHEMBL4096510",
+      "CHEMBL4100608",
+      "CHEMBL4101565",
+      "CHEMBL4636647",
+      "CHEMBL4641541",
+      "CHEMBL4642640",
+      "CHEMBL466384",
+      "CHEMBL466385",
+      "CHEMBL467444",
+      "CHEMBL4747238",
+      "CHEMBL4748729",
+      "CHEMBL513530",
+      "CHEMBL5170783",
+      "CHEMBL5201216",
+      "CHEMBL5280247",
+      "CHEMBL5281049",
+      "CHEMBL5282346",
+      "CHEMBL5285935",
+      "CHEMBL5572964",
+      "CHEMBL589791",
+      "CHEMBL600231",
+      "CHEMBL603128"
+    ],
+    "unresolved_3d_retry_count": 53,
+    "all_admet_ids_present": true,
+    "admet_id_count": 136935,
+    "admet_error_rows": 0
+  },
+  "low_score_expansion": {
+    "panel_ids": 900,
+    "overlap_with_priority_queue": 0,
+    "gnina_scored_ids": 897,
+    "gnina_unscored_ids": [
+      "CHEMBL2368342",
+      "CHEMBL2402441",
+      "CHEMBL3779997"
+    ],
+    "all_admet_ids_present": true,
+    "admet_id_count": 900,
+    "retry_recovered": 0,
+    "retry_unresolved": 3,
+    "retry_unresolved_ids": [
+      "CHEMBL3779997",
+      "CHEMBL2402441",
+      "CHEMBL2368342"
+    ],
+    "interpretation": "All prepared molecules were docked and all panel IDs received ADMET; the three remaining missing GNINA scores are unresolved 3D preparation failures after retry."
+  },
+  "notes": [
+    "The 53 priority-queue 3D failures already received three structure-preserving ETKDG retry strategies; they remain technical failures, not inactive compounds.",
+    "The three low-score panel 3D failures were retried with the same three structure-preserving strategies and remained unresolved.",
+    "No QSAR, GNINA, or ADMET prediction rows are missing beyond those documented structure-preparation failures."
+  ]
+}
