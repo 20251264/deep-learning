@@ -2,12 +2,12 @@
 
 ## 목적과 현재 상태
 
-QSAR 우선순위군 136,935개에 대해 흡수·분포·대사·배설·독성 가능성을 추가로 비교한다. 이는 모델 기반 예측이며 실험 결과나 임상 안전성 판정이 아니다. 현재 GNINA 전체 도킹이 진행 중이므로, 입력과 판정 방법만 준비한다. ADMET 대량 추론은 도킹이 끝난 뒤 실행해 계산 자원 경쟁을 피한다.
+QSAR 우선순위군 136,935개에 대해 흡수·분포·대사·배설·독성 가능성을 추가로 비교한다. 이는 모델 기반 예측이며 실험 결과나 임상 안전성 판정이 아니다. GNINA 전체 도킹이 완료되어 이후 ADMET 대량 추론을 수행한다.
 
 ## 사용할 모델
 
 - 모델: **ADMET-AI v2.0.1** (Chemprop v2 기반 공개 모델)
-- 실행 방식: 로컬 Python 명령행 도구 `admet_predict`, 별도 Python 환경에서 실행
+- 실행 방식: 별도 `admet_ai` Python 환경의 재개 가능한 청크 스크립트 `run_dpp4_admet_screen.py`
 - 패키지 버전은 `admet-ai==2.0.1`로 고정하고, Python·PyTorch·운영체제·CPU/GPU 실행 조건을 결과 요약에 기록한다.
 - ADMET-AI v2는 논문/웹 서비스의 v1과 학습 모델이 다르므로, v1과 v2의 값을 같은 결과로 취급하지 않는다.
 - 한 번에 모든 예측 열을 보존하되, 보고서에는 아래 핵심 항목을 중심으로 요약한다. 실제 출력 열 이름은 설치한 버전의 결과 파일에서 확인해 열 대응표로 저장한다.
@@ -18,9 +18,11 @@ QSAR 우선순위군 136,935개에 대해 흡수·분포·대사·배설·독성
 
 - 입력: `output/chembl37_dpp4_qsar_predicted_ge7_priority_queue.csv.gz`
 - 기대 입력 수: 136,935개
+- 이 범위는 QSAR 예측 pChEMBL ≥7로 정한 1차 계산 우선순위군이다. 전체 후보 1,813,583개 중 나머지는 비활성 판정을 받은 것이 아니며, 전체 QSAR 점수 파일에 보존되어 있다.
 - 구조 식별 키: `molecule_chembl_id`; SMILES는 `canonical_smiles`
 - 큐 파일에 이미 분자량, RDKit logP, 수소결합 공여체/수용체, 원자 수, 전하, 일부 반응성 작용기 경고가 있으므로 이 항목을 다시 계산하지 않는다.
 - 처리 전후의 ID 개수와 중복, 누락, 실패 SMILES를 점검한다. 실패 행은 임의로 제거하지 않고 사유와 함께 기록한다.
+- 우선순위 큐에 동일한 표준 SMILES가 중복되는 경우 구조별로 한 번만 예측한 뒤 모든 ChEMBL ID에 결과를 다시 연결한다.
 
 ## 핵심 예측 항목과 사용 방법
 
@@ -42,10 +44,16 @@ QSAR 우선순위군 136,935개에 대해 흡수·분포·대사·배설·독성
 5. 단일 ADMET 예측값만으로 최종 후보를 확정하거나 임상적으로 안전하다고 말하지 않는다. 높은 독성 경고는 후보 우선순위를 낮추고, 화학 구조 경고·다른 예측·GNINA 결과와 함께 판단한다.
 6. 기준을 바꾸면 변경 사유, 변경 전후 통과 수, 영향을 받는 ID를 기록한다. 결과를 본 뒤 유리한 후보만 남도록 기준을 소급 변경하지 않는다.
 
+## 우선순위군 밖 후보의 후속 검토
+
+QSAR pChEMBL ≥7은 전체 라이브러리 예측을 이용해 GNINA 계산 자원을 우선 배분한 운영 기준이다. QSAR 학습 자료는 DPP-4 IC50 3,920개이며 scaffold 분할 평가도 전체 ChEMBL 라이브러리의 외부 검증은 아니다. 따라서 7 미만 후보를 최종 제외하지 않는다.
+
+1차 ADMET·GNINA 결과를 정리한 뒤, 전체 QSAR 점수 파일에서 pChEMBL 6–7 및 6 미만 구간을 나눠 후보 수, scaffold 다양성, 학습 자료와의 구조 유사도를 살핀다. 각 구간에서 층화 표본과 희귀 scaffold 후보를 포함한 추가 패널을 정하고, 패널 크기·난수 시드·선정 규칙을 실행 전에 기록한다. 추가 패널에 동일 GNINA 설정을 적용해 구간별 결과를 비교한다. 계산 여력이 확인되면 ADMET 범위도 저점수 구간까지 넓힌다. 표본 결과를 전체 저점수군으로 일반화하지 않으며, 전수 계산하지 않은 범위는 최종 보고서에 밝힌다.
+
 ## 저장할 산출물
 
 - 버전·환경·실행 인자: `output/admet_run_manifest.json`
-- 전체 원시 예측(ChEMBL ID 포함): `output/admet_ai_predictions.csv.gz`
+- 전체 예측(입력 ChEMBL 정보와 ID 포함): `output/admet_ai_predictions.csv.gz`
 - ID 누락/구조 실패 및 청크별 처리 상태: `output/admet_run_errors.csv`, `output/admet_run_progress.json`
 - 선택한 열 이름, 의미, 단위/점수 유형과 판정 규칙: `output/admet_column_map.csv` 및 요약 JSON
 - 도킹 완료 후에는 GNINA 결과와 ID로 병합하고, 단계별 입력·통과·경고·제외 수를 별도 표로 계산한다.
@@ -60,3 +68,5 @@ ADMET-AI 공식 저장소는 로컬 명령행 예측을 지원하고 사용 가�
 - [ADMET-AI 공식 README 원문](https://raw.githubusercontent.com/swansonk14/admet_ai/main/README.md)
 - [ADMET-AI 논문](https://doi.org/10.1093/bioinformatics/btae416)
 - [현재 PyPI 패키지 버전](https://pypi.org/project/admet-ai/)
+
+실행 시점에 확인된 로컬 환경: ADMET-AI 2.0.1, Chemprop 2.3.1, PyTorch 2.15.0 CPU 빌드, Python 3.14.10. CUDA를 사용할 수 없어 이번 ADMET 예측은 CPU로 수행한다. 실행 결과 manifest에 실제 환경을 기록한다.
