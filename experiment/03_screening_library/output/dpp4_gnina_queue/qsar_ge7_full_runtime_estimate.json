@@ -1,38 +1,33 @@
 {
-  "snapshot_local_datetime": "2026-12-17T15:02:43+09:00",
-  "method": "Completed chunks 1-90 input ID counts from the preparation manifest plus parseable ChEMBL IDs in live SDF outputs for chunks 91-100; active SDF counts are provisional until the batch completes and IDs are verified.",
-  "gnina_configuration": {
-    "workers": 10,
-    "cpu_per_worker": 2,
-    "exhaustiveness": 4,
-    "num_modes": 3,
-    "cnn_scoring": "rescore"
+  "snapshot_local_datetime": "2026-12-19T00:34:45+09:00",
+  "run_id": "qsar_ge7_full",
+  "gnina_version": "v1.3.3",
+  "workers": 10,
+  "cpu_per_worker": 2,
+  "exhaustiveness": 4,
+  "num_modes": 3,
+  "cnn_scoring": "rescore",
+  "completed_chunks": 137,
+  "requested_chunks": 137,
+  "main_input_compounds": 136867,
+  "main_compounds_with_scored_poses": 136867,
+  "main_compounds_without_scored_pose": 0,
+  "main_total_scored_poses": 410601,
+  "poses_per_compound": {
+    "3": 136867
   },
-  "prepared_compounds_total": 136867,
-  "completed_and_ID_verified_chunks": 40,
-  "completed_compounds_in_chunks_1_to_40": 39980,
-  "active_compounds_with_at_least_one_pose_at_snapshot": 1443,
-  "active_containers": 10,
-  "total_compounds_with_pose_at_snapshot": 91443,
-  "remaining_prepared_compounds_at_snapshot": 45424,
-  "active_batch_elapsed_hours": 24.6031,
-  "observed_active_batch_throughput_compounds_per_second": 0.58104,
-  "estimated_remaining_hours_at_observed_rate": 21.72,
-  "planning_range_hours_assuming_rate_varies_by_20_percent": [
-    18.1,
-    27.14
-  ],
-  "approximate_remaining_time": "Approximately 21.7 hours at cumulative throughput; +/-20% planning interval 18.1-27.1 hours.",
-  "exclusions_from_eta": "Recovered 3D structures are run in a small supplemental GNINA queue; this adds a short separate job.",
-  "caveats": [
-    "Ligand sizes and flexibility vary, so per-compound runtime is not constant.",
-    "The estimate assumes 10 workers remain available and no system shutdown or job interruption.",
-    "An instantaneous 30-second pose-count sample was noisier than the elapsed batch average; the 20% range is for planning, not a statistical confidence interval."
-  ],
-  "active_sdf_note": "Chunks 91-100 are still being written. Active output count is provisional; the controller updates progress after the 10-chunk batch completes.",
-  "completed_chunks": 90,
-  "completed_compounds_in_chunks_41_to_50": 9996,
-  "recent_hour_throughput_compounds_per_second": 0.50915,
-  "completed_compounds_in_chunks_51_to_60": 9993,
-  "completed_compounds_in_chunks_1_to_90": 90000
+  "main_elapsed_hours": 43.38,
+  "failed_chunks": 0,
+  "incomplete_chunks": 0,
+  "recovered_3d_compounds": 15,
+  "unresolved_3d_compounds": 53,
+  "supplemental_scored_compounds": 15,
+  "supplemental_total_poses": 45,
+  "combined_scored_compounds": 136882,
+  "combined_scored_poses": 410646,
+  "priority_queue_compounds": 136935,
+  "not_docked_due_to_3d_failure": 53,
+  "primary_metric": "best pose CNN_VS, model score not experimentally measured affinity",
+  "score_csv": "experiment/03_screening_library/output/dpp4_gnina_queue/qsar_ge7_full/gnina_compound_scores.csv",
+  "supplemental_score_csv": "experiment/03_screening_library/output/dpp4_gnina_queue/qsar_ge7_recovered/gnina_compound_scores.csv"
 }
