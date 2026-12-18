@@ -33,6 +33,8 @@ def main() -> None:
     priority = pd.read_csv(OUT / "dpp4_integrated_priority_results.csv.gz", usecols=["best_CNN_VS"])
     priority_score = priority.best_CNN_VS.dropna()
     threshold95 = float(priority_score.quantile(0.95))
+    review_candidates = result[result.best_CNN_VS.gt(threshold95)].sort_values("best_CNN_VS", ascending=False)
+    review_candidates.to_csv(OUT / "dpp4_low_qsar_gnina_above_priority_p95_review.csv", index=False)
     bands = {}
     for name, group in result.groupby("selection_band", sort=False):
         scores = group.best_CNN_VS.dropna()
@@ -53,9 +55,11 @@ def main() -> None:
         "admet_scored_ids": int(result.Solubility_AqSolDB.notna().sum()),
         "admet_missing_ids": int(result.Solubility_AqSolDB.isna().sum()),
         "priority_group_gnina_p95_reference": threshold95,
+        "below_7_compounds_above_priority_group_p95": int(len(review_candidates)),
         "by_qsar_band": bands,
         "interpretation": "Exploratory scaffold-diverse panel only; group summaries do not estimate the full lower-score populations. GNINA and ADMET are model predictions.",
         "integrated_file": "experiment/03_screening_library/output/dpp4_low_qsar_expansion_integrated.csv.gz",
+        "above_priority_p95_review_file": "experiment/03_screening_library/output/dpp4_low_qsar_gnina_above_priority_p95_review.csv",
     }
     (OUT / "dpp4_low_qsar_expansion_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
 

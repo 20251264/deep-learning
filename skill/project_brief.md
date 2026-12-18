@@ -167,5 +167,7 @@
 ## 15. QSAR 저점수 확장 탐색
 
 - 예측 pChEMBL 7 미만을 비활성으로 간주하지 않습니다. 이를 확인하기 위해 6–7, 5–6, 5 미만 구간에서 각각 300개씩, 총 900개를 구조 다양성 및 점수 사분위 기준으로 선정했습니다. 재현 난수 시드는 `20261219`입니다.
-- 3D 생성은 897개 성공, 3개 실패입니다. 성공한 897개에는 기존과 같은 GNINA 설정을 적용해 추가 도킹 중입니다. 완료 후 구간별 도킹 분포를 통합 결과와 비교합니다.
+- 3D 생성은 897개 성공, 3개 실패입니다. 성공한 897개는 동일 GNINA 설정으로 모두 점수화되어 2,691개 자세를 얻었습니다. ADMET-AI는 패널 900개를 모두 예측했습니다.
+- 기존 우선순위군 GNINA CNN_VS 95백분위(6.150)보다 높은 패널 물질 25개를 확인했습니다. 구간별 수는 pChEMBL <5에서 5개, 5–6에서 7개, 6–7에서 13개입니다. 이는 탐색 표본에서 얻은 모델 점수 신호이며 전체 저점수군으로 일반화하거나 실험 결합력으로 해석하지 않습니다.
+- 확장 통합표·요약·그림은 `experiment/03_screening_library/output/dpp4_low_qsar_expansion_integrated.csv.gz`, `dpp4_low_qsar_expansion_summary.json`, `figures/dpp4_low_qsar_expansion.png`입니다. 25개 검토 목록은 `dpp4_low_qsar_gnina_above_priority_p95_review.csv`입니다.
 - 이 900개 패널은 탐색용 표본이며 저점수 후보 전체를 대표하지 않습니다. 표본에서 발견한 결과를 나머지 1,676,648개로 일반화하지 않습니다. 패널 입력·선정 기준·실행 요약은 `experiment/03_screening_library/output/chembl37_dpp4_low_qsar_expansion_panel.csv.gz` 및 같은 폴더의 요약 JSON에 있습니다.

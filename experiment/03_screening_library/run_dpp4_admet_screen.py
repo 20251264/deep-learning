@@ -133,7 +133,8 @@ def main() -> None:
     parser.add_argument("--chunk-size", type=int, default=2048)
     args = parser.parse_args()
 
-    queue = pd.read_csv(args.input)
+    input_path = args.input.resolve()
+    queue = pd.read_csv(input_path)
     required = {"molecule_chembl_id", "canonical_smiles"}
     missing = required - set(queue.columns)
     if missing:
@@ -144,7 +145,7 @@ def main() -> None:
         raise ValueError("Input contains missing canonical SMILES")
 
     unique_smiles = queue["canonical_smiles"].drop_duplicates().tolist()
-    output_dir = args.output_dir
+    output_dir = args.output_dir.resolve()
     chunk_dir = output_dir / "admet_chunks"
     chunk_dir.mkdir(parents=True, exist_ok=True)
     progress_path = output_dir / "admet_run_progress.json"
@@ -236,7 +237,7 @@ def main() -> None:
         "device": "CPU (CUDA unavailable in this environment)" if not torch.cuda.is_available() else "CUDA",
         "num_workers": 0,
         "chunk_size_unique_smiles": args.chunk_size,
-        "input_file": str(args.input.relative_to(ROOT)) if args.input.is_relative_to(ROOT) else str(args.input),
+        "input_file": str(input_path.relative_to(ROOT)) if input_path.is_relative_to(ROOT) else str(input_path),
         "input_compounds": len(queue),
         "unique_structures": len(unique_smiles),
         "duplicate_structure_rows": len(queue) - len(unique_smiles),

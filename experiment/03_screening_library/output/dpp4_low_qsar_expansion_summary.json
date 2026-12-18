@@ -1,0 +1,42 @@
+{
+  "run_id": "qsar_below7_expansion_900",
+  "panel_size": 900,
+  "gnina_scored_ids": 897,
+  "gnina_missing_ids": 3,
+  "admet_scored_ids": 900,
+  "admet_missing_ids": 0,
+  "priority_group_gnina_p95_reference": 6.150444197645,
+  "below_7_compounds_above_priority_group_p95": 25,
+  "by_qsar_band": {
+    "lower_than_5": {
+      "panel_compounds": 300,
+      "gnina_scored": 300,
+      "admet_scored": 300,
+      "median_CNN_VS": 3.76447963715,
+      "p95_CNN_VS": 5.71654317378,
+      "above_priority_group_p95_count": 5,
+      "unique_scaffolds": 258
+    },
+    "moderate_5_to_6": {
+      "panel_compounds": 300,
+      "gnina_scored": 300,
+      "admet_scored": 300,
+      "median_CNN_VS": 4.22779679295,
+      "p95_CNN_VS": 5.892649054515,
+      "above_priority_group_p95_count": 7,
+      "unique_scaffolds": 284
+    },
+    "near_threshold_6_to_7": {
+      "panel_compounds": 300,
+      "gnina_scored": 297,
+      "admet_scored": 300,
+      "median_CNN_VS": 4.0293664932,
+      "p95_CNN_VS": 6.031447029100001,
+      "above_priority_group_p95_count": 13,
+      "unique_scaffolds": 299
+    }
+  },
+  "interpretation": "Exploratory scaffold-diverse panel only; group summaries do not estimate the full lower-score populations. GNINA and ADMET are model predictions.",
+  "integrated_file": "experiment/03_screening_library/output/dpp4_low_qsar_expansion_integrated.csv.gz",
+  "above_priority_p95_review_file": "experiment/03_screening_library/output/dpp4_low_qsar_gnina_above_priority_p95_review.csv"
+}

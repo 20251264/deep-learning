@@ -233,4 +233,19 @@ QSAR·GNINA·ADMET을 ChEMBL ID 기준으로 병합했습니다. ADMET은 136,93
 
 QSAR 기준 미만에서 놓칠 후보가 있는지 확인하기 위해 900개 탐색 패널을 별도로 선정했습니다. pChEMBL 6–7, 5–6, 5 미만에서 각각 300개를 뽑고, 각 구간의 예측 점수 사분위에 나누어 배정했습니다. 표본 안에서는 Murcko 골격이 겹치지 않도록 우선 선정하고, 고정 난수 시드 `20261219`를 사용했습니다. 각 구간 원래 후보는 각각 1,072,686개, 584,295개, 19,667개입니다. 이 패널은 전체 저점수 후보를 대표하는 표본이 아니며, 탈락 후보의 활성을 추정하지 않습니다.
 
-패널의 3D 구조 897개가 생성됐고 3개는 실패로 기록했습니다. 동일 GNINA 설정의 추가 도킹을 실행 중이며, 완료 후 성공·실패 수와 결과를 이 절에 갱신합니다. 재현 스크립트: `select_dpp4_low_qsar_expansion_panel.py`, `prepare_dpp4_gnina_queue.py`, `run_dpp4_gnina_queue.py`, `summarize_dpp4_gnina_queue.py`.
+패널의 3D 구조 897개가 생성됐고 3개는 실패로 기록했습니다. 성공한 897개는 기존과 같은 GNINA 설정으로 모두 점수화되어 2,691개 자세를 얻었습니다(9/9 청크, 약 22분 10초). ADMET-AI도 900개 전부 예측해 누락이 없습니다. 저점수 패널의 3D 실패 3개는 도킹 점수가 없으며 비활성으로 해석하지 않습니다.
+
+| QSAR 예측 구간 | 패널 수 | 골격 수 | GNINA 중앙값 | GNINA 95백분위 | 기존 우선순위군 95백분위 초과 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| <5 | 300 | 258 | 3.764 | 5.717 | 5 |
+| 5–6 | 300 | 284 | 4.228 | 5.893 | 7 |
+| 6–7 | 300 | 299 | 4.029 | 6.031 | 13 |
+
+기존 우선순위군 GNINA CNN_VS 95백분위는 6.150입니다. 저점수 탐색 표본 중 25개가 이 값을 넘었습니다(각 구간 5, 7, 13개). 이는 QSAR 점수가 낮은 구간에도 도킹 모델 점수가 높은 구조가 있음을 보여주는 탐색 신호입니다. 패널은 전체 저점수 화학공간을 대표하도록 확률 표집한 것이 아니므로, 이 비율을 나머지 후보에 일반화하지 않습니다. GNINA 점수도 실험 결합력은 아닙니다.
+
+- 패널 통합 결과: `output/dpp4_low_qsar_expansion_integrated.csv.gz`
+- 기존 우선순위군 95백분위 초과 검토 목록: `output/dpp4_low_qsar_gnina_above_priority_p95_review.csv` (최종 후보 확정 아님)
+- 결과 요약: `output/dpp4_low_qsar_expansion_summary.json`
+- 비교 그림: `output/figures/dpp4_low_qsar_expansion.png`
+- ADMET 결과·실행 정보: `output/admet_low_score_panel/admet_ai_predictions.csv.gz`, `output/admet_low_score_panel/admet_run_manifest.json`
+- 재현 스크립트: `select_dpp4_low_qsar_expansion_panel.py`, `prepare_dpp4_gnina_queue.py`, `run_dpp4_gnina_queue.py`, `summarize_dpp4_gnina_queue.py`, `run_dpp4_admet_screen.py`, `integrate_dpp4_expansion_results.py`.

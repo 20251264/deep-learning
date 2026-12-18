@@ -1,0 +1,12 @@
+{
+  "run_id": "qsar_below7_expansion_900",
+  "input_compounds": 897,
+  "compounds_with_scored_poses": 897,
+  "compounds_without_scored_pose": 0,
+  "total_scored_poses": 2691,
+  "poses_per_compound_distribution": {
+    "3": 897
+  },
+  "compound_score_csv": "experiment\\03_screening_library\\output\\dpp4_gnina_queue\\qsar_below7_expansion_900\\gnina_compound_scores.csv",
+  "primary_ranking_metric": "maximum GNINA CNN_VS among returned poses; model score, not measured binding affinity"
+}
