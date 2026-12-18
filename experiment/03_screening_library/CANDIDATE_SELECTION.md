@@ -36,3 +36,13 @@ QSAR 학습 3,920개 중 435개가 스크리닝 풀에 남아 있었고, 모두 
 - 학습 중첩 항목: `output/dpp4_training_overlap_in_screening.csv`; 학습 ID 제외 우선순위 큐: `output/dpp4_nontraining_qsar_priority_queue.csv.gz`
 - 수치 요약: `output/dpp4_qsar_applicability_and_leakage_audit.json`; 그림: `output/figures/dpp4_shortlist_training_similarity.png`
 - 재현 코드: `audit_dpp4_qsar_applicability.py`
+
+## GNINA 세 포즈 모드 일관성 비교
+
+후보별 GNINA 출력 3개 포즈의 CNN_VS 점수, 탑 포즈 대비 헤비 원자 RMSD, Glu205/Glu206/Ser630 까지의 최소 거리를 나란히 비교했습니다. RMSD는 수용체 좌표계에서 원자 배열을 맞춘 상태로 계산했고, 대칭 원자 매핑을 최적화하지 않았습니다. 이들은 한 번의 GNINA 실행에서 반환된 모드 비교이며, 독립 실행 반복이나 결합 안정성 검증은 아닙니다.
+
+- CHEMBL1185114는 최고점수와 2위 점수 차이가 0.21이고, 대체 포즈 2개는 탑 포즈에서 2.57/2.88 Å 차이가 났으며, 세 포즈 모두 Glu205/Glu206/Ser630을 4 Å 이내에 포함했습니다. 이 반복 포즈 근거로 인해 주 검증 우선순위를 유지합니다.
+- CHEMBL1649911, CHEMBL1739445, CHEMBL4781268도 세 포즈 모두 Glu205/Glu206/Ser630에 근접한 영역에 놓였습니다.
+- CHEMBL5013572는 두 대체 포즈가 탑 포즈와 10.03/10.12 Å 떨어져 있고 Glu205/Glu206 4 Å 이내인 포즈는 1/3개였습니다. 물리화학 성질과 ADMET 플래그는 양호하지만, 도킹 포즈 일관성은 낮은 후속 후보로 남깁니다.
+
+수치 표: `output/dpp4_candidate_pose_robustness.csv`; 포즈별 세부: `output/dpp4_candidate_pose_modes.csv`; 그림: `output/figures/dpp4_candidate_pose_robustness.png`; 재현 코드: `analyze_dpp4_pose_robustness.py`. 역할별 후보 CSV에 포즈 점수 간격, RMSD, 주요 잔기 거리 요약을 추가했습니다.

@@ -154,3 +154,7 @@ QSAR 우선순위군 GNINA CNN_VS 상위 100개와 저점수 확장 패널에서
 - 학습 ID 제외 스크리닝 풀은 1,813,148개, 반올림 QSAR 우선순위 큐는 136,930개입니다. 그중 GNINA 136,877개가 점수를 얻었고, 53개는 기술적 3D 생성 미복구 항목입니다. ADMET는 학습 ID 제외 큐 136,930개 전체 계산을 확인했습니다. 원시 우선순위 큐의 34개 반올림 경계 포함은 그대로 표시합니다.
 - 내용은 예측 순위화의 수정이며, 최종 실험 활성을 선언하는 것이 아닙니다. QSAR의 내부 검증 MAE는 0.624 pChEMBL이지만, 이는 전체 ChEMBL 라이브러리에 대한 외부 검증이 아닙니다.
 - 결과 파일: `03_screening_library/output/dpp4_qsar_applicability_and_leakage_audit.json`, `03_screening_library/output/dpp4_training_overlap_in_screening.csv`, `03_screening_library/output/dpp4_nontraining_qsar_priority_queue.csv.gz`, `03_screening_library/output/dpp4_review_sets_training_similarity.csv`, `03_screening_library/output/dpp4_shortlist_top5_qsar_training_neighbors.csv`, `03_screening_library/output/figures/dpp4_shortlist_training_similarity.png`; 재현 코드: `03_screening_library/audit_dpp4_qsar_applicability.py`.
+
+
+- 최종 역할별 후보 CSV에 포즈 모드 일관성을 추가했습니다. CHEMBL1185114는 GNINA 3개 포즈 모두 Glu205/Glu206/Ser630에 근접했고, CHEMBL5013572는 대체 포즈 2개가 탑 포즈에서 10 Å 가량 벗어났습니다. 독립 실행 또는 실험 결합 안정성은 아닙니다. 세부사항은 [`03_screening_library/CANDIDATE_SELECTION.md`](CANDIDATE_SELECTION.md)를 참고하세요.
+- 결과: `03_screening_library/output/dpp4_candidate_pose_robustness.csv`, `03_screening_library/output/dpp4_candidate_pose_modes.csv`, `03_screening_library/output/figures/dpp4_candidate_pose_robustness.png`; 재현 코드: `03_screening_library/analyze_dpp4_pose_robustness.py`.

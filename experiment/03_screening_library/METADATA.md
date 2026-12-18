@@ -278,3 +278,7 @@ QSAR 기준 미만에서 놓칠 후보가 있는지 확인하기 위해 900개 �
 - 학습 ID를 제외한 우선위 큐는 136,930개이며, GNINA 136,877개 점수 여부와 ADMET 136,930개의 계산 완료를 확인했습니다. 53개는 3D 구조 생성 미복구로 남아 있습니다.
 - 후보 10개 중 5개는 학습 자료와 Morgan Tanimoto 0.85 이상, 5개는 0.32 이하였습니다. 유사도는 구조 유사를 설명할 뿐, 보증된 예측 신뢰도 임계값은 아닙니다.
 - 요약: [`CANDIDATE_SELECTION.md`](CANDIDATE_SELECTION.md); 감사 JSON: `output/dpp4_qsar_applicability_and_leakage_audit.json`; 학습 중첩 CSV: `output/dpp4_training_overlap_in_screening.csv`; 재현 코드: `audit_dpp4_qsar_applicability.py`.
+
+
+- 최종 역할별 후보 CSV에 포즈 모드 일관성을 추가했습니다. CHEMBL1185114는 GNINA 3개 포즈 모두 Glu205/Glu206/Ser630에 근접했고, CHEMBL5013572는 대체 포즈 2개가 탑 포즈에서 10 Å 가량 벗어났습니다. 독립 실행 또는 실험 결합 안정성은 아닙니다. 세부사항은 [`CANDIDATE_SELECTION.md`](CANDIDATE_SELECTION.md)를 참고하세요.
+- 결과: `output/dpp4_candidate_pose_robustness.csv`, `output/dpp4_candidate_pose_modes.csv`, `output/figures/dpp4_candidate_pose_robustness.png`; 재현 코드: `analyze_dpp4_pose_robustness.py`.
