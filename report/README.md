@@ -1,26 +1,30 @@
-# 보고서
+# 보고서 작성 안내
 
-DPP-4 가상 스크리닝 프로젝트의 중간·최종 보고서를 저장합니다.
+OpenCode에서 `/report`를 실행하면 Solar Mini 4.5가 최종 보고서를 작성합니다. 이 폴더에는 새 최종 DOCX/PDF만 두고, 작성이 끝나면 이 안내 파일은 다시 읽지 않아도 됩니다.
 
-자료를 찾을 때는 먼저 [`REPORT_PACKAGE.md`](REPORT_PACKAGE.md)를 보세요. 보고서에 필요한 문서, 핵심 그림, 결과표만 모아 안내합니다.
+## Solar가 읽을 자료
 
-## 현재 상태
+1. `skill/report_instructions.md` — 20페이지 이내, 본문 11pt, 간결한 문체
+2. `skill/project_brief.md` — 프로젝트 경과와 확정 수치
+3. `experiment/03_screening_library/METADATA.md` — 모델·계산 조건
+4. `experiment/03_screening_library/CANDIDATE_SELECTION.md` — 후보 비교 및 역할
+5. `experiment/03_screening_library/POSE_REVIEW.md` — 도킹 포즈와 활성 기록 확인
 
-`DPP-4_가상스크리닝_진행보고서_2026-12-16.docx`는 당시 진행 상황을 기록한 **구버전 중간 보고서**입니다. GNINA 전체 큐가 진행 중이라고 적혀 있어 현재 결과를 나타내지 않습니다. 최신 결과를 반영한 보고서를 Solar Mini 4.5로 다시 작성해야 합니다.
+필요한 결과표: `output/dpp4_candidate_followup_tiers.csv`, `output/dpp4_qsar_applicability_and_leakage_audit.json`, `output/dpp4_candidate_pose_robustness.csv`.
 
-재작성할 때는 [`SOLAR_REPORT_REFRESH_PROMPT.md`](SOLAR_REPORT_REFRESH_PROMPT.md)를 OpenCode에 입력합니다. 새 DOCX/PDF를 검토하기 전까지 기존 파일은 이력 보존용으로 둡니다.
+보고서 그림은 `experiment/03_screening_library/output/figures/`에서 검증 그림, 전체 QSAR 분포, 후보 비교, 구조, 포즈 일관성 중 3–5개만 고릅니다. 나머지 원시 파일·로그·코드는 보고서에 필요할 때만 확인합니다.
 
-## 보고서 조건
+## 보고서에 반영할 핵심
 
-- 최대 **20페이지**
-- 본문 글자 크기 **11pt 고정**
-- 실제 작성 모델을 보고서에 명시 (프로젝트 지침상 Solar Mini 4.5 `upstage/solar-mini-4-5`, variant `max`)
-- 글은 압축하고 단계별 결과는 요약 표와 핵심 그림으로 표현
-- 계산 예측과 실험 사실을 구분
+- 질병: 제2형 당뇨병. 타겟: DPP-4.
+- ChEMBL 1,813,583개 구조에 QSAR를 적용했고, 우선순위군에 GNINA 도킹과 ADMET 예측을 수행했습니다. 전체 입력 수와 비훈련 후보 집계는 학습 중첩 감사 결과를 구분해 씁니다.
+- `CHEMBL1185114`는 현재 우선 검토 후보입니다. 실험 활성이 확인된 물질로 표현하지 않습니다.
+- 예측 점수는 실험 효능·안전성 증거가 아닙니다. 구조 생성 실패와 ChEMBL 활성 기록 미조회도 비활성 판정이 아닙니다.
+- 세 포즈 비교는 한 GNINA 실행의 포즈 민감도 분석이지 독립 반복 검증이 아닙니다.
 
-## 재작성
+## 제출 형식
 
-1. OpenCode에서 `SOLAR_REPORT_REFRESH_PROMPT.md`의 내용을 실행합니다.
-2. Solar가 `../skill/project_brief.md`, `../skill/report_instructions.md`, 지정된 산출물과 관련 `METADATA.md`를 읽게 합니다.
-3. 새 보고서를 이 폴더에 새 이름으로 저장합니다. 기존 DOCX를 덮어쓰지 않습니다.
-4. 페이지 수와 본문 11pt를 확인하고, 사용 모델 및 작성 환경 정보를 실제 조회값으로 기록합니다.
+- Solar Mini 4.5 (`upstage/solar-mini-4-5`, variant `max`)로 작성
+- 최대 20페이지, 본문 11pt 고정
+- 새 파일명: `DPP-4_가상스크리닝_최종보고서_YYYY-MM-DD.docx` (가능하면 PDF도 생성)
+- 실제 확인한 모델·실행 정보만 기재하고, 알 수 없는 값은 추측하지 않음
