@@ -1,0 +1,94 @@
+{
+  "source_queue": "experiment\\04_reinvent\\output\\dpp4_reinvent_screening_queue.csv.gz",
+  "run_id": "reinvent_generated",
+  "seed": 20261216,
+  "requested_limit": 1751,
+  "chunk_size": 250,
+  "workers": 8,
+  "method": "RDKit ETKDGv3, maxIterations=1000; MMFF optimization up to 200 iterations when parameters are available",
+  "chunks": [
+    {
+      "file": "ligands_00001.sdf",
+      "input_count": 250,
+      "prepared_count": 248
+    },
+    {
+      "file": "ligands_00002.sdf",
+      "input_count": 250,
+      "prepared_count": 248
+    },
+    {
+      "file": "ligands_00003.sdf",
+      "input_count": 250,
+      "prepared_count": 250
+    },
+    {
+      "file": "ligands_00004.sdf",
+      "input_count": 250,
+      "prepared_count": 250
+    },
+    {
+      "file": "ligands_00005.sdf",
+      "input_count": 250,
+      "prepared_count": 249
+    },
+    {
+      "file": "ligands_00006.sdf",
+      "input_count": 250,
+      "prepared_count": 248
+    },
+    {
+      "file": "ligands_00007.sdf",
+      "input_count": 250,
+      "prepared_count": 249
+    },
+    {
+      "file": "ligands_00008.sdf",
+      "input_count": 1,
+      "prepared_count": 1
+    },
+    {
+      "file": "ligands_retry_recovered.sdf",
+      "input_count": 2,
+      "prepared_count": 2,
+      "retry_recovered": true
+    }
+  ],
+  "embedding_failures": [
+    {
+      "queue_index": 70,
+      "molecule_id": "RNV000102"
+    },
+    {
+      "queue_index": 401,
+      "molecule_id": "RNV000546"
+    },
+    {
+      "queue_index": 486,
+      "molecule_id": "RNV000658"
+    },
+    {
+      "queue_index": 1437,
+      "molecule_id": "RNV001971"
+    },
+    {
+      "queue_index": 1491,
+      "molecule_id": "RNV002090"
+    },
+    {
+      "queue_index": 1536,
+      "molecule_id": "RNV002165"
+    }
+  ],
+  "mmff_optimized_count": 1737,
+  "mmff_parameters_unavailable_count": 6,
+  "prepared_count": 1745,
+  "status": "completed",
+  "elapsed_seconds": 25.67,
+  "retry_summary": {
+    "attempted": 8,
+    "recovered": 2,
+    "unresolved": 6,
+    "method": "3 ETKDGv3 retries with new deterministic seeds; one random-coordinate attempt; canonical isomeric SMILES identity required; MMFF optimization only when parameters exist."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "run_id": "reinvent_generated",
+  "completed_or_checked_chunks": 9,
+  "total_chunks": 9,
+  "completed_chunks": 9,
+  "incomplete_chunks": [],
+  "failed_chunks": [],
+  "last_batch": [
+    {
+      "input": "ligands_retry_recovered.sdf",
+      "output": "ligands_retry_recovered_gnina.sdf",
+      "status": "skipped_existing_complete",
+      "input_compounds": 2,
+      "compounds_with_poses": 2,
+      "poses": 6
+    }
+  ],
+  "updated_at_epoch": 1797702167.2017894
+}

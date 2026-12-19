@@ -1,0 +1,12 @@
+run_type = "sampling"
+device = "cuda:0"
+
+[parameters]
+model_file = "C:/Users/DS/deep-learning/repos/MolecularAI/REINVENT4/priors/mol2mol_medium_similarity.prior"
+smiles_file = "C:/Users/DS/deep-learning/repos/20251264/deep-learning/experiment/04_reinvent/input/mol2mol_seed_molecules.smi"
+output_file = "C:\\Users\\DS\\deep-learning\\repos\\20251264\\deep-learning\\experiment\\04_reinvent\\output\\mol2mol_raw.csv"
+num_smiles = 100
+unique_molecules = true
+randomize_smiles = true
+sample_strategy = "multinomial"
+temperature = 1.0

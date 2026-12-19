@@ -1,0 +1,361 @@
+{
+  "records": [
+    {
+      "molecule_id": "RNV000102",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21261289,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 4.964,
+          "failure_causes": {
+            "INITIAL_COORDS": 365,
+            "ETK_MINIMIZATION": 635
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22261319,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 8.571,
+          "failure_causes": {
+            "INITIAL_COORDS": 356,
+            "ETK_MINIMIZATION": 644
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23261303,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 38.164,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 3,
+            "CHECK_TETRAHEDRAL_CENTERS": 3,
+            "ETK_MINIMIZATION": 1994
+          }
+        }
+      ]
+    },
+    {
+      "molecule_id": "RNV000330",
+      "status": "recovered",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21261460,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 1.674,
+          "failure_causes": {
+            "INITIAL_COORDS": 113,
+            "ETK_MINIMIZATION": 887
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22261490,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 1.642,
+          "failure_causes": {
+            "INITIAL_COORDS": 109,
+            "ETK_MINIMIZATION": 891
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23261474,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": 0,
+          "elapsed_seconds": 3.008,
+          "failure_causes": {
+            "CHECK_TETRAHEDRAL_CENTERS": 3,
+            "ETK_MINIMIZATION": 1128
+          },
+          "isomeric_smiles_identity_check": true
+        }
+      ]
+    },
+    {
+      "molecule_id": "RNV000546",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21261620,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 1.096,
+          "failure_causes": {
+            "INITIAL_COORDS": 23,
+            "ETK_MINIMIZATION": 977
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22261650,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 1.112,
+          "failure_causes": {
+            "INITIAL_COORDS": 20,
+            "ETK_MINIMIZATION": 980
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23261634,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 3.319,
+          "failure_causes": {
+            "ETK_MINIMIZATION": 2000
+          }
+        }
+      ]
+    },
+    {
+      "molecule_id": "RNV000658",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21261705,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 3.358,
+          "failure_causes": {
+            "INITIAL_COORDS": 163,
+            "FIRST_MINIMIZATION": 1,
+            "ETK_MINIMIZATION": 836
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22261735,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 3.395,
+          "failure_causes": {
+            "INITIAL_COORDS": 167,
+            "FIRST_MINIMIZATION": 1,
+            "ETK_MINIMIZATION": 832
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23261719,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 11.226,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 7,
+            "ETK_MINIMIZATION": 1993
+          }
+        }
+      ]
+    },
+    {
+      "molecule_id": "RNV001484",
+      "status": "recovered",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21262302,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 1.889,
+          "failure_causes": {
+            "INITIAL_COORDS": 82,
+            "FIRST_MINIMIZATION": 1,
+            "CHECK_TETRAHEDRAL_CENTERS": 1,
+            "ETK_MINIMIZATION": 916
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22262332,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 1.87,
+          "failure_causes": {
+            "INITIAL_COORDS": 89,
+            "ETK_MINIMIZATION": 911
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23262316,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": 0,
+          "elapsed_seconds": 3.26,
+          "failure_causes": {
+            "CHECK_TETRAHEDRAL_CENTERS": 13,
+            "ETK_MINIMIZATION": 1097
+          },
+          "isomeric_smiles_identity_check": true
+        }
+      ]
+    },
+    {
+      "molecule_id": "RNV001971",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21262656,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 3.21,
+          "failure_causes": {
+            "INITIAL_COORDS": 240,
+            "FINAL_CHIRAL_BOUNDS": 666,
+            "FINAL_CENTER_IN_VOLUME": 71,
+            "CHECK_CHIRAL_CENTERS2": 23
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22262686,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 3.063,
+          "failure_causes": {
+            "INITIAL_COORDS": 265,
+            "FIRST_MINIMIZATION": 1,
+            "FINAL_CHIRAL_BOUNDS": 639,
+            "FINAL_CENTER_IN_VOLUME": 73,
+            "CHECK_CHIRAL_CENTERS2": 22
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23262670,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 8.367,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 7,
+            "FINAL_CHIRAL_BOUNDS": 1383,
+            "FINAL_CENTER_IN_VOLUME": 442,
+            "CHECK_CHIRAL_CENTERS2": 168
+          }
+        }
+      ]
+    },
+    {
+      "molecule_id": "RNV002090",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21262710,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 2.739,
+          "failure_causes": {
+            "INITIAL_COORDS": 229,
+            "FINAL_CENTER_IN_VOLUME": 410,
+            "CHECK_CHIRAL_CENTERS2": 361
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22262740,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 2.733,
+          "failure_causes": {
+            "INITIAL_COORDS": 223,
+            "FIRST_MINIMIZATION": 3,
+            "FINAL_CENTER_IN_VOLUME": 391,
+            "CHECK_CHIRAL_CENTERS2": 383
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23262724,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 7.368,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 16,
+            "FINAL_CENTER_IN_VOLUME": 726,
+            "CHECK_CHIRAL_CENTERS2": 1258
+          }
+        }
+      ]
+    },
+    {
+      "molecule_id": "RNV002165",
+      "status": "unresolved_after_three_retries",
+      "attempts": [
+        {
+          "attempt": 1,
+          "seed": 21262755,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 7.619,
+          "failure_causes": {
+            "INITIAL_COORDS": 291,
+            "ETK_MINIMIZATION": 708,
+            "CHECK_CHIRAL_CENTERS2": 1
+          }
+        },
+        {
+          "attempt": 2,
+          "seed": 22262785,
+          "max_iterations": 1000,
+          "use_random_coordinates": false,
+          "conformer_id": -1,
+          "elapsed_seconds": 7.866,
+          "failure_causes": {
+            "INITIAL_COORDS": 276,
+            "ETK_MINIMIZATION": 724
+          }
+        },
+        {
+          "attempt": 3,
+          "seed": 23262769,
+          "max_iterations": 2000,
+          "use_random_coordinates": true,
+          "conformer_id": -1,
+          "elapsed_seconds": 24.002,
+          "failure_causes": {
+            "FIRST_MINIMIZATION": 7,
+            "ETK_MINIMIZATION": 1993
+          }
+        }
+      ]
+    }
+  ],
+  "attempted": 8,
+  "recovered": 2,
+  "unresolved": 6
+}

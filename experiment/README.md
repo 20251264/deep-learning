@@ -6,7 +6,7 @@
 
 | 단계 | 진행 상황 | 기록 위치 |
 | --- | --- | --- |
-| 질병·타겟·구조 선정 | 제2형 당뇨병 타겟으로 사람 DPP-4를 선택하고, PDB 2IIT의 A 체인과 기준 리간드 872를 사용하기로 결정 | `../skill/project_brief.md`, `structures/` |
+| 질병·타겟·구조 선정 | 제2형 당뇨병 타겟으로 사람 DPP-4를 선택하고, PDB 2IIT의 A 체인과 기준 리간드 872를 사용하기로 결정 | `../skill/SKILL.md`, `structures/` |
 | GNINA 재도킹 점검 | 기준 리간드로 9개 자세를 계산. 최고 순위 자세의 대칭성을 고려한 중원자 RMSD는 약 0.916 Å | `01_structure_validation/` |
 | ChEMBL 양성 대조군 파일럿 | 알려진 활성 화합물 24개를 실행해 216개 자세 생성. 입력 24개 모두 결과에 포함 | `02_chembl_pilot/` |
 | 전체 스크리닝 후보 풀 구성 | ChEMBL 37 구조 레코드 2,897,819개를 순회해 저비용 구조·물성 조건을 적용. 1,813,583개 통과. 기존 1,000개 표본은 초기 테스트용으로 남김 | `03_screening_library/` |
@@ -14,7 +14,8 @@
 | DPP-4 QSAR | 물리화학 필터 통과 후보 1,813,583개 전체 예측 완료. pChEMBL 예측값 ≥7은 계산 자원 배분용 우선순위 기준 | `03_screening_library/output/chembl37_full_catalog_dpp4_qsar_scored.csv.gz` |
 | GNINA·ADMET | 저장 QSAR 점수(소수 넷째 자리) 기준 우선순위군 도킹 136,882개 점수 완료, ADMET 136,935개 예측 완료. 3D 미복구 53개 별도 기록 | 통합 결과 및 실행 요약은 `03_screening_library/output/` |
 | 저점수 구간 확장 | 6–7, 5–6, 5 미만 각 300개 패널. 897개 GNINA 점수 및 900개 ADMET 예측 완료. 3개 구조 생성 실패는 재시도 후에도 미복구. 패널에서 우선순위군 GNINA 95백분위 초과 25개 확인 | `03_screening_library/output/dpp4_low_qsar_expansion_summary.json` |
-| 최종 후보 선정 | 아직 미확정. 우선순위군 및 저점수 확장 패널 상위 물질은 검토 대상이며 최종 후보가 아님 | 각 예측의 한계·골격 다양성·ADMET 경고를 함께 검토한 후 선정 |
+| REINVENT 구조 확장 | de novo와 Mol2Mol에서 유효 구조 2,494개 생성. 프로젝트 비교자료와 정확히 겹치지 않고 동일 약물유사성 필터를 통과한 1,751개 모두 ADMET, 1,745개 GNINA 계산 완료. 6개는 3D 구조 미복구 | `04_reinvent/METADATA.md` |
+| REINVENT 계산상 검토 후보 | QSAR·GNINA 독립 점수의 파레토 구조 12개, Murcko 골격을 고려한 검토 목록 11개. 모델 예측 기반 계산 검토이며 실험 활성을 뜻하지 않음 | `04_reinvent/output/` |
 
 ## 파일럿 결과를 해석할 때 주의할 점
 
@@ -42,6 +43,7 @@ experiment/
   01_structure_validation/    # 수용체·기준 리간드 준비와 재도킹 점검
   02_chembl_pilot/            # ChEMBL 자료, 24개 파일럿 입력·도킹 결과
   03_screening_library/       # 전체 후보 필터링, QSAR, GNINA, ADMET 및 확장 패널
+  04_reinvent/                # Mol2Mol/de novo 생성 및 생성 구조의 후속 모델 계산
 ```
 
 ## DPP-4 QSAR 학습자료 준비 (2026-12)
@@ -68,7 +70,7 @@ python experiment/03_screening_library/prepare_dpp4_qsar_dataset.py --chemreps C
 
 자세한 원자료 출처·조회 조건·파일 목록은 `03_screening_library/METADATA.md`를, 계산 요약은 `03_screening_library/input/dpp4_qsar_dataset_summary.json`을 참고하세요.
 
-각 단계 폴더의 `METADATA.md`에서 데이터 출처, 프로그램과 버전, 실행 조건, 결과, 한계를 확인할 수 있습니다. 아직 정하지 않은 프로젝트 항목은 `../skill/project_brief.md`를 참고하세요.
+각 단계 폴더의 `METADATA.md`에서 데이터 출처, 프로그램과 버전, 실행 조건, 결과, 한계를 확인할 수 있습니다. 아직 정하지 않은 프로젝트 항목은 `../skill/SKILL.md`를 참고하세요.
 
 ## 실험 기록에 포함할 설명
 

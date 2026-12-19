@@ -135,12 +135,15 @@ def main() -> None:
 
     input_path = args.input.resolve()
     queue = pd.read_csv(input_path)
-    required = {"molecule_chembl_id", "canonical_smiles"}
+    id_column = next((name for name in ("molecule_id", "molecule_chembl_id") if name in queue.columns), None)
+    required = {"canonical_smiles"}
     missing = required - set(queue.columns)
     if missing:
         raise ValueError(f"Input is missing required columns: {sorted(missing)}")
-    if queue["molecule_chembl_id"].duplicated().any():
-        raise ValueError("Input contains duplicate ChEMBL IDs")
+    if id_column is None:
+        raise ValueError("Input must contain molecule_id or molecule_chembl_id")
+    if queue[id_column].duplicated().any():
+        raise ValueError(f"Input contains duplicate IDs in {id_column}")
     if queue["canonical_smiles"].isna().any():
         raise ValueError("Input contains missing canonical SMILES")
 
@@ -214,11 +217,15 @@ def main() -> None:
              if (chunk_dir / f"admet_{i:04d}.csv.gz").exists()]
     predictions = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame(columns=["canonical_smiles"])
     predictions = predictions.drop_duplicates("canonical_smiles", keep="first")
+    collision_columns = (set(queue.columns) & set(predictions.columns)) - {"canonical_smiles"}
+    if collision_columns:
+        predictions = predictions.rename(columns={name: f"ADMET_{name}" for name in collision_columns})
+        prediction_columns = [f"ADMET_{name}" if name in collision_columns else name for name in prediction_columns]
     final = queue.merge(predictions, on="canonical_smiles", how="left", validate="many_to_one")
     final.to_csv(final_path, index=False, compression="gzip")
 
-    if final["molecule_chembl_id"].nunique() != len(queue):
-        raise RuntimeError("Final ADMET output failed ChEMBL ID count validation")
+    if final[id_column].nunique() != len(queue):
+        raise RuntimeError(f"Final ADMET output failed ID count validation for {id_column}")
     scored_rows = int(final[prediction_columns].notna().any(axis=1).sum()) if prediction_columns else 0
     map_rows = []
     for column in prediction_columns:
@@ -239,6 +246,7 @@ def main() -> None:
         "chunk_size_unique_smiles": args.chunk_size,
         "input_file": str(input_path.relative_to(ROOT)) if input_path.is_relative_to(ROOT) else str(input_path),
         "input_compounds": len(queue),
+        "id_column": id_column,
         "unique_structures": len(unique_smiles),
         "duplicate_structure_rows": len(queue) - len(unique_smiles),
         "predicted_compounds": scored_rows,

@@ -24,10 +24,12 @@ SEED = 20261216
 
 def prepare_one(args: tuple[int, dict[str, str]]) -> tuple[int, str, bytes | None, bool]:
     index, row = args
+    molecule_id = row.get("molecule_id", row.get("molecule_chembl_id", ""))
     mol = Chem.MolFromSmiles(row["canonical_smiles"])
     if mol is None:
-        return index, row["molecule_chembl_id"], None, False
-    mol.SetProp("_Name", row["molecule_chembl_id"])
+        return index, molecule_id, None, False
+    mol.SetProp("_Name", molecule_id)
+    mol.SetProp("molecule_id", molecule_id)
     for key, value in row.items():
         if value is not None:
             mol.SetProp(key, str(value))
@@ -35,11 +37,11 @@ def prepare_one(args: tuple[int, dict[str, str]]) -> tuple[int, str, bytes | Non
     params.randomSeed = SEED + index
     params.maxIterations = 1000
     if AllChem.EmbedMolecule(mol, params) < 0:
-        return index, row["molecule_chembl_id"], None, False
+        return index, molecule_id, None, False
     mmff = bool(AllChem.MMFFHasAllMoleculeParams(mol))
     if mmff:
         AllChem.MMFFOptimizeMolecule(mol, maxIters=200)
-    return index, row["molecule_chembl_id"], mol.ToBinary(Chem.PropertyPickleOptions.AllProps), mmff
+    return index, molecule_id, mol.ToBinary(Chem.PropertyPickleOptions.AllProps), mmff
 
 
 def write_manifest(path: Path, manifest: dict) -> None:
@@ -55,6 +57,7 @@ def main() -> None:
     parser.add_argument("--chunk-size", type=int, default=1000)
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--queue-path", type=Path, default=QUEUE, help="Optional CSV/CSV.GZ queue; defaults to the pChEMBL >= 7 queue")
+    parser.add_argument("--output-dir", type=Path, default=None, help="Optional output directory for prepared SDF chunks")
     args = parser.parse_args()
     queue_path = args.queue_path.resolve()
     if queue_path == QUEUE.resolve():
@@ -62,9 +65,11 @@ def main() -> None:
         queue_size = queue_summary["selected_for_next_stage"]
     else:
         import pandas as pd
-        queue_size = len(pd.read_csv(queue_path, usecols=["molecule_chembl_id"]))
+        queue_frame = pd.read_csv(queue_path, nrows=0)
+        id_column = "molecule_id" if "molecule_id" in queue_frame.columns else "molecule_chembl_id"
+        queue_size = len(pd.read_csv(queue_path, usecols=[id_column]))
     effective_limit = min(args.limit, queue_size) if args.limit > 0 else queue_size
-    out_dir = BASE / "output" / "dpp4_gnina_queue" / args.run_id
+    out_dir = (args.output_dir or BASE / "output" / "dpp4_gnina_queue" / args.run_id).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
     manifest_path = out_dir / "preparation_manifest.json"
     start_time = time.time()
@@ -101,7 +106,7 @@ def main() -> None:
             writer = Chem.SDWriter(str(chunk_file))
             for mol_index, chembl_id, binary, mmff in results:
                 if binary is None:
-                    manifest["embedding_failures"].append({"queue_index": mol_index, "molecule_chembl_id": chembl_id})
+                    manifest["embedding_failures"].append({"queue_index": mol_index, "molecule_id": chembl_id})
                     continue
                 writer.write(Chem.Mol(binary))
                 prepared_chunk += 1

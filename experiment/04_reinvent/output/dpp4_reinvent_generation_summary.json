@@ -1,0 +1,43 @@
+{
+  "reinvent_version": "4.8.24",
+  "reinvent_repository_commit": "98816bf",
+  "generation_seeds": {
+    "de_novo": 20261220,
+    "mol2mol": 20261221
+  },
+  "prior_files": {
+    "de_novo": {
+      "file": "reinvent_pubchem.prior",
+      "sha256": "fe8cd1678452ad292a8f93e97cb19a85959b729e17113e157180d5e69ae89ef3"
+    },
+    "mol2mol": {
+      "file": "mol2mol_medium_similarity.prior",
+      "sha256": "a0f40a2fb4baedaf51ae199bb38a61a8c8d26f03062977eaf06e34079e9f22ca"
+    }
+  },
+  "raw_generated_rows_by_method": {
+    "de_novo": 1941,
+    "mol2mol": 553
+  },
+  "raw_generated_rows_total": 2494,
+  "invalid_raw_smiles": 0,
+  "unique_valid_structures": 2494,
+  "method_contributions_to_unique_structures": {
+    "de_novo": 1941,
+    "mol2mol": 553
+  },
+  "exact_duplicates_of_seed_set": 2,
+  "exact_duplicates_of_prefiltered_chembl_pool": 140,
+  "exact_duplicates_of_dpp4_activity_training_set": 2,
+  "passes_prefiltered_pool_mw_logp_lipinski_rules": 1893,
+  "novel_exact_structures_passing_same_rules": 1751,
+  "novel_exact_structures_predicted_pchembl_ge7": 185,
+  "novel_exact_structures_with_training_similarity_ge0_85": 3,
+  "unique_novel_Murcko_scaffolds_vs_screened_ChEMBL_pool": 799,
+  "acyclic_generated_structures_passing_filters": 36,
+  "novelty_definition": "Not an exact canonical-SMILES match to the project's screened ChEMBL pool, DPP-4 activity training structures, or seed set; not a claim of global novelty or patentability.",
+  "druglike_prefilter": "MW 200-500 Da, RDKit Crippen logP -1 to 5, zero Lipinski violations, matching the project's ChEMBL prefilter.",
+  "QSAR_model": "Refit the project model: Morgan radius 2, 2048 bits; RandomForestRegressor 500 trees, min_samples_leaf 2, max_features 0.5, random_state 20261216.",
+  "interpretation": "QSAR estimates on generated structures may be out-of-domain. Similarity is descriptive; no similarity cutoff was used to call compounds inactive or active.",
+  "invalid_smiles_examples": []
+}

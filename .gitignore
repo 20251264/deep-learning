@@ -11,3 +11,9 @@ experiment/03_screening_library/output/dpp4_gnina_queue/**/gnina_progress.json
 experiment/03_screening_library/output/admet_script_pilot/
 experiment/03_screening_library/output/admet_*pilot*.csv
 experiment/03_screening_library/output/dpp4_gnina_queue/qsar_ge7_full_retry/obabel_pilot/
+
+# REINVENT chunk geometries and per-run logs are reproducible intermediate files.
+experiment/04_reinvent/output/gnina/ligands_*.sdf
+experiment/04_reinvent/output/gnina/*_gnina.sdf
+experiment/04_reinvent/output/gnina/*.log
+experiment/04_reinvent/output/admet/admet_chunks/

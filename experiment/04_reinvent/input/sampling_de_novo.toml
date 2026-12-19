@@ -1,0 +1,9 @@
+run_type = "sampling"
+device = "cuda:0"
+
+[parameters]
+model_file = "C:/Users/DS/deep-learning/repos/MolecularAI/REINVENT4/priors/reinvent_pubchem.prior"
+output_file = "C:\\Users\\DS\\deep-learning\\repos\\20251264\\deep-learning\\experiment\\04_reinvent\\output\\reinvent_pubchem_raw.csv"
+num_smiles = 2000
+unique_molecules = true
+randomize_smiles = true

@@ -24,8 +24,10 @@ def run_chunk(args: tuple[Path, Path, Path, int, int]) -> dict:
     sdf_path, output_path, log_path, cpu, seed = args
     expected_ids = []
     for mol in Chem.SDMolSupplier(str(sdf_path), removeHs=False):
-        if mol and mol.HasProp("molecule_chembl_id"):
-            expected_ids.append(mol.GetProp("molecule_chembl_id"))
+        if mol:
+            id_prop = "molecule_id" if mol.HasProp("molecule_id") else "molecule_chembl_id"
+            if mol.HasProp(id_prop):
+                expected_ids.append(mol.GetProp(id_prop))
 
     def active_container_id() -> str | None:
         listing = subprocess.run(["docker", "ps", "-q"], capture_output=True, text=True)
@@ -48,8 +50,10 @@ def run_chunk(args: tuple[Path, Path, Path, int, int]) -> dict:
     if output_path.exists() and output_path.stat().st_size > 0:
         output_ids = []
         for mol in Chem.SDMolSupplier(str(output_path), removeHs=False, sanitize=False):
-            if mol and mol.HasProp("molecule_chembl_id"):
-                output_ids.append(mol.GetProp("molecule_chembl_id"))
+            if mol:
+                id_prop = "molecule_id" if mol.HasProp("molecule_id") else "molecule_chembl_id"
+                if mol.HasProp(id_prop):
+                    output_ids.append(mol.GetProp(id_prop))
         if set(output_ids) >= set(expected_ids) and len(set(expected_ids)) == len(expected_ids):
             return {
                 "input": sdf_path.name,
@@ -77,8 +81,10 @@ def run_chunk(args: tuple[Path, Path, Path, int, int]) -> dict:
     output_ids = []
     if status == "completed":
         for mol in Chem.SDMolSupplier(str(output_path), removeHs=False, sanitize=False):
-            if mol and mol.HasProp("molecule_chembl_id"):
-                output_ids.append(mol.GetProp("molecule_chembl_id"))
+            if mol:
+                id_prop = "molecule_id" if mol.HasProp("molecule_id") else "molecule_chembl_id"
+                if mol.HasProp(id_prop):
+                    output_ids.append(mol.GetProp(id_prop))
     status = "completed" if status == "completed" and set(output_ids) >= set(expected_ids) else "incomplete"
     return {
         "input": sdf_path.name,
@@ -96,11 +102,12 @@ def run_chunk(args: tuple[Path, Path, Path, int, int]) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--run-id", default="qsar_ge7_pilot10")
+    parser.add_argument("--run-dir", type=Path, default=None, help="Optional directory containing preparation_manifest.json and SDF chunks")
     parser.add_argument("--workers", type=int, default=10)
     parser.add_argument("--cpu-per-worker", type=int, default=2)
     parser.add_argument("--max-chunks", type=int, default=0, help="0 runs every prepared chunk")
     args = parser.parse_args()
-    run_dir = BASE / "output" / "dpp4_gnina_queue" / args.run_id
+    run_dir = (args.run_dir or BASE / "output" / "dpp4_gnina_queue" / args.run_id).resolve()
     manifest_path = run_dir / "preparation_manifest.json"
     prep = json.loads(manifest_path.read_text(encoding="utf-8"))
     chunks = prep["chunks"]

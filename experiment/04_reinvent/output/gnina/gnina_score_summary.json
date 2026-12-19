@@ -1,0 +1,12 @@
+{
+  "run_id": "reinvent_generated",
+  "input_compounds": 1745,
+  "compounds_with_scored_poses": 1745,
+  "compounds_without_scored_pose": 0,
+  "total_scored_poses": 5235,
+  "poses_per_compound_distribution": {
+    "3": 1745
+  },
+  "compound_score_csv": "experiment\\04_reinvent\\output\\gnina\\gnina_compound_scores.csv",
+  "primary_ranking_metric": "maximum GNINA CNN_VS among returned poses; model score, not measured binding affinity"
+}

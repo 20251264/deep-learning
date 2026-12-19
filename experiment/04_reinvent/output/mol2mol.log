@@ -1,0 +1,116 @@
+01:25:44 <INFO> Started REINVENT 4.8.24 (C) AstraZeneca 2017, 2023 on 2026-12-20
+01:25:44 <INFO> Command line: C:\Users\DS\miniforge3\envs\reinvent4\Scripts\reinvent -s 20261221 -l C:/Users/DS/deep-learning/repos/20251264/deep-learning/experiment/04_reinvent/output/mol2mol.log C:/Users/DS/deep-learning/repos/20251264/deep-learning/experiment/04_reinvent/input/sampling_mol2mol.toml
+01:25:44 <INFO> Reading run configuration from C:\Users\DS\deep-learning\repos\20251264\deep-learning\experiment\04_reinvent\input\sampling_mol2mol.toml using format toml
+01:25:44 <INFO> User DS on host DESKTOP-U1S65FS
+01:25:44 <INFO> Python version 3.11.18
+01:25:44 <INFO> PyTorch version 2.12.0+cu126 git 7661cd9c6b841b62b7f411aa52ec51f05457263b
+01:25:44 <INFO> PyTorch compiled with CUDA version 12.6
+01:25:44 <INFO> RDKit version 2026.09.1
+01:25:44 <INFO> Platform Windows-10-10.0.26300-SP0
+01:25:44 <INFO> Number of PyTorch CUDA devices 1
+01:25:44 <INFO> Using GPU device:0 NVIDIA GeForce RTX 4060
+01:25:44 <INFO> GPU memory: 7106 MiB free, 8187 MiB total
+01:25:44 <INFO> Set seed for all random generators to 20261221
+01:25:44 <INFO> Starting Sampling
+01:25:44 <ERRO> C:\Users\DS\deep-learning\repos\MolecularAI\REINVENT4\priors\mol2mol_medium_similarity.prior has invalid hash:
+{ 'comments': [],
+  'creation_date': 0,
+  'date_format': 'UNIX epoch',
+  'hash_id': 'b67da12a3b4abf1ea4f6d24c0ac58d50',
+  'hash_id_format': 'xxhash.xxh3_128_hex 3.4.1',
+  'model_id': '0c2799f6b12342b3a31b97c755f8f13a',
+  'model_id_format': 'uuid.uuid4 3.10.12',
+  'origina_data_source': 'ChEMBL 28',
+  'updates': []}
+01:25:45 <INFO> Number of network parameters: 17,462,400
+01:25:45 <INFO> Network architecture:
+EncoderDecoder(
+  (encoder): Encoder(
+    (layers): ModuleList(
+      (0-5): 6 x EncoderLayer(
+        (self_attn): MultiHeadedAttention(
+          (linears): ModuleList(
+            (0-3): 4 x Linear(in_features=256, out_features=256, bias=True)
+          )
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (feed_forward): PositionwiseFeedForward(
+          (w_1): Linear(in_features=256, out_features=2048, bias=True)
+          (w_2): Linear(in_features=2048, out_features=256, bias=True)
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (sublayer): ModuleList(
+          (0-1): 2 x SublayerConnection(
+            (norm): LayerNorm()
+            (dropout): Dropout(p=0.1, inplace=False)
+          )
+        )
+      )
+    )
+    (norm): LayerNorm()
+  )
+  (decoder): Decoder(
+    (layers): ModuleList(
+      (0-5): 6 x DecoderLayer(
+        (self_attn): MultiHeadedAttention(
+          (linears): ModuleList(
+            (0-3): 4 x Linear(in_features=256, out_features=256, bias=True)
+          )
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (src_attn): MultiHeadedAttention(
+          (linears): ModuleList(
+            (0-3): 4 x Linear(in_features=256, out_features=256, bias=True)
+          )
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (feed_forward): PositionwiseFeedForward(
+          (w_1): Linear(in_features=256, out_features=2048, bias=True)
+          (w_2): Linear(in_features=2048, out_features=256, bias=True)
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (sublayer): ModuleList(
+          (0-2): 3 x SublayerConnection(
+            (norm): LayerNorm()
+            (dropout): Dropout(p=0.1, inplace=False)
+          )
+        )
+      )
+    )
+    (norm): LayerNorm()
+  )
+  (src_embed): Sequential(
+    (0): Embeddings(
+      (lut): Embedding(128, 256)
+    )
+    (1): PositionalEncoding(
+      (dropout): Dropout(p=0.1, inplace=False)
+    )
+  )
+  (tgt_embed): Sequential(
+    (0): Embeddings(
+      (lut): Embedding(128, 256)
+    )
+    (1): PositionalEncoding(
+      (dropout): Dropout(p=0.1, inplace=False)
+    )
+  )
+  (generator): Generator(
+    (proj): Linear(in_features=256, out_features=128, bias=True)
+  )
+)
+01:25:45 <INFO> Using generator Mol2Mol
+01:25:45 <INFO> Writing sampled SMILES to CSV file C:\Users\DS\deep-learning\repos\20251264\deep-learning\experiment\04_reinvent\output\mol2mol_raw.csv
+01:25:45 <WARN> randomize_smiles was set to True but the model was not trained with randomized SMILES.  Setting randomize_smiles to False.
+01:25:45 <INFO> Sampling 1000 SMILES from model C:/Users/DS/deep-learning/repos/MolecularAI/REINVENT4/priors/mol2mol_medium_similarity.prior
+01:26:09 <INFO> Sampled SMILES Cc1nc2c(cn1)c1n2C[C@H](N)[C@@H](c2cc(F)c(F)cc2F)C1 failed to sanitize.
+01:26:09 <INFO> Sampled SMILES Cc1cc2ncc(N3CC[C@H](c4cc(F)c(F)cc4F)[C@@H](N)C3)n2n1 failed to sanitize.
+01:26:09 <INFO> Sampled SMILES Cc1cc2nc3n(n2cn1)C[C@H](N)[C@@H](c1cc(F)c(F)cc1F)C3 failed to sanitize.
+01:26:09 <INFO> Sampled SMILES COc1cc(Cl)c2cc3n(nc2c1)C[C@H](N)[C@@H](c1cc(F)c(F)cc1F)C3 failed to sanitize.
+01:26:09 <INFO> Sampled SMILES CCn1c2nc3n(c2nc1=O)C[C@H](N)[C@@H](c1cc(F)c(F)cc1F)C3 failed to sanitize.
+01:26:09 <INFO> Sampled SMILES CS(=O)(=O)N1Cc2cc(-c3cnc4n(c3)C[C@H](N)[C@@H](c3cc(F)c(F)cc3F)C4)ccc2C1 failed to sanitize.
+01:26:09 <INFO> Sampled SMILES COc1cccc2ccc(N3CC[C@H](c4cc(F)c(F)cc4F)[C@@H](N)C3)nn12 failed to sanitize.
+01:26:09 <INFO> Sampled SMILES N[C@H]1CN(c2ccc3cnc(C(F)(F)F)nn3n2)CC[C@@H]1c1cc(F)c(F)cc1F failed to sanitize.
+01:26:10 <INFO> Removed 447 invalid SMILES
+01:26:10 <INFO> Peak reserved GPU memory usage: 620.000 MiB
+01:26:10 <INFO> Finished REINVENT on 2026-12-20

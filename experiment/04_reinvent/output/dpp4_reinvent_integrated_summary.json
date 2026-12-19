@@ -1,0 +1,37 @@
+{
+  "input_generated_unique_exact_novel_druglike": 1751,
+  "admet_scored": 1751,
+  "gnina_scored": 1745,
+  "gnina_unscored": 6,
+  "pose_count_distribution": {
+    "3": 1745
+  },
+  "pareto_structures_qsar_vs_gnina": 12,
+  "diverse_pareto_review_set": 11,
+  "high_score_admet_review_flags_threshold": 0.8,
+  "review_flag_endpoints": [
+    "AMES",
+    "ClinTox",
+    "DILI",
+    "hERG",
+    "Carcinogens_Lagunin",
+    "Skin_Reaction",
+    "NR-AR-LBD",
+    "NR-AR",
+    "NR-AhR",
+    "NR-Aromatase",
+    "NR-ER-LBD",
+    "NR-ER",
+    "NR-PPAR-gamma",
+    "SR-ARE",
+    "SR-ATAD5",
+    "SR-HSE",
+    "SR-MMP",
+    "SR-p53"
+  ],
+  "generation_method_rows": {
+    "de_novo": 1426,
+    "mol2mol": 325
+  },
+  "interpretation": "Pareto set maximizes predicted QSAR pChEMBL and GNINA CNN_VS independently. It is a computational review aid, not experimental activity. ADMET review flags are model scores, not safety conclusions."
+}
