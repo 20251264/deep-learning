@@ -1,0 +1,59 @@
+{
+ "metric": "RDKit SA score (Ertl & Schuffenhauer 2009), 1=easy to 10=hard",
+ "rdkit_contrib_module": "SA_Score/sascorer.py",
+ "interpretation_bands_note": "구간 경계 3.5 / 6.0은 보고 편의용 표시이며 원 논문의 합격 기준이 아니다. SA score는 모델 예측이 아니라 조각 빈도 기반 결정론적 지표이고, 실제 합성 경로나 수율을 보장하지 않는다.",
+ "chembl_priority_group": {
+  "n": 136935,
+  "n_failed_parse": 0,
+  "median": 3.154,
+  "mean": 3.223,
+  "p05": 2.271,
+  "p95": 4.439,
+  "min": 1.661,
+  "max": 7.576,
+  "fraction_le_6.0": 0.9992,
+  "count_gt_6.0": 115
+ },
+ "reinvent_generated_filtered": {
+  "n": 1751,
+  "n_failed_parse": 0,
+  "median": 2.849,
+  "mean": 2.948,
+  "p05": 1.98,
+  "p95": 4.351,
+  "min": 1.532,
+  "max": 6.594,
+  "fraction_le_6.0": 0.9983,
+  "count_gt_6.0": 3
+ },
+ "candidate_pool_10": {
+  "n": 10,
+  "n_failed_parse": 0,
+  "median": 3.464,
+  "mean": 3.375,
+  "p05": 2.413,
+  "p95": 4.278,
+  "min": 1.983,
+  "max": 4.671,
+  "fraction_le_6.0": 1.0,
+  "count_gt_6.0": 0
+ },
+ "reinvent_review_set_11": {
+  "n": 11,
+  "n_failed_parse": 0,
+  "median": 3.129,
+  "mean": 3.105,
+  "p05": 2.458,
+  "p95": 3.775,
+  "min": 2.426,
+  "max": 3.821,
+  "fraction_le_6.0": 1.0,
+  "count_gt_6.0": 0
+ },
+ "inputs": {
+  "chembl_priority_group": "experiment/03_screening_library/output/dpp4_integrated_priority_results.csv.gz",
+  "reinvent_generated": "experiment/04_reinvent/output/dpp4_reinvent_integrated_results.csv.gz",
+  "candidate_pool": "experiment/03_screening_library/output/dpp4_shortlist_review_10.csv",
+  "reinvent_review_set": "experiment/04_reinvent/output/dpp4_reinvent_pareto_review_20.csv"
+ }
+}

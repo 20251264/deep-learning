@@ -14,6 +14,7 @@
 | GNINA·ADMET | 저장 QSAR 점수(소수 넷째 자리) 기준 우선순위군 도킹 136,882개 점수 완료, ADMET 136,935개 예측 완료. 3D 미복구 53개 별도 기록 | 통합 결과 및 실행 요약은 `03_screening_library/output/` |
 | 저점수 구간 확장 | QSAR 내부 검증의 pChEMBL ≥7 재현율이 74.5%이고 전체 ChEMBL에 대한 외부 검증이 아니므로, 낮은 점수도 모두 버리지 않고 6–7, 5–6, 5 미만에서 각 300개씩 탐색. 897개 GNINA 점수 및 900개 ADMET 예측 완료. 3개 미복구, 표본에서 우선순위군 GNINA 95백분위 초과 25개 | `03_screening_library/output/dpp4_low_qsar_expansion_summary.json` |
 | REINVENT 구조 확장 | de novo와 Mol2Mol에서 유효 구조 2,494개 생성. 프로젝트 비교자료와 정확히 겹치지 않고 동일 약물유사성 필터를 통과한 1,751개 모두 ADMET, 1,745개 GNINA 계산 완료. 6개는 3D 구조 미복구 | `04_reinvent/METADATA.md` |
+| 합성 접근성 점검 | RDKit SA score를 우선순위군 136,935개와 REINVENT 생성 구조 1,751개에 전수 계산. 생성 구조 중앙값 2.849로 기존 ChEMBL 우선순위군 3.154보다 낮았고, 후보 풀 10개와 REINVENT 검토 11개는 모두 SA 6.0 이하 | `05_synthetic_accessibility/METADATA.md` |
 | REINVENT 계산상 검토 후보 | QSAR·GNINA 독립 점수의 파레토 구조 12개, Murcko 골격을 고려한 검토 목록 11개. 모델 예측 기반 계산 검토이며 실험 활성을 뜻하지 않음 | `04_reinvent/output/` |
 
 ## ChEMBL 후보 풀 구성 및 처리량 점검
@@ -30,6 +31,7 @@ experiment/
   01_structure_validation/    # 수용체·기준 리간드 준비와 재도킹 점검
   03_screening_library/       # 전체 후보 필터링, QSAR, GNINA, ADMET 및 저점수 탐색 표본
   04_reinvent/                # Mol2Mol/de novo 생성 및 생성 구조의 후속 모델 계산
+  05_synthetic_accessibility/ # RDKit SA score 합성 접근성 전수 계산 및 분포 비교
 ```
 
 ## DPP-4 QSAR 학습자료 준비 (2026-12)
