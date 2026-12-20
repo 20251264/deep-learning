@@ -282,3 +282,17 @@ QSAR 기준 미만에서 놓칠 후보가 있는지 확인하기 위해 900개 �
 
 - 최종 역할별 후보 CSV에 포즈 모드 일관성을 추가했습니다. CHEMBL1185114는 GNINA 3개 포즈 모두 Glu205/Glu206/Ser630에 근접했고, CHEMBL5013572는 대체 포즈 2개가 탑 포즈에서 10 Å 가량 벗어났습니다. 독립 실행 또는 실험 결합 안정성은 아닙니다. 세부사항은 [`CANDIDATE_SELECTION.md`](CANDIDATE_SELECTION.md)를 참고하세요.
 - 결과: `output/dpp4_candidate_pose_robustness.csv`, `output/dpp4_candidate_pose_modes.csv`, `output/figures/dpp4_candidate_pose_robustness.png`; 재현 코드: `analyze_dpp4_pose_robustness.py`.
+
+
+## 보고서용 단계별 퍼널 그림 (2026-12-21)
+
+- 보고서 3절에 쓰는 단계별 후보 수 그림을 미리 생성해 보관합니다. 보고서 작성 모델이 매번 새로 그리지 않고 이 파일을 그대로 불러 쓰도록 `skill/SKILL.md`에 지정했습니다.
+- 막대 길이가 실제 통과 수에 비례하도록 **로그 눈금 가로 막대그래프**로 그렸고, 각 막대 끝 바깥에 실제 수치와 3D 미복구 건수를 라벨로 표시했습니다. 상자를 이어 붙인 장식 도식은 사용하지 않았습니다.
+- 본류(ChEMBL 전체 스크리닝), 분기 1(QSAR 저점수 확장), 분기 2(REINVENT 구조 생성)를 색과 소제목으로 구분했습니다. 색은 색각 이상 친화적인 3색으로 제한했습니다.
+- 그림에 쓴 수치는 새로 계산하지 않고 아래 기존 결과 파일에서 가져왔습니다.
+  - 등록 분자 2,921,148 / 구조 확보 2,897,819 / 필터 통과 1,813,583: 이 문서 13행, 32행
+  - 우선순위군 136,935 / GNINA 136,882 / 미복구 53: `output/dpp4_calculation_audit.json`
+  - 저점수 패널 900 / 897 / p95 초과 25: `output/dpp4_low_qsar_expansion_summary.json`
+  - REINVENT 2,494 / 1,751 / 1,745 / 검토 11 / 신규 골격 799: `experiment/04_reinvent/output/dpp4_reinvent_generation_summary.json`, `dpp4_reinvent_integrated_summary.json`
+  - 역할별 후보 풀 10 / 집중 비교 5: `output/dpp4_shortlist_review_10.csv`, `output/dpp4_candidate_followup_tiers.csv`
+- 결과: `output/figures/dpp4_screening_funnel.png`; 재현 코드: `make_dpp4_funnel_figure.py` (의존성: matplotlib, 한글 글꼴 Noto Sans CJK KR 등).
