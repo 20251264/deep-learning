@@ -21,6 +21,7 @@
 - 저 QSAR 확장 이유·결과: `experiment/03_screening_library/output/dpp4_low_qsar_expansion_summary.json`, `experiment/03_screening_library/output/figures/dpp4_low_qsar_expansion.png`
 - REINVENT 실행·통합 요약: `experiment/04_reinvent/METADATA.md`, `experiment/04_reinvent/output/dpp4_reinvent_generation_summary.json`, `experiment/04_reinvent/output/dpp4_reinvent_integrated_summary.json`
 - REINVENT 후보·그림: `experiment/04_reinvent/output/dpp4_reinvent_pareto_review_20.csv`, `experiment/04_reinvent/output/figures/dpp4_reinvent_qsar_gnina_landscape.png`, `experiment/04_reinvent/output/figures/dpp4_reinvent_pareto_structures.png`
+- 선택성 예측 요약·그림: `experiment/06_selectivity/METADATA.md`, `experiment/06_selectivity/output/dpp8_dpp9_qsar_validation.json`, `experiment/06_selectivity/output/dpp4_candidate_selectivity.csv`, `experiment/06_selectivity/output/figures/dpp4_selectivity_prediction.png`
 - 합성 접근성(SA score) 요약·그림: `experiment/05_synthetic_accessibility/METADATA.md`, `experiment/05_synthetic_accessibility/output/dpp4_sa_score_summary.json`, `experiment/05_synthetic_accessibility/output/dpp4_sa_score_candidates.csv`, `experiment/05_synthetic_accessibility/output/figures/dpp4_sa_score_distribution.png`
 
 이 중 핵심을 뒷받침하는 그림 4–6개만 골라 사용합니다. 24개 알려진 활성 화합물 파일럿과 100개 설정 벤치마크는 보고서 본문에서 다루지 않습니다. 이들은 실행 점검용 보조 계산이며, 전체 ChEMBL 스크리닝 결과와 후보 도출 근거에 포함하지 않습니다. 보고서의 입력 수와 통과·실패 수는 아래 통합 프로젝트 브리프와 해당 요약표를 대조합니다. 불일치가 있으면 수치를 임의로 맞추지 말고 해당 항목만 확인 필요로 표시합니다.
@@ -255,6 +256,16 @@ OpenCode의 `/report` 명령으로 이 스킬을 읽은 뒤, 위에 나열한 �
 - QSAR 학습 구조와 최대 Morgan Tanimoto 0.85 이상인 3개뿐이라 생성 구조의 QSAR는 외삽 불확실성이 큽니다. QSAR와 GNINA를 각각 최대화한 Pareto 집합은 12개, 골격 중복을 줄인 검토 세트는 11개입니다. ADMET을 합성 단일 점수로 섞지 않았습니다.
 - 실행 설정·실패 수·결과 해석은 `experiment/04_reinvent/METADATA.md`를 따른다. 전체 통합표, 11개 검토 후보, 점수 비교 그림과 구조 그림은 위 보고서용 결과 파일 목록을 사용합니다.
 
+## DPP-8 / DPP-9 선택성 예측
+
+- DPP-4는 세린 프로테아제 S9B 계열이고 같은 계열에 DPP-8·DPP-9가 있습니다. Lankas 등(2005)은 선택적 DPP-8/9 억제제가 랫드에서 탈모·혈소판감소·비장 비대·다기관 조직병리 변화와 사망을, 개에서 위장관 독성을 일으켰다고 보고했고, 임상 후보의 선택성 평가가 이 계열의 안전성에 중요할 수 있다고 결론지었습니다. **해당 문헌의 동물 실험 보고값이며 본 프로젝트의 계산 결과가 아닙니다.** 보고서에서 이 배경을 쓸 때 `Diabetes` 54, 2988–2994 (2005), doi:10.2337/diabetes.54.10.2988을 인용하고 참고문헌에 서지정보를 적습니다.
+- 앞 단계 모델은 DPP-4 하나만 보거나 표적과 무관한 일반 물성을 보므로 비표적 예측이 비어 있었습니다. 이 단계가 그 자리를 채웁니다.
+- DPP-8 `CHEMBL4657`, DPP-9 `CHEMBL4793`의 ChEMBL 37 IC50 자료를 DPP-4와 같은 필터로 모아, **같은 표현·같은 모델·같은 검증 방식**으로 학습했습니다. 설정을 일치시킨 이유는 마진이 모델 차이가 아니라 분자 차이를 반영하게 하기 위해서입니다.
+- 내부 골격 분할 교차검증: DPP-8 학습 1,005개 MAE 0.503·R² 0.488(기준선 0.760), DPP-9 학습 680개 MAE 0.496·R² 0.597(기준선 0.887). 둘 다 외부 검증이 아닙니다.
+- 선택성 마진 = 예측 DPP-4 pChEMBL − max(예측 DPP-8, 예측 DPP-9). **후보 21개 모두 마진이 양수**였습니다. ChEMBL 후보 풀 10개 중앙값 2.235(0.798–3.078), REINVENT 검토 11개 중앙값 2.726(2.223–3.072).
+- 집중 비교 5개 중 CHEMBL1739445 2.637, CHEMBL1185114 2.548가 상위였고, **저 QSAR 확장군에서 올라온 CHEMBL4781268 1.083과 CHEMBL5013572 1.014가 가장 낮았습니다.** 이 둘은 DPP-8/9 학습 자료와의 최대 Tanimoto도 0.23–0.30으로 낮아 마진 자체의 불확실성이 큽니다. 보고서에서 두 후보를 다룰 때 이 점을 함께 적습니다.
+- 마진은 서로 다른 두 모델 예측값의 차이이므로 두 모델의 오차가 함께 실립니다. 실험 선택성이 아니고, 마진에 합격 기준을 두지 않았으며 자동 탈락 근거로 쓰지 않았습니다. 상세 조건·한계는 `experiment/06_selectivity/METADATA.md`를 따릅니다.
+
 ## 합성 접근성(SA score) 점검
 
 - REINVENT 생성 구조가 실제로 합성 가능한 범위에 있는지 확인하려고 RDKit `Contrib/SA_Score`(Ertl & Schuffenhauer, 2009)를 계산했습니다. 1(쉬움)~10(어려움) 범위이며, 모델 예측이 아니라 조각 빈도와 구조 복잡도에서 계산하는 결정론적 지표입니다.
@@ -334,8 +345,9 @@ OpenCode의 `/report` 명령으로 이 스킬을 읽은 뒤, 위에 나열한 �
 3. 후보가 줄어든 주요 단계와 최종 규모 (세부 기준값·모든 단계 수를 문장으로 나열하지 말고 핵심 흐름 그림에 표시)
 4. 최종 후보의 분자 구조와 예측 결과 — **점수 나열로 끝내지 말고, 구조가 결합 부위와 어떻게 맞물리는지 설명한다.** 이 항목은 과제 필수 요구사항이므로 가장 공들여 쓴다. 아래 `후보 구조 설명 작성 기준`을 따른다.
 5. REINVENT를 사용해 넓힌 화학 공간과 생성·필터·후속 계산 결과, 그리고 **생성 구조의 합성 접근성(SA score) 점검 결과**. 생성 구조를 제시하면서 합성 가능성을 확인하지 않으면 안 되므로 이 비교는 반드시 포함한다.
-6. 한계와 해석상 주의 (예측은 실험적 효능·임상적 효과의 증명이 아님)
-7. 재현 정보 (보고서 작성 모델명, 계산 모델명·버전, 데이터 출처, 실험 계산 설정 — 자료에 있는 것만)
+6. **DPP-8/DPP-9 선택성 예측 결과**와 그 한계. DPP-4 억제제 계열의 알려진 안전성 쟁점이므로 비표적 예측을 별도 항목으로 다룬다.
+7. 한계와 해석상 주의 (예측은 실험적 효능·임상적 효과의 증명이 아님)
+8. 재현 정보 (보고서 작성 모델명, 계산 모델명·버전, 데이터 출처, 실험 계산 설정 — 자료에 있는 것만)
 
 각 항목은 `experiment/`에 근거 자료가 있을 때만 구체적으로 작성한다. 근거가 없으면 "해당 없음" 또는 "확인 필요"로 둔다.
 
@@ -347,7 +359,14 @@ OpenCode의 `/report` 명령으로 이 스킬을 읽은 뒤, 위에 나열한 �
 - 표와 그림은 보고서에서 주장하는 내용을 직접 뒷받침할 때만 넣는다. 같은 정보를 표와 그래프에 중복해서 싣지 않는다.
 - 그림 하나에는 질문 하나만 담고, 본문에서는 핵심 해석 한 문장과 필요한 한계만 설명한다. 그림 캡션은 데이터 범위·모델 점수/단위·핵심 비교를 짧게 밝힌다.
 - 예시 보고서처럼 모든 표와 그림에는 번호가 붙은 설명형 캡션을 달고, 캡션에 해당 자료의 출처 번호를 넣는다. 캡션은 `무엇을 보여주는가 + 필요한 표본 수/모델/판정 기준`만 담는다. 본문에서는 그림과 표가 말해주는 결론을 먼저 쓰고, 축이나 표의 각 칸을 다시 문장으로 풀어 반복하지 않는다.
-- 글보다 결과 시각화가 중심이 되게 한다. 핵심 그림 4–6개와 표 2–3개를 사용한다. 추천 구성은 (1) 단계별 후보 수를 보여주는 데이터 기반 퍼널/흐름 그림, (2) QSAR 검증 성능 그림, (3) 5개 후보의 모델 점수·핵심 물성 비교 그림, (4) 후보 구조 패널, (5) 저점수 구간별 GNINA 결과 그래프, (6) REINVENT 생성 공간 및 대표 결과 그림이다. 모델별 역할·선택 이유는 짧은 표 하나에 합치고, 후보 비교는 핵심 5개 위주로 보여준다. 모든 물질·모든 숫자를 한 번에 표로 옮기지 않는다. 같은 정보를 그림과 표에 중복하지 않고, 그림/표마다 메시지 하나와 짧은 캡션만 둔다.
+- 글보다 결과 시각화가 중심이 되게 한다. 핵심 그림 **6개**와 표 2–3개를 사용한다. 그림은 아래 우선순위대로 고르고, 10페이지를 넘길 것 같으면 글을 먼저 줄이되 그림 수는 6개를 유지한다.
+  1. 단계별 후보 수 퍼널 — `dpp4_screening_funnel.png` (미리 생성된 파일 사용)
+  2. 후보 구조 패널 — 집중 비교 5개
+  3. **DPP-8/DPP-9 선택성 예측** — `dpp4_selectivity_prediction.png`
+  4. QSAR 검증 성능 — `dpp4_qsar_scaffold_cv.png`
+  5. **합성 접근성 분포 비교** — `dpp4_sa_score_distribution.png`
+  6. REINVENT 생성 공간 또는 저점수 구간별 GNINA 결과 중 하나
+  선택성과 합성 접근성 그림은 이 프로젝트가 표적 결합 예측에만 의존하지 않았음을 보여주는 자료이므로 빼지 않는다. 모델별 역할·선택 이유는 짧은 표 하나에 합치고, 후보 비교는 핵심 5개 위주로 보여준다. 모든 물질·모든 숫자를 한 번에 표로 옮기지 않는다. 같은 정보를 그림과 표에 중복하지 않고, 그림/표마다 메시지 하나와 짧은 캡션만 둔다.
 - **보고서 3절의 후보 흐름 그림은 새로 그리지 않는다. 미리 생성해 둔 `experiment/03_screening_library/output/figures/dpp4_screening_funnel.png`를 그대로 불러 쓴다.** 이 그림은 막대 길이가 실제 통과 수에 비례하는 로그 축 가로 막대그래프이며, 본류·저점수 확장·REINVENT 분기를 색과 소제목으로 구분하고 각 막대 끝에 실제 수치와 미복구 건수를 표시한다. 재현 코드는 `experiment/03_screening_library/make_dpp4_funnel_figure.py`다.
 - 이 그림을 본문 폭(약 16–17 cm)에 맞춰 한 번만 배치하고, 그림이 이미 보여주는 단계별 숫자를 본문 문장으로 다시 나열하지 않는다. 본문에는 그림에서 읽어야 할 결론만 1–2문장으로 쓴다.
 - 윤곽선 네모 상자를 이어 붙인 장식 도식, 상자 너비가 통과 수에 비례하지 않는 사다리꼴 도식, 숫자만 넣은 카드 그림은 금지한다. 위 파일을 쓸 수 없는 경우에만 `단계 | 입력 수 | 통과 수 | 제외·미복구 수` 네 열의 간단한 표로 대체한다.

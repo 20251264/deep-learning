@@ -1,0 +1,61 @@
+{
+ "purpose": "DPP-4 선택성 예측. DPP-8/DPP-9 동시 억제는 전임상 독성과 연관이 보고된 계열 이슈이므로 비표적 예측을 따로 계산했다.",
+ "targets": {
+  "DPP-4": "CHEMBL284",
+  "DPP-8": "CHEMBL4657",
+  "DPP-9": "CHEMBL4793"
+ },
+ "method": "DPP-4 기준 모델과 동일: RDKit Morgan radius 2 / 2048 bit, RandomForestRegressor(n_estimators=500, min_samples_leaf=2, max_features=0.5), Murcko scaffold GroupKFold 5겹 내부 검증. 정확한(=) IC50 기록만 사용하고 화합물별 중앙값으로 통합.",
+ "random_seed": 20261216,
+ "validation": {
+  "dpp8": {
+   "compounds": 1005,
+   "exact_ic50_records": 1052,
+   "murcko_scaffold_groups": 430,
+   "MAE": 0.503,
+   "RMSE": 0.6734,
+   "R2": 0.4875,
+   "baseline_mean_MAE": 0.7604,
+   "label_median": 5.18,
+   "validation": "5-fold GroupKFold grouped by Murcko scaffold; acyclic compounds in their own groups"
+  },
+  "dpp9": {
+   "compounds": 680,
+   "exact_ic50_records": 712,
+   "murcko_scaffold_groups": 288,
+   "MAE": 0.496,
+   "RMSE": 0.6918,
+   "R2": 0.5965,
+   "baseline_mean_MAE": 0.8874,
+   "label_median": 5.295,
+   "validation": "5-fold GroupKFold grouped by Murcko scaffold; acyclic compounds in their own groups"
+  }
+ },
+ "selectivity_margin_definition": "predicted DPP-4 pChEMBL − max(predicted DPP-8, predicted DPP-9) pChEMBL",
+ "candidate_summary": {
+  "ChEMBL 후보 풀": {
+   "n": 10,
+   "margin_median": 2.235,
+   "margin_min": 0.798,
+   "margin_max": 3.078,
+   "count_margin_le_0": 0,
+   "max_tanimoto_to_dpp8_training_median": 0.417,
+   "max_tanimoto_to_dpp9_training_median": 0.403
+  },
+  "REINVENT 검토 세트": {
+   "n": 11,
+   "margin_median": 2.726,
+   "margin_min": 2.223,
+   "margin_max": 3.072,
+   "count_margin_le_0": 0,
+   "max_tanimoto_to_dpp8_training_median": 0.522,
+   "max_tanimoto_to_dpp9_training_median": 0.587
+  }
+ },
+ "limitations": [
+  "마진은 서로 다른 두 모델의 예측값 차이이므로 두 모델의 오차가 함께 실린다. 실험 선택성 측정이 아니다.",
+  "DPP-8/DPP-9 모델 검증은 내부 골격 분할 교차검증이며 외부 검증이 아니다.",
+  "후보가 DPP-8/DPP-9 학습 분포에서 멀면 예측이 외삽이다. 후보별 최대 Tanimoto를 함께 저장했다.",
+  "마진에 합격 기준을 두지 않았다. 자동 탈락이나 선정 근거로 단독 사용하지 않는다."
+ ]
+}
