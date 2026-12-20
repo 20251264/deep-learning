@@ -102,10 +102,10 @@ def make_figure(chembl: np.ndarray, reinvent: np.ndarray, cand: pd.DataFrame) ->
         "axes.facecolor": "white",
     })
     fig, (ax1, ax2) = plt.subplots(
-        1, 2, figsize=(6.9, 3.0), dpi=300, gridspec_kw={"width_ratios": [1.25, 1.0], "wspace": 0.42}
+        1, 2, figsize=(6.9, 3.2), dpi=300, gridspec_kw={"width_ratios": [1.15, 1.0], "wspace": 0.55}
     )
 
-    bins = np.arange(1.0, 9.01, 0.25)
+    bins = np.arange(1.0, 9.01, 0.2)
     ax1.hist(chembl[~np.isnan(chembl)], bins=bins, density=True, color=C_CHEMBL,
              alpha=0.85, label=f"ChEMBL 우선순위군 (n={np.sum(~np.isnan(chembl)):,})", zorder=3)
     ax1.hist(reinvent[~np.isnan(reinvent)], bins=bins, density=True, histtype="step",
@@ -116,20 +116,40 @@ def make_figure(chembl: np.ndarray, reinvent: np.ndarray, cand: pd.DataFrame) ->
              fontsize=7.6, color=TEXT_SECONDARY, va="top")
     ax1.set_xlabel("SA score (1 = 쉬움 … 10 = 어려움)", fontsize=8.6, color=TEXT_SECONDARY)
     ax1.set_ylabel("밀도", fontsize=8.6, color=TEXT_SECONDARY)
-    ax1.set_xlim(1, 9)
+    ax1.set_xlim(1.5, 7.2)
     ax1.legend(fontsize=7.4, frameon=False, loc="upper right", bbox_to_anchor=(1.02, 1.16))
 
-    cand = cand.sort_values("sa_score")
-    ypos = np.arange(len(cand))
-    colors = [C_ALERT if v > MODERATE_MAX else (C_REINVENT if g == "REINVENT" else C_CHEMBL)
-              for v, g in zip(cand["sa_score"], cand["group"])]
-    ax2.scatter(cand["sa_score"], ypos, s=34, color=colors, zorder=4)
+    # 21개를 모두 개별 행으로 두면 본문 폭에서 라벨이 뭉개지므로,
+    # 보고서가 실제로 다루는 집중 비교 5개만 개별 행으로 두고 나머지는 묶음 행으로 보여준다.
+    focus = cand[cand["in_report_focus_set"]].sort_values("sa_score", ascending=False)
+    rest_pool = cand[(cand["group"] == "ChEMBL") & (~cand["in_report_focus_set"])]["sa_score"].to_numpy()
+    rein = cand[cand["group"] == "REINVENT"]["sa_score"].to_numpy()
+
+    labels, y = [], 0
+    for _, r in focus.iterrows():
+        colour = C_ALERT if r["sa_score"] > MODERATE_MAX else C_CHEMBL
+        ax2.scatter(r["sa_score"], y, s=40, color=colour, zorder=5)
+        ax2.text(r["sa_score"], y + 0.34, f"{r['sa_score']:.2f}", fontsize=7.0,
+                 color=TEXT_SECONDARY, ha="center", va="bottom", zorder=5)
+        labels.append(str(r["id"]))
+        y -= 1
+    y -= 0.5
+    for name, vals, colour in [(f"후보 풀 나머지 {len(rest_pool)}개", rest_pool, C_CHEMBL),
+                               (f"REINVENT 검토 {len(rein)}개", rein, C_REINVENT)]:
+        ax2.scatter(vals, np.full(len(vals), y), s=26, color=colour, alpha=0.75, zorder=4)
+        labels.append(name)
+        y -= 1
+
+    ypos = list(range(0, -len(labels), -1))
+    ypos = [p if p > -len(focus) else p - 0.5 for p in ypos]
     ax2.axvline(MODERATE_MAX, color=TEXT_SECONDARY, linestyle="--", linewidth=1.0, zorder=2)
+    ax2.text(MODERATE_MAX + 0.1, 0.55, f"SA {MODERATE_MAX}", fontsize=7.4,
+             color=TEXT_SECONDARY, va="center")
     ax2.set_yticks(ypos)
-    ax2.set_yticklabels(cand["label"], fontsize=7.2, color=TEXT_PRIMARY)
-    ax2.set_xlabel("SA score", fontsize=8.6, color=TEXT_SECONDARY)
-    ax2.set_xlim(1, 9)
-    ax2.set_ylim(-0.8, len(cand) - 0.2)
+    ax2.set_yticklabels(labels, fontsize=7.8, color=TEXT_PRIMARY)
+    ax2.set_xlabel("SA score (낮을수록 합성 쉬움)", fontsize=8.6, color=TEXT_SECONDARY)
+    ax2.set_xlim(1.5, 7.2)
+    ax2.set_ylim(y + 0.4, 1.0)
 
     for ax in (ax1, ax2):
         ax.xaxis.grid(True, color=GRID, linewidth=0.7, zorder=0)

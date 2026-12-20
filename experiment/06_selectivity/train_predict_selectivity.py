@@ -193,7 +193,7 @@ def make_figure(cand: pd.DataFrame) -> Path:
             y -= 1.0
     bottom = y
 
-    fig, ax = plt.subplots(figsize=(6.9, 5.4), dpi=300)
+    fig, ax = plt.subplots(figsize=(6.9, 5.7), dpi=300)
     for yy, r in zip(ypos, rows):
         lo = min(r["dpp8_predicted_pchembl"], r["dpp9_predicted_pchembl"])
         ax.plot([lo, r["dpp4_predicted_pchembl"]], [yy, yy], color=GRID, linewidth=2.0, zorder=2)
@@ -206,12 +206,29 @@ def make_figure(cand: pd.DataFrame) -> Path:
     for yy, title in headers:
         ax.text(0.0, yy, title, transform=ax.get_yaxis_transform(), fontsize=9.2,
                 color=TEXT_PRIMARY, fontweight="bold", va="center")
+    ax.text(1.005, 0.6, "선택성 마진\n(클수록 유리)", transform=ax.get_yaxis_transform(),
+            fontsize=7.4, color=TEXT_SECONDARY, va="center", ha="left", linespacing=1.3)
 
     labels = [f"{r['id']}{' ★' if r['in_report_focus_set'] else ''}" for r in rows]
     ax.set_yticks(ypos)
     ax.set_yticklabels(labels, fontsize=7.6, color=TEXT_PRIMARY)
-    ax.set_ylim(bottom + 0.3, 0.9)
+    ax.set_ylim(bottom - 2.3, 0.9)
     ax.set_xlabel("예측 pChEMBL (모델 예측값, 실험 측정 아님)", fontsize=8.8, color=TEXT_SECONDARY)
+
+    # 좋고 나쁨의 방향을 그림 안에서 바로 읽히게 표시한다.
+    xmin, xmax = ax.get_xlim()
+    arrow_y = bottom - 0.75
+    ax.annotate(
+        "", xy=(xmax - 0.05, arrow_y), xytext=(xmin + 0.05, arrow_y),
+        arrowprops=dict(arrowstyle="-|>", color=C_DPP4, linewidth=1.4), zorder=6,
+    )
+    ax.text(xmin + 0.08, arrow_y + 0.32, "DPP-8/9도 함께 억제 — 계열 독성 우려",
+            fontsize=7.6, color=TEXT_SECONDARY, va="bottom", ha="left")
+    ax.text(xmax - 0.08, arrow_y + 0.32, "DPP-4 선택적 — 유리",
+            fontsize=7.6, color=C_DPP4, va="bottom", ha="right", fontweight="bold")
+    ax.text((xmin + xmax) / 2, arrow_y - 0.40,
+            "회색 선 길이 = 선택성 마진. 길수록 DPP-4 쪽으로 치우친 예측이다.",
+            fontsize=7.4, color=TEXT_SECONDARY, va="top", ha="center")
 
     handles = [plt.Line2D([], [], marker="o", linestyle="", color=c, markersize=6, label=l)
                for c, l in [(C_DPP4, "DPP-4 (표적)"), (C_DPP8, "DPP-8 (비표적)"), (C_DPP9, "DPP-9 (비표적)")]]

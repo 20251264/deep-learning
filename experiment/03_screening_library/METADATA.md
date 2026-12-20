@@ -296,3 +296,23 @@ QSAR 기준 미만에서 놓칠 후보가 있는지 확인하기 위해 900개 �
   - REINVENT 2,494 / 1,751 / 1,745 / 검토 11 / 신규 골격 799: `experiment/04_reinvent/output/dpp4_reinvent_generation_summary.json`, `dpp4_reinvent_integrated_summary.json`
   - 역할별 후보 풀 10 / 집중 비교 5: `output/dpp4_shortlist_review_10.csv`, `output/dpp4_candidate_followup_tiers.csv`
 - 결과: `output/figures/dpp4_screening_funnel.png`; 재현 코드: `make_dpp4_funnel_figure.py` (의존성: matplotlib, 한글 글꼴 Noto Sans CJK KR 등).
+
+## 보고서용 사전 생성 그림 추가 (2026-12-21)
+
+작성 모델이 보고서 작성 중에 직접 그린 그림에서 글자 겹침, 축 범위 오류, 구조와 캡션 겹침이 반복해서 나왔습니다. 그래서 보고서에 쓰는 그림을 모두 미리 생성해 보관하고, `skill/SKILL.md`에서 작성 모델이 그림을 새로 그리지 않도록 규정했습니다.
+
+### 후보 구조 패널
+
+- 결과: `output/figures/dpp4_candidate_structures.png`, 재현 코드: `make_candidate_structure_panel.py`
+- 집중 비교 5개를 3열×2행으로 배치하고, 각 구조 아래에 ChEMBL ID와 역할을 달았습니다. 캡션과 겹치지 않도록 아래 여백을 확보했습니다.
+- RDKit 기본 2D 좌표는 CHEMBL1649911처럼 고리가 많은 구조에서 원자가 겹치게 나오므로 `rdCoordGen.AddCoords`로 좌표를 다시 생성했습니다.
+- 구조와 역할의 출처는 `output/dpp4_candidate_followup_tiers.csv`, SMILES는 `output/dpp4_shortlist_review_10.csv`입니다. 점수는 그림에 넣지 않고 본문 표에만 둡니다.
+
+### 저 QSAR 확장 패널 그림
+
+- 결과: `output/figures/dpp4_low_qsar_panel.png`, 재현 코드: `make_low_qsar_panel_figure.py`
+- 한 가지 질문만 다룹니다. "QSAR 점수가 낮은 구간에서도 도킹 점수가 높은 물질이 나왔는가?"
+- 왼쪽: 구간별로 우선순위군 GNINA 95백분위(6.150)를 넘은 물질 수. QSAR <5에서 5개(도킹 300개 중), 5–6에서 7개(300개 중), 6–7에서 13개(297개 중)입니다.
+- 오른쪽: 구간별 CNN_VS 분포 상자그림과 개별 점, 그리고 95백분위 기준선.
+- 수치 출처는 `output/dpp4_low_qsar_expansion_summary.json`과 `output/dpp4_low_qsar_expansion_integrated.csv.gz`이며 새로 계산하지 않았습니다.
+- 이 패널은 구조 다양성을 고려해 구간별 300개씩 뽑은 탐색 표본이며, 전체 저점수군 1,676,648개를 대표하지 않습니다.
