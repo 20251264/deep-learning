@@ -12,6 +12,23 @@ OUT=BASE/'output'
 sys.path.insert(0,str(BASE))
 from analyze_dpp4_shortlist_poses import queue_location, read_protein
 KEY=[125,205,206,357,547,630,656,659,662,666,710,711,740]
+COLUMN_RENAMES={
+ '?? ??':'candidate_role',
+ '?? Morgan ???':'max_training_Morgan_Tanimoto',
+ '?? ??? ????':'nearest_training_molecule_chembl_id',
+ '???? ?? median pChEMBL':'nearest_training_median_pChEMBL',
+ 'ADMET ?? ?':'ADMET_high_score_review_flags',
+ '?? ?? ?':'structure_alert_count',
+ '?? ???':'Solubility_AqSolDB_log10_mol_L',
+ 'Glu205 ?':'distance_to_Glu205_A',
+ 'Glu206 ?':'distance_to_Glu206_A',
+ 'Ser630 ?':'distance_to_Ser630_A',
+ '?? ?? ? ??':'selection_basis',
+ 'QED':'RDKit_QED',
+ 'logP':'RDKit_Crippen_logP',
+ 'DILI score':'ADMET_DILI_score',
+}
+ROLE_RENAMES={'주 검증 우선후보':'주 우선 검토 후보'}
 
 def get_poses(path,mid):
  out=[]
@@ -21,7 +38,8 @@ def get_poses(path,mid):
  return out
 
 def main():
- finalists=pd.read_csv(OUT/'dpp4_candidate_followup_tiers.csv',encoding='utf-8-sig')
+ finalists=pd.read_csv(OUT/'dpp4_candidate_followup_tiers.csv',encoding='utf-8-sig').rename(columns=COLUMN_RENAMES)
+ finalists['candidate_role']=finalists['candidate_role'].replace(ROLE_RENAMES)
  shortlist=pd.read_csv(OUT/'dpp4_shortlist_review_10.csv',encoding='utf-8-sig').set_index('molecule_chembl_id')
  protein=read_protein(ROOT/'experiment/01_structure_validation/input/2iit_chainA_receptor_raw.pdb')
  prot_xyz=np.asarray([a['xyz'] for a in protein],float)
@@ -56,14 +74,14 @@ def main():
     if mol.GetAtomWithIdx(li).GetSymbol().upper() not in ('N','O','S'): continue
     for pi,a in enumerate(protein):
      if a['element'] in ('N','O','S') and dist[np.where(np.array(atom_idx)==li)[0][0],pi]<3.5: polar+=1
-   row={'molecule_chembl_id':mid,'candidate_role':c['?? ??'],'pose_rank_by_CNN_VS':rank,
+   row={'molecule_chembl_id':mid,'candidate_role':c['candidate_role'],'pose_rank_by_CNN_VS':rank,
     'CNN_VS':float(mol.GetProp('CNN_VS')),'CNNscore':float(mol.GetProp('CNNscore')),
     'CNNaffinity':float(mol.GetProp('CNNaffinity')),'minimizedAffinity':float(mol.GetProp('minimizedAffinity')),
     'heavy_atom_RMSD_to_top_pose_A':rmsd,'key_residues_with_min_distance_lt4A':';'.join(contacts),
     'key_residue_count_lt4A':len(contacts),'polar_NOS_pairs_lt3_5A':polar,**key_min}
    pose_rows.append(row); mode.append(row)
   sc=[r['CNN_VS'] for r in mode]
-  summary.append({'molecule_chembl_id':mid,'candidate_role':c['?? ??'],'pose_count':len(mode),
+  summary.append({'molecule_chembl_id':mid,'candidate_role':c['candidate_role'],'pose_count':len(mode),
    'top_CNN_VS':sc[0],'second_CNN_VS':sc[1] if len(sc)>1 else np.nan,
    'third_CNN_VS':sc[2] if len(sc)>2 else np.nan,'top_minus_second_CNN_VS':sc[0]-sc[1] if len(sc)>1 else np.nan,
    'CNN_VS_range':max(sc)-min(sc),'second_pose_RMSD_to_top_A':mode[1]['heavy_atom_RMSD_to_top_pose_A'] if len(mode)>1 else np.nan,
@@ -74,7 +92,8 @@ def main():
    'interpretation':'Pose-mode sensitivity descriptor only; not binding stability or experimental validation'})
  pd.DataFrame(pose_rows).to_csv(OUT/'dpp4_candidate_pose_modes.csv',index=False,encoding='utf-8-sig')
  sd=pd.DataFrame(summary); sd.to_csv(OUT/'dpp4_candidate_pose_robustness.csv',index=False,encoding='utf-8-sig')
- tiers=pd.read_csv(OUT/'dpp4_candidate_followup_tiers.csv',encoding='utf-8-sig')
+ tiers=pd.read_csv(OUT/'dpp4_candidate_followup_tiers.csv',encoding='utf-8-sig').rename(columns=COLUMN_RENAMES)
+ tiers['candidate_role']=tiers['candidate_role'].replace(ROLE_RENAMES)
  add=['molecule_chembl_id','top_minus_second_CNN_VS','CNN_VS_range','second_pose_RMSD_to_top_A','third_pose_RMSD_to_top_A','poses_with_Glu205_min_lt4A','poses_with_Glu206_min_lt4A','poses_with_Ser630_min_lt4A']
  rename={'top_minus_second_CNN_VS':'pose_CNN_VS_top_minus_second','CNN_VS_range':'pose_CNN_VS_range','second_pose_RMSD_to_top_A':'pose2_heavy_atom_RMSD_A','third_pose_RMSD_to_top_A':'pose3_heavy_atom_RMSD_A','poses_with_Glu205_min_lt4A':'poses_Glu205_within4A','poses_with_Glu206_min_lt4A':'poses_Glu206_within4A','poses_with_Ser630_min_lt4A':'poses_Ser630_within4A'}
  tiers=tiers.drop(columns=[v for v in rename.values() if v in tiers.columns],errors='ignore').merge(sd[add].rename(columns=rename),on='molecule_chembl_id',how='left')

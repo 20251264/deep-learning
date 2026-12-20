@@ -15,8 +15,13 @@
 - 후보 비교/분포: `experiment/03_screening_library/output/figures/dpp4_shortlist_score_landscape.png`
 - 후보 분자 구조: `experiment/03_screening_library/output/figures/dpp4_shortlist_structures.png`
 - 포즈 일관성: `experiment/03_screening_library/output/figures/dpp4_candidate_pose_robustness.png`
+- 주 우선 검토 후보 5개와 solubility·logP: `experiment/03_screening_library/output/dpp4_candidate_followup_tiers.csv`
+- 5개 후보 구조와 ADMET 값 포함 원자료: `experiment/03_screening_library/output/dpp4_shortlist_review_10.csv` (후보 풀 10개 중 보고서 집중 비교 5개)
+- 저 QSAR 확장 이유·결과: `experiment/03_screening_library/output/dpp4_low_qsar_expansion_summary.json`, `experiment/03_screening_library/output/figures/dpp4_low_qsar_expansion.png`
+- REINVENT 실행·통합 요약: `experiment/04_reinvent/METADATA.md`, `experiment/04_reinvent/output/dpp4_reinvent_generation_summary.json`, `experiment/04_reinvent/output/dpp4_reinvent_integrated_summary.json`
+- REINVENT 후보·그림: `experiment/04_reinvent/output/dpp4_reinvent_pareto_review_20.csv`, `experiment/04_reinvent/output/figures/dpp4_reinvent_qsar_gnina_landscape.png`, `experiment/04_reinvent/output/figures/dpp4_reinvent_pareto_structures.png`
 
-이 중 핵심을 뒷받침하는 그림 3–5개만 골라 사용합니다. 보고서의 입력 수와 통과·실패 수는 아래 통합 프로젝트 브리프와 해당 요약표를 대조합니다. 불일치가 있으면 수치를 임의로 맞추지 말고 해당 항목만 확인 필요로 표시합니다.
+이 중 핵심을 뒷받침하는 그림 4–6개만 골라 사용합니다. 24개 알려진 활성 화합물 파일럿과 100개 설정 벤치마크는 보고서 본문에서 다루지 않습니다. 이들은 실행 점검용 보조 계산이며, 전체 ChEMBL 스크리닝 결과와 후보 도출 근거에 포함하지 않습니다. 보고서의 입력 수와 통과·실패 수는 아래 통합 프로젝트 브리프와 해당 요약표를 대조합니다. 불일치가 있으면 수치를 임의로 맞추지 말고 해당 항목만 확인 필요로 표시합니다.
 
 ## 출력 규칙
 
@@ -27,6 +32,7 @@
 - 첫 요약은 줄글 나열을 금지합니다. 한눈에 보이는 프로젝트 흐름(입력 → 단계별 모델 → 결과), 핵심 수치 카드 3–5개, 주 우선 후보와 한계 요약으로 구성하고, 설명은 각 시각 요소 아래 한두 문장으로 제한합니다.
 - 질병·타겟 선정 근거, 모델과 선택 이유, 입력/통과/실패 규모, 후보 구조와 역할별 우선순위, 탐색 범위 확장, 한계, 재현 정보, **결론**을 포함합니다.
 - QSAR·GNINA·ADMET 값은 예측입니다. 실험 효능·독성·임상 효과로 표현하지 않습니다. 구조 생성 실패나 ChEMBL 기록 미조회는 비활성이 아닙니다.
+- 보고서에는 24개 알려진 활성 화합물 파일럿 및 100개 설정 벤치마크의 결과·소요시간·포즈 수를 포함하지 않습니다. 2IIT 기준 리간드 재도킹은 결합 구조 선택 및 도킹 설정 설명에 필요한 범위에서만 다룹니다.
 - `CHEMBL1185114`는 계산상 우선 검토 후보이며, 활성 또는 약효가 확인된 물질로 표현하지 않습니다.
 - 포즈 3개 비교는 한 GNINA 실행 내 반환 자세의 민감도 비교입니다. 독립 반복, 결합 안정성, 실험 증거가 아닙니다.
 - 마지막에는 **결론** 제목을 두고 3가지로 마무리합니다: 이번 계산에서 확인한 핵심 결과, 주 우선 검토 후보의 근거와 불확실성, 다음에 필요한 확인 단계. 새 결과를 덧붙이지 않습니다.
@@ -69,10 +75,11 @@ OpenCode의 `/report` 명령으로 이 스킬을 읽은 뒤, 위에 나열한 �
 - 대상 질병: **제2형 당뇨병**
 - 타겟 단백질: **DPP-4** (유전자명 `DPP4`, `CD26`이라고도 불림)
 - DPP-4는 인크레틴 호르몬의 분해와 관련된 효소이며, DPP-4 억제는 제2형 당뇨병 치료 전략으로 사용되어 왔다.
+- DPP-4는 GLP-1과 GIP를 불활성화하는 효소다. 이 인크레틴 호르몬들은 포도당 의존성 인슐린 분비와 혈당 조절에 관여하므로, DPP-4 억제는 이 신호를 연장하는 제2형 당뇨병 치료 전략의 근거가 된다. DailyMed의 JANUVIA(시타글립틴) 공식 처방 정보는 성인 제2형 당뇨병 혈당 조절 적응증과 GLP-1/GIP 분해 억제 기전을 명시한다. 이 연결을 서술하는 문장 바로 뒤에 [DailyMed 공식 처방 정보](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1b03c82f-b52e-4092-b9dc-f2c9b0d6ab40)를 인용한다. 약리학적 배경에는 Deacon, *Dipeptidyl peptidase 4 inhibitors in the treatment of type 2 diabetes mellitus*, *Nature Reviews Endocrinology* (2020), [doi:10.1038/s41574-020-0399-8](https://doi.org/10.1038/s41574-020-0399-8)를 함께 인용하고 참고문헌에 완전한 서지정보를 적는다.
 - 사람 DPP-4와 소분자 억제제가 결합한 구조가 공개되어 있어 **구조 기반 스크리닝**에 활용할 수 있다.
   - 비교 검토한 PDB 구조: **2IIT**, **2FJP**, **2ONC**
   - 비교 검토 결과, **2IIT Chain A**를 최종 구조로 선정했다(선정 근거와 구조 파일 검토는 아래 2-1절, 2-2절 및 4절 참고).
-  - 2IIT Chain A와 공결정 리간드 872로 GNINA v1.3.3 재도킹 및 ChEMBL 양성 대조군 파일럿을 수행했다. 재현 입력·명령·결과는 `experiment/01_structure_validation/`과 `experiment/02_chembl_pilot/`에 기록했다.
+  - 2IIT Chain A와 공결정 리간드 872로 GNINA v1.3.3 기준 리간드 재도킹을 수행했다. 재현 입력·설정·결과는 `experiment/01_structure_validation/`에 기록했다.
 
 ### 근거 자료 (RCSB PDB 공식 페이지)
 
@@ -138,26 +145,16 @@ OpenCode의 `/report` 명령으로 이 스킬을 읽은 뒤, 위에 나열한 �
 | 사용할 모델 (도킹·예측·ADMET 등) | **확정·실행 완료** | QSAR: Morgan 지문 + Random Forest; 도킹: GNINA v1.3.3; ADMET: ADMET-AI 2.0.1. 상세 검증과 한계는 아래 10, 13–15절 |
 | 필터 기준 및 우선순위 | **확정·실행 완료** | 전체 풀에 QSAR 적용 후 저장 점수 ≥7을 우선순위 큐로 사용. ADMET 경고는 자동 탈락 기준이 아닌 검토 표식. 저 QSAR 영역에서 900개 탐색 패널도 별도 실행 |
 | 계산 범위와 완료 상태 | **계획한 단계별 범위 완료** | QSAR는 초기 후보 풀 1,813,583개 전체. GNINA·ADMET는 QSAR 우선순위군 136,935개 및 저점수 탐색 패널 900개. 우선순위군 GNINA 53개와 저점수 패널 3개는 3D 생성 미복구 |
-| 계산상 우선 후보 | **선정 완료** | 역할별 10개를 정리했고 CHEMBL1185114를 주 우선 검토 후보로 제시 |
+| 계산상 우선 후보 | **후속 검토 목록 구성** | 넓은 후보 풀 10개 중 역할별 집중 비교 5개를 `dpp4_candidate_followup_tiers.csv`에 정리. CHEMBL1185114는 주 우선 검토 후보이며, 약효가 확인된 최종 물질은 아님 |
 
-> 기존 ChEMBL 스크리닝과 REINVENT 구조 생성·후속 계산을 완료했습니다. QSAR 저점수 영역 전체 1,676,648개를 GNINA·ADMET에 넣은 것은 아니며, 900개 표본으로 추가 탐색했습니다. REINVENT 생성물은 2,494개이며, 동일 필터 통과 비동일 구조 1,751개 중 ADMET 1,751개, GNINA 1,745개를 계산했습니다. 나머지 6개는 3D 구조 미복구로 도킹 점수가 없습니다. REINVENT 결과 요약·표·그림은 `experiment/04_reinvent/METADATA.md` 및 해당 `output/` 파일을 확인합니다.
-
-## 4-1. 첫 스크리닝 목록 (2026-12-15)
-
-- 실행 점검에 쓴 기존 24개 화합물은 알려진 활성 양성 대조군이므로 신규 후보 탐색 집합과 분리했다.
-- ChEMBL 37의 Rule-of-Five 위반 0, 분자량 200–500 Da, ALogP -1–5 조건에 해당하는 1,900,226개에서 6,000개 사전 표본을 구성했다. 구조 필터 및 강한 DPP-4 활성 기록 제외 후 4,823개를 남기고 Morgan 지문 MaxMin으로 1,000개를 선택했다.
-- 후보 ID 목록, SDF 구조, 원자료, 조회·선정 스크립트와 수량 요약은 `experiment/03_screening_library/`에 보관했다.
-- 알려진 강한 DPP-4 활성 기록과 겹치지 않는다는 것은 **실험적으로 비활성이라는 뜻이 아니다.** 이 단계에서는 도킹·물성·ADMET 예측이나 최종 후보 선정이 이뤄지지 않았다.
-- 표본 구성의 상세 기준, 제외 사유, 재현 방법과 한계는 `experiment/03_screening_library/METADATA.md`를 따른다.
+> QSAR 저점수 후보를 모두 버리지 않고 살펴보기 위해 pChEMBL <5, 5–6, 6–7에서 각 300개씩 총 900개를 골라 GNINA·ADMET을 계산했습니다. 이는 QSAR가 내부 골격 분할에서 pChEMBL 7 기준 재현율 74.5%였고, 전체 라이브러리 외부 검증이 아니기 때문입니다. 표본에서 25개가 우선순위군 GNINA CNN_VS 95백분위를 넘었지만, 이 비확률 표본은 나머지 1,676,648개를 대표하지 않습니다. REINVENT에서는 유효 구조 2,494개를 만들었고, 동일 필터 통과 비동일 구조 1,751개 중 ADMET 1,751개, GNINA 1,745개를 계산했습니다. 나머지 6개는 3D 구조 미복구입니다.
 
 ## 4-2. ChEMBL 전체 구조 기반 후보 풀 및 처리량 (2026-12-15)
 
-- ChEMBL 37 공식 구조 자료의 SMILES 레코드 2,897,819개를 모두 처리했다. 1,813,583개가 RDKit 기반 분자량·logP·Rule-of-Five와 단일 성분·중원자 수·전하·원소 필터를 통과했다.
+- ChEMBL 37에는 2,921,148개 분자 등록이 있고, MOL 구조가 제공된 2,897,819개를 전부 처리했다. 구조 파일이 없는 23,329개는 분자 계산 입력이 없었다. 이 중 1,813,583개가 RDKit 기반 분자량·logP·Rule-of-Five와 단일 성분·중원자 수·전하·원소 필터를 통과했다.
 - 전체 후보표는 `experiment/03_screening_library/output/chembl37_full_catalog_prefiltered_candidates.csv.gz`에 저장했다. 원자료는 공식 ChEMBL 다운로드 파일이며 체크섬·재현 절차는 실험 메타데이터에 기록했다.
-- DPP-4 억제제 중 니트릴-Ser630 가역 공유결합 계열이 알려져 있어, 전체 필터에서는 니트릴 등 반응성 작용기를 일괄 제거하지 않고 표지만 저장했다. 초기 1,000개 목록은 작용기 제외가 포함된 부분집합이므로 전체 후보 풀을 대표하지 않는다.
-- 동일한 100개 후보로 GNINA 설정을 비교했다. `exhaustiveness=4`, 자세 3개, 10개 병렬 작업에서 137초가 걸렸고 전체 후보 단순 환산은 약 29일이다. 해당 설정의 기준 리간드 재도킹 최고 RMSD는 0.868 Å였으며, 기본 설정 점수 순위와의 Spearman 상관은 0.859였다.
-- 이 환산은 처리량 참고치일 뿐이며 전체 GNINA 실행이나 스크리닝 성능 검증 결과가 아니다. CNN 없는 초벌 점수는 GNINA 점수 순위와 상관이 낮아(`ρ=-0.152`) 단독 선별 기준으로 채택하지 않았다.
-- 다음에는 ChEMBL DPP-4 활성 자료를 이용한 표적 특이 QSAR 모델의 교차검증을 수행해, 전체 후보의 빠른 예측을 후속 도킹 전단계에 사용할 수 있는지 판단한다.
+- DPP-4 억제제 중 니트릴-Ser630 가역 공유결합 계열이 알려져 있어 니트릴 등 반응성 작용기를 일괄 제거하지 않고 표지만 저장했다.
+- 대규모 도킹은 GNINA v1.3.3, `exhaustiveness=4`, 화합물당 최대 3개 자세, CNN rescore, `autobox_add=8`로 실행했다. QSAR의 계산 비용이 낮아 전체 1,813,583개를 먼저 점수화하고, GNINA·ADMET 후속 계산은 우선순위군에 배정했다. GNINA 본 실행은 43.38시간이었다.
 
 ## 5. 용어 설명 (초보자용)
 
@@ -165,7 +162,7 @@ OpenCode의 `/report` 명령으로 이 스킬을 읽은 뒤, 위에 나열한 �
 | --- | --- |
 | **Virtual screening (가상 스크리닝)** | 컴퓨터 모델로 많은 화합물을 평가하고, 계산 결과에 따라 추가 검토 우선순위를 정하는 방법. |
 | **Docking (도킹)** | 화합물이 단백질의 어느 부위에 어떤 자세로 붙을지 컴퓨터로 시뮬레이션하고, 결합이 얼마나 잘 될지 점수로 추정하는 방법. 열쇠(화합물)가 자물쇠(단백질)에 맞는지 맞춰 보는 것에 비유할 수 있다. |
-| **GNINA** | 도킹을 수행하는 프로그램 중 하나. 딥러닝(CNN) 기반 점수 함수를 함께 사용해 결합 자세와 점수를 평가한다. 이 프로젝트에서는 GNINA v1.3.3을 기준 리간드 재도킹과 24개 양성 대조군 파일럿에 사용했으며, 대량 스크리닝 모델로 사용할지는 아직 확정되지 않았다. |
+| **GNINA** | 도킹을 수행하는 프로그램 중 하나. 딥러닝(CNN) 기반 점수 함수를 함께 사용해 결합 자세와 점수를 평가한다. 이 프로젝트에서는 GNINA v1.3.3을 기준 리간드 재도킹과 ChEMBL 우선순위군·저점수 탐색 표본·REINVENT 생성물의 후속 계산에 사용했다. |
 | **물리화학적 성질** | 분자량, 지용성(logP), 수소결합 주개/받개 수 등 화합물 자체의 성질. 약으로서 몸에 흡수되기 쉬운지 가늠하는 1차 기준으로 쓰인다. |
 | **ADMET** | 약이 몸에서 겪는 과정인 흡수(Absorption), 분포(Distribution), 대사(Metabolism), 배설(Excretion)과 독성(Toxicity)의 줄임말. |
 | **후보 물질** | 위 단계들을 거친 뒤 계산상 우선순위가 높다고 판단된 화합물. 약효가 입증된 물질이 아니다. |
@@ -182,25 +179,15 @@ OpenCode의 `/report` 명령으로 이 스킬을 읽은 뒤, 위에 나열한 �
 - 확정 근거(출처 링크, 버전, 결정 이유)를 함께 기록한다.
 - 계산 결과 자체는 이 문서가 아니라 `experiment/`에 기록한다.
 
-## 8. ChEMBL 양성 대조군 파일럿 업데이트 (2026-12-14)
-
-- ChEMBL 37 사람 DPP4 표적(`CHEMBL284`)에서 IC50/nM, pChEMBL >= 7 조건으로 조회했다. 2,511개 활동 기록에서 정규화·중복 제거와 반응성 작용기 제외를 거쳐 1,549개 구조가 남았고, Morgan 지문 기반 MaxMin 선택으로 24개를 준비했다.
-- 이 24개는 이미 보고된 DPP-4 활성 화합물이며 입력 처리와 처리량 점검용 양성 대조군이다. 무작위 ChEMBL 표본이나 신규 후보가 아니며, 이 점수로 후보 순위를 결론내리지 않았다.
-- GNINA v1.3.3 GPU 실행은 종료 코드 0으로 완료했다. 24개 모두 각각 9개 포즈(총 216개)를 반환했다. 상세 점수와 실행 정보는 `experiment/02_chembl_pilot/`에 있다.
-- Docker 시작을 포함한 실행시간은 약 158초였다. 전체 2,921,148개에 비례 계산한 약 223일은 편향된 24개 실험의 단순 산술값이며 실제 예상시간이 아니다.
-- GNINA는 receptor PDB 해석에서 Open Babel 방향족 결합 kekulization 경고와 24개 구조에 대해 총 26회의 초기 포즈 박스 경고를 냈다. 계산은 완료됐으나 대량 실행 전 수용체 결합차수와 박스 설정을 검토한다.
-- 전체 스크리닝 데이터 범위, 모델, 필터 기준 및 최종 후보는 여전히 미정이다. 파일럿의 조건과 한계는 `experiment/02_chembl_pilot/METADATA.md`를 기준으로 한다.
-
 ## 9. GNINA 수용체·탐색 상자 진단 업데이트 (2026-12-15)
 
-- `initial pose not within box` 로그는 입력 구조를 처음 읽을 때가 아니라 탐색 뒤 생성된 자세를 정제하는 과정에서 발생함을 GNINA 소스 코드로 확인했다.
-- 파일럿에서 기본 `--autobox_add 4`보다 `--autobox_add 8`을 사용했을 때 상자 밖 재시도 메시지가 10회에서 2회로 줄었다. 기준 리간드 재도킹도 9개 자세와 RMSD `0.894920 Å`를 얻었다. 후속 파일럿에서 시험할 설정이며 대규모 스크리닝의 최종 설정으로 확정한 것은 아니다.
+- `initial pose not within box` 메시지는 GNINA 탐색 자세를 상자 안에서 정제하는 단계와 연관됨을 소스 코드에서 확인했다. 기준 리간드 재도킹에서 `autobox_add=8`일 때 9개 자세와 RMSD `0.894920 Å`를 얻었다.
 - 수용체 PDB의 Open Babel 방향족 결합 해석 경고는 PDBQT 대체 입력 비교로 GNINA 실행 중에는 피할 수 있었지만, PDBQT 변환 단계에서 경고가 남았다. 기준 리간드 하나의 결과가 동일했다는 점만 확인했으며, 수용체 준비와 광범위한 도킹 순위의 정확성이 검증된 것은 아니다.
-- 수용체·상자 진단의 조건과 원자료는 `experiment/01_structure_validation/METADATA.md`와 `experiment/02_chembl_pilot/METADATA.md`에 기록했다.
+- 수용체·상자 진단의 조건과 원자료는 `experiment/01_structure_validation/METADATA.md`에 기록했다.
 
 ## 10. ChEMBL DPP-4 QSAR 기준 모델 (2026-12-15)
 
-- 사람 DPP-4(`CHEMBL284`)의 ChEMBL 37 표준 활성자료에서 정확한 IC50 기록 4,278건을 모으고, 화합물별 중앙값으로 통합해 3,920개 구조를 QSAR 입력으로 구성했습니다. 고유 Murcko scaffold는 비고리 구조를 각각 별도 그룹으로 처리했을 때 1,422개입니다.
+- 사람 DPP-4(`CHEMBL284`)의 ChEMBL 37 표준 활성자료에서 정확한 IC50 기록 4,278건을 모으고, 화합물별 중앙값으로 통합해 3,920개 구조를 QSAR 입력으로 구성했습니다. Murcko 골격은 1,410개이며, 골격 없는 비고리 12개를 검증에서 개별 그룹으로 두어 총 1,422개 분할 그룹을 사용했습니다.
 - RDKit Morgan 지문(radius 2, 2048 bit)과 `RandomForestRegressor`를 사용했습니다. Murcko scaffold GroupKFold 5겹 검증 MAE 0.624, RMSE 0.854, R² 0.499였으며, 단순 평균 기준선 MAE는 0.959였습니다.
 - 이 검증 결과는 모델을 후보 우선순위화에 시험할 근거는 되지만, 화학 계열 외삽의 불확실성과 ChEMBL 문헌 간 assay 차이를 해결하지는 않습니다. 예측값은 실험 활성이나 임상 효능이 아닙니다.
 - 원자료, 준비 코드, 검증 예측 및 그림은 `experiment/03_screening_library/`에 보관했습니다. 전체 라이브러리 점수화와 점수에 따른 GNINA 후보 범위는 별도 단계에서 기록합니다.
@@ -209,7 +196,7 @@ OpenCode의 `/report` 명령으로 이 스킬을 읽은 뒤, 위에 나열한 �
 ## 13. 전체 ChEMBL QSAR 및 GNINA 최종 결과
 
 - 전체 ChEMBL 필터 통과 후보 1,813,583개를 DPP-4 QSAR로 점수화했습니다. 저장 점수(소수 넷째 자리) ≥7인 136,935개를 GNINA 우선순위군으로 구성했습니다. 반올림 전 정확한 ≥7 개수는 136,901개이며, 경계 직하 34개가 반올림으로 추가 포함됐으나 후속 계산도 완료했습니다. 이 기준은 계산상 우선순위이며 실험 활성 판정은 아닙니다.
-- GNINA v1.3.3 본 계산은 137/137 청크 완료입니다. 3D 준비 성공 136,867개 전부 점수화해 410,601개 자세(각 화합물 3개)를 얻었고, 청크 실패·미완료는 없습니다. 실행 시간은 43.38시간입니다.
+- GNINA v1.3.3 본 계산은 137/137 청크 완료입니다. 본 계산에서 136,867개가 점수를 얻어 410,601개 자세를 반환했고, 3D 재시도로 회수한 15개도 별도 도킹해 자세 45개를 얻었습니다. 통합 기준 점수 완료는 136,882개, 총 자세는 **410,646개**입니다. 미복구 53개는 점수 없음으로 남겼습니다. 실행 시간 43.38시간은 본 계산 기준이며 복구 도킹은 분리합니다.
 - 3D 실패 68개를 재시도해 15개를 복구했습니다. 별도 도킹에서 45개 자세를 얻었습니다. 53개는 구조 준비 실패로 도킹에서 제외했고, 비활성으로 해석하지 않습니다.
 - GNINA 점수는 모델 예측값이며 실험 결합력이 아닙니다. 전체 점수표 및 요약은 `experiment/03_screening_library/output/dpp4_gnina_queue/qsar_ge7_full/`, 복구 분자 결과는 `experiment/03_screening_library/output/dpp4_gnina_queue/qsar_ge7_recovered/`, 재시도 내역은 `experiment/03_screening_library/output/dpp4_gnina_queue/qsar_ge7_full_retry/`에 있습니다.
 
@@ -223,32 +210,46 @@ OpenCode의 `/report` 명령으로 이 스킬을 읽은 뒤, 위에 나열한 �
 
 ## 15. QSAR 저점수 확장 탐색
 
-- 예측 pChEMBL 7 미만을 비활성으로 간주하지 않습니다. 이를 확인하기 위해 6–7, 5–6, 5 미만 구간에서 각각 300개씩, 총 900개를 구조 다양성 및 점수 사분위 기준으로 선정했습니다. 재현 난수 시드는 `20261219`입니다.
+- 저점수 후보를 전부 비활성으로 간주하지 않은 이유는 pChEMBL ≥7 기준 scaffold GroupKFold 재현율이 74.5%였고, 이 검증이 전체 ChEMBL에 대한 외부 검증이 아니기 때문입니다. 6–7, 5–6, 5 미만 구간에서 각각 300개씩 총 900개를 구조 다양성과 점수 사분위를 고려해 선정했습니다. 난수 시드는 `20261219`입니다.
 - 3D 생성은 897개 성공, 3개 실패입니다. 성공한 897개는 동일 GNINA 설정으로 모두 점수화되어 2,691개 자세를 얻었습니다. ADMET-AI는 패널 900개를 모두 예측했습니다. 구조 보존 ETKDG 재시도 세 가지를 적용했지만 3개 모두 미복구입니다.
 - 기존 우선순위군 GNINA CNN_VS 95백분위(6.150)보다 높은 패널 물질 25개를 확인했습니다. 구간별 수는 pChEMBL <5에서 5개, 5–6에서 7개, 6–7에서 13개입니다. 이는 탐색 표본에서 얻은 모델 점수 신호이며 전체 저점수군으로 일반화하거나 실험 결합력으로 해석하지 않습니다.
 - 확장 통합표·요약·그림은 `experiment/03_screening_library/output/dpp4_low_qsar_expansion_integrated.csv.gz`, `dpp4_low_qsar_expansion_summary.json`, `figures/dpp4_low_qsar_expansion.png`입니다. 25개 검토 목록은 `dpp4_low_qsar_gnina_above_priority_p95_review.csv`입니다.
 - 전체 계산 행 수·ID 대응·실패/누락·반올림 경계 감사 결과는 `experiment/03_screening_library/output/dpp4_calculation_audit.json`을 참고하세요.
 - 이 900개 패널은 탐색용 표본이며 저점수 후보 전체를 대표하지 않습니다. 표본에서 발견한 결과를 나머지 1,676,648개로 일반화하지 않습니다. 패널 입력·선정 기준·실행 요약은 `experiment/03_screening_library/output/chembl37_dpp4_low_qsar_expansion_panel.csv.gz` 및 같은 폴더의 요약 JSON에 있습니다.
 
+## REINVENT 구조 탐색 확장
+
+- ChEMBL 기반 계산 후보 10개를 씨앗으로 Mol2Mol을, PubChem prior를 이용해 독립 de novo 생성을 실행했습니다. 유효 생성 구조는 2,494개(각 생성기의 sanitizer 탈락 포함 요청 수는 3,000개)입니다.
+- 같은 MW/logP/Lipinski 전처리와 프로젝트 비교자료·시드와의 exact-match 제외 후 1,751개를 후속 모델 대상으로 남겼습니다. 이 중 ADMET-AI 예측은 1,751개, GNINA 점수는 1,745개에서 완료됐고 6개는 구조 보존 3D 재시도 후에도 미복구입니다.
+- 프로젝트에서 사용한 ChEMBL 구조 풀과 비교해 799개의 통과 분자가 관찰된 Murcko 골격을 갖지 않았습니다. 비고리 구조 36개는 Murcko 골격 집계에서 따로 다뤘습니다. 이는 해당 비교 풀 대비 scaffold 차이이며 공개 화학공간 전체의 신규성이나 특허성을 뜻하지 않습니다.
+- QSAR 학습 구조와 최대 Morgan Tanimoto 0.85 이상인 3개뿐이라 생성 구조의 QSAR는 외삽 불확실성이 큽니다. QSAR와 GNINA를 각각 최대화한 Pareto 집합은 12개, 골격 중복을 줄인 검토 세트는 11개입니다. ADMET을 합성 단일 점수로 섞지 않았습니다.
+- 실행 설정·실패 수·결과 해석은 `experiment/04_reinvent/METADATA.md`를 따른다. 전체 통합표, 11개 검토 후보, 점수 비교 그림과 구조 그림은 위 보고서용 결과 파일 목록을 사용합니다.
+
+## 물성·용해도 해석
+
+- ChEMBL 전체 전처리와 REINVENT 생성물의 저비용 물성 필터는 분자량·RDKit Crippen logP·Lipinski 위반 등을 사용했습니다. ADMET-AI의 `Solubility_AqSolDB`는 수용해도 회귀 예측이며 단위는 log10(mol/L)입니다. 더 큰(덜 음수인) 값이 상대적으로 높은 예측 용해도를 뜻합니다.
+- 기존 우선순위군의 Solubility_AqSolDB 25백분위는 -4.966 log10(mol/L)입니다. 후보 5개 예측값은 CHEMBL1185114 -3.953, CHEMBL1739445 -2.577, CHEMBL1649911 -1.602, CHEMBL4781268 -5.925, CHEMBL5013572 -1.889입니다. CHEMBL4781268은 이 탐색용 하위 25% 경고에 해당합니다.
+- 이 상대 경고는 절대 용해도 기준이나 자동 탈락 기준이 아닙니다. 보고서 표에 후보별 예측값과 단위를 제시하고, QSAR·GNINA·다른 ADMET 예측과 함께 검토하되 실험 측정값처럼 쓰지 않습니다. 단위 출처는 [ADMET-AI 공식 endpoint 자료](https://github.com/swansonk14/admet_ai/blob/main/admet_ai/resources/data/admet.csv)입니다.
+
 ## 후보 우선 검토 목록
 
-- 연합 점수를 임의로 만들지 않고, QSAR 우선순위군과 저점수 확장 패널을 구분해 10개를 우선 검토용으로 선정했습니다. 우선순위군 6개는 상위 100개 중 GNINA CNN_VS가 높고 ADMET 검토 플래그 1개 이하, 구조 경고 1개 이하인 물질에서 골격 중복을 피해 고르고, 확장 패널 4개는 우선순위군 CNN_VS 95백분위(6.1504)를 넘은 25개 중 같은 플래그/골격 조건으로 고르고 우선순위군과 중복되지 않는 골격을 선택했습니다.
-- 후보 목록: `experiment/03_screening_library/output/dpp4_shortlist_review_10.csv`. 구조 그림: `experiment/03_screening_library/output/figures/dpp4_shortlist_structures.png`. 점수 비교 그림: `experiment/03_screening_library/output/figures/dpp4_shortlist_score_landscape.png`.
-- 이는 계산 결과를 바탕으로 한 우선 검토 목록입니다. GNINA CNN_VS, QSAR pChEMBL, ADMET 예측값은 각기 다른 목적과 스케일을 가지므로 하나의 합성 점수로 연결하지 않았습니다. ADMET 플래그는 모델의 경고 표시이며 독성 또는 임상 안전성 결론이 아닙니다.
+- 전체 역할별 후보 풀은 QSAR 우선순위군 6개와 저점수 확장군 4개, 총 10개입니다. 보고서의 집중 비교 목록은 이 10개 중 역할을 대표하는 5개(`dpp4_candidate_followup_tiers.csv`)로 고정합니다: 우선순위군 3개와 저점수 확장군 2개입니다. `dpp4_shortlist_review_10.csv`는 10개 전체 풀과 구조·Solubility_AqSolDB 값을 보존합니다.
+- 10개 전체의 구조·점수 그림은 `experiment/03_screening_library/output/figures/dpp4_shortlist_structures.png`, `dpp4_shortlist_score_landscape.png`입니다. 5개 집중 비교 및 포즈 결과는 `dpp4_candidate_followup_tiers.csv`, `dpp4_candidate_pose_robustness.csv`, `figures/dpp4_candidate_pose_robustness.png`에 있습니다.
+- 합성 점수는 만들지 않았습니다. QSAR pChEMBL, GNINA CNN_VS, 물성·ADMET 값은 서로 다른 의미와 단위이므로 각각 비교하고, 모든 점수는 계산상 검토 신호로만 설명합니다.
 
 
 ## 도킹 포즈 및 ChEMBL 활성 기록 점검
 
-- 후보 10개의 GNINA 최고 CNN_VS 포즈를 추출해 활성부위 잔기와의 최소 거리를 계산했고, ChEMBL 37에서 사람 DPP-4(CHEMBL284) 활성 데이터를 조회했습니다. 후보 모두 인간 DPP-4 활성 기록이 조회되지 않아, 이를 비활성으로 해석하지 않았습니다.
+- 집중 비교 후보 5개의 GNINA 자세를 분석했습니다. 5개 모두 ChEMBL 37 사람 DPP-4(CHEMBL284) 활성 기록이 조회되지 않았지만, 이를 비활성으로 해석하지 않았습니다.
 - 방법·해석·수치 표·참고자료는 [`POSE_REVIEW.md`](experiment/03_screening_library/POSE_REVIEW.md)에, 원시 결과는 `experiment/03_screening_library/output/dpp4_shortlist_pose_review.csv`, `experiment/03_screening_library/output/dpp4_shortlist_residue_contacts.csv`, `experiment/03_screening_library/output/dpp4_shortlist_chembl_activity_crosscheck.csv`에 있습니다.
 - 접촉 히트맵: `experiment/03_screening_library/output/figures/dpp4_shortlist_pose_contact_heatmap.png`; 선정 포즈: `experiment/03_screening_library/output/dpp4_shortlist_best_poses.sdf`; 재현 코드: `experiment/03_screening_library/analyze_dpp4_shortlist_poses.py`.
 - N/O/S 원자 사이 거리를 극성 접촉 참고로만 사용했고, 수소결합으로 확정하지 않았습니다. 도킹 자세는 예측 결과이므로 실험적 억제 증거가 아닙니다.
-- 10개 모두 GNINA 선택 포즈에서 Glu205/Glu206까지 최소 거리가 4 Å 이내였지만, 사람 DPP-4 실험 활성은 기록되지 않았습니다. 포즈 인접성은 실험 활성 증거가 아니며, 미측정은 비활성이 아닙니다.
+- 집중 비교 5개 모두 GNINA 선택 포즈에서 Glu205/Glu206까지 최소 거리가 4 Å 이내였습니다. 포즈 인접성은 활성이나 결합 안정성의 증거가 아닙니다.
 
 
 ## QSAR 학습 중첩 및 후보 후속 우선순위
 
-- 후보 10개의 학습 화합물 최대 Morgan Tanimoto 유사도를 구하고, 유사 활성 학습 화합물과 우선 후보를 역할별로 구분했습니다. 결과와 개별 해석은 [`experiment/03_screening_library/CANDIDATE_SELECTION.md`](experiment/03_screening_library/CANDIDATE_SELECTION.md)에 있습니다.
+- 10개 후보 풀의 학습 화합물 최대 Morgan Tanimoto 유사도를 구했고, 5개 집중 비교 후보를 역할별로 정리했습니다. 결과와 개별 해석은 [`experiment/03_screening_library/CANDIDATE_SELECTION.md`](experiment/03_screening_library/CANDIDATE_SELECTION.md)에 있습니다.
 - 학습 3,920개 중 435개가 스크리닝 풀에 남았고(모두 학습 median pChEMBL <6), 그중 5개가 QSAR 우선순위 큐에 포함되어 GNINA·ADMET를 수행했습니다. 계산은 보존하고 학습 ID 비포함 후보 집계에서만 제외했습니다.
 - 학습 ID 제외 스크리닝 풀은 1,813,148개, 반올림 QSAR 우선순위 큐는 136,930개입니다. 그중 GNINA 136,877개가 점수를 얻었고, 53개는 기술적 3D 생성 미복구 항목입니다. ADMET는 학습 ID 제외 큐 136,930개 전체 계산을 확인했습니다. 원시 우선순위 큐의 34개 반올림 경계 포함은 그대로 표시합니다.
 - 내용은 예측 순위화의 수정이며, 최종 실험 활성을 선언하는 것이 아닙니다. QSAR의 내부 검증 MAE는 0.624 pChEMBL이지만, 이는 전체 ChEMBL 라이브러리에 대한 외부 검증이 아닙니다.
@@ -294,8 +295,9 @@ OpenCode의 `/report` 명령으로 이 스킬을 읽은 뒤, 위에 나열한 �
 2. 사용한 모델과 선택 이유
 3. 단계별 후보 필터링 과정 (각 단계의 기준값, 입력 수, 통과 수, 제외 수)
 4. 최종 후보의 분자 구조와 예측 결과
-5. 한계와 해석상 주의 (예측은 실험적 효능·임상적 효과의 증명이 아님)
-6. 재현 정보 (사용 모델명/variant, 데이터 출처, 실행 조건 — 자료에 있는 것만)
+5. REINVENT를 사용해 넓힌 화학 공간과 생성·필터·후속 계산 결과
+6. 한계와 해석상 주의 (예측은 실험적 효능·임상적 효과의 증명이 아님)
+7. 재현 정보 (보고서 작성 모델명, 계산 모델명·버전, 데이터 출처, 실험 계산 설정 — 자료에 있는 것만)
 
 각 항목은 `experiment/`에 근거 자료가 있을 때만 구체적으로 작성한다. 근거가 없으면 "해당 없음" 또는 "확인 필요"로 둔다.
 
@@ -321,7 +323,7 @@ OpenCode의 `/report` 명령으로 이 스킬을 읽은 뒤, 위에 나열한 �
 
 ## 5. 보고서 작성 모델 표기
 
-- 본문 또는 표지 하단에 `보고서 작성 모델: Solar Mini 4.5 (solar-mini-4-5)`만 간단히 표시한다.
+- 본문 또는 표지 하단에 `보고서 작성 모델: Solar Mini 4.5`만 간단히 표시한다. (추가 공지로 Solar Mini 4.5 사용이 허용됨)
 - variant, reasoning effort, 작성 환경, 컨텍스트/토큰 사용량, API 조회 내용, CLI 명령 등 보고서 생성 실행 조건은 문서에 싣지 않는다.
 - 단, 가상 스크리닝 실험 자체의 모델명·버전·계산 설정은 재현 정보로 기록한다.
 
@@ -362,7 +364,7 @@ OpenCode의 `/report` 명령으로 이 스킬을 읽은 뒤, 위에 나열한 �
 4. **다음 단계에 미친 영향:** 결과를 바탕으로 내린 결정 또는 남은 작업
 5. **해석의 한계:** 이 결과만으로 주장할 수 없는 내용
 
-필수 단계가 아닌 사전 점검이나 파일럿은 필수가 아니었다는 점과 수행 목적을 밝혀, 최종 후보 탐색과 혼동되지 않게 한다. 아직 진행하지 않은 단계는 계획과 실제 결과를 구분해 적고 결과를 만들어내지 않는다.
+최종 후보 탐색과 직접 관련된 계산만 본문에 포함한다. 범위에서 제외한 보조 점검을 서술하지 않는다. 아직 진행하지 않은 단계는 계획과 실제 결과를 구분해 적고 결과를 만들어내지 않는다.
 
 ## 9. 압축 편집 점검
 

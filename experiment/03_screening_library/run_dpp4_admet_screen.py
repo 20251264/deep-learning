@@ -123,6 +123,8 @@ def column_description(name: str) -> tuple[str, str, str]:
         "Solubility_AqSolDB": "수용해도 회귀 예측",
         "VDss_Lombardo": "분포용적 회귀 예측",
     }
+    if name == "Solubility_AqSolDB":
+        return "회귀 예측", regression[name], "log10(mol/L)"
     return "회귀 예측", regression.get(name, name), "모델 원 출력 단위(원 데이터셋 단위 확인 필요)"
 
 
